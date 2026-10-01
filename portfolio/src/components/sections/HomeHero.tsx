@@ -204,7 +204,7 @@ export default function HomeHero({ locale }: HomeHeroProps) {
               variants={ITEM_VARIANTS}
               className="font-mono"
               style={{
-                fontSize: "clamp(1.05rem, 1.8vw, 1.3rem)",
+                fontSize: "clamp(1.15rem, 2vw, 1.45rem)",
                 color: "var(--accent-primary)",
                 fontWeight: 700,
                 letterSpacing: "-0.01em",
@@ -342,10 +342,46 @@ export default function HomeHero({ locale }: HomeHeroProps) {
       </div>
 
       <style suppressHydrationWarning>{`
+        /* Scroll-down indicator */
+        .hero-scroll-indicator {
+          position: absolute;
+          bottom: 1.5rem;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.35rem;
+          z-index: 4;
+          opacity: 0.55;
+          transition: opacity var(--motion-normal);
+        }
+        .hero-scroll-indicator:hover { opacity: 0.85; }
+        .hero-scroll-indicator-label {
+          font-family: var(--font-mono);
+          font-size: 0.65rem;
+          font-weight: 600;
+          letter-spacing: 0.12em;
+          color: var(--ink-muted);
+          text-transform: uppercase;
+        }
+        .hero-scroll-chevron {
+          width: 18px;
+          height: 18px;
+          border-right: 2px solid var(--ink-muted);
+          border-bottom: 2px solid var(--ink-muted);
+          transform: rotate(45deg);
+          animation: heroScrollBounce 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        @keyframes heroScrollBounce {
+          0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.6; }
+          50% { transform: rotate(45deg) translate(3px, 3px); opacity: 1; }
+        }
         @media (max-width: 900px) {
           .hero-section { min-height: auto !important; padding: 2.5rem 0 2.5rem !important; }
           .hero-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
           .hero-avatar-column { justify-content: center !important; margin-top: 0.5rem; }
+          .hero-scroll-indicator { display: none; }
         }
         @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
           .hero-section { min-height: calc(100svh - 56px) !important; padding: 1rem 0 !important; }
@@ -356,6 +392,17 @@ export default function HomeHero({ locale }: HomeHeroProps) {
           .hero-action-buttons > * { width: 100% !important; text-align: center !important; }
         }
       `}</style>
+
+      {/* Scroll-down indicator — neo-brutalist chevron */}
+      <motion.div
+        className="hero-scroll-indicator"
+        initial={{ opacity: 0, y: 10 }}
+        animate={isRevealed ? { opacity: 0.55, y: 0 } : { opacity: 0, y: 10 }}
+        transition={{ duration: 0.7, delay: 1.2, ease: CUSTOM_EASE }}
+      >
+        <span className="hero-scroll-indicator-label">{isDe ? "SCROLLEN" : "SCROLL"}</span>
+        <span className="hero-scroll-chevron" />
+      </motion.div>
     </section>
   );
 }

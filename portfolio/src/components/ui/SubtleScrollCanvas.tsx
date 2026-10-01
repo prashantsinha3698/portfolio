@@ -77,15 +77,16 @@ function DottedGlobeStars({
   const smoothedP = useRef<number>(0);
 
   // Soft glowing circular point texture with lighter visibility glow
+  // 32x32 is sufficient for small point sprites — uses 4x less GPU memory than 64x64
   const circleTexture = useMemo(() => {
     if (typeof document === "undefined") return null;
     const canvas = document.createElement("canvas");
-    canvas.width = 64;
-    canvas.height = 64;
+    canvas.width = 32;
+    canvas.height = 32;
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
 
-    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 31);
+    const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 15);
     gradient.addColorStop(0, "rgba(255, 255, 255, 1.0)");
     gradient.addColorStop(0.38, "rgba(255, 255, 255, 1.0)"); // Solid bright luminous core
     gradient.addColorStop(0.66, "rgba(255, 255, 255, 0.62)"); // Soft glow ring
@@ -94,7 +95,7 @@ function DottedGlobeStars({
 
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.arc(32, 32, 31, 0, Math.PI * 2);
+    ctx.arc(16, 16, 15, 0, Math.PI * 2);
     ctx.fill();
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -125,6 +126,14 @@ function DottedGlobeStars({
     tex.needsUpdate = true;
     return tex;
   }, []);
+
+  // Dispose textures on unmount to prevent WebGL memory leaks
+  useEffect(() => {
+    return () => {
+      if (circleTexture) circleTexture.dispose();
+      if (auraBlurTexture) auraBlurTexture.dispose();
+    };
+  }, [circleTexture, auraBlurTexture]);
 
   // Strictly ONLY shades of orange, green, and orangish-red (Zero blue, zero lavender)
   const { darkPalette, lightPalette } = useMemo(() => {
@@ -667,20 +676,19 @@ export default function SubtleScrollCanvas() {
     const timerAvatar3 = setTimeout(updateProfilePos, 1400);
     const timerAvatar4 = setTimeout(updateProfilePos, 2200);
 
-    // Synchronize canvas entrance with hero reveal
+    // Synchronize canvas entrance with hero reveal — NO early return so all
+    // listeners below are always registered regardless of reveal state.
+    let revealTimer: ReturnType<typeof setTimeout> | null = null;
+    let handleReady: (() => void) | null = null;
     if (
       typeof document !== "undefined" &&
       document.documentElement.classList.contains("page-reveal-active")
     ) {
       setIsReady(true);
     } else {
-      const handleReady = () => setIsReady(true);
+      handleReady = () => setIsReady(true);
       window.addEventListener("page_reveal_start", handleReady, { once: true });
-      const timer = setTimeout(() => setIsReady(true), 500);
-      return () => {
-        window.removeEventListener("page_reveal_start", handleReady);
-        clearTimeout(timer);
-      };
+      revealTimer = setTimeout(() => setIsReady(true), 500);
     }
 
     const updateTheme = () => {
@@ -718,6 +726,12 @@ export default function SubtleScrollCanvas() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", updateProfilePos);
       window.removeEventListener("page_reveal_start", updateProfilePos);
+      if (handleReady) {
+        window.removeEventListener("page_reveal_start", handleReady);
+      }
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+      }
       clearTimeout(timerAvatar1);
       clearTimeout(timerAvatar2);
       clearTimeout(timerAvatar3);

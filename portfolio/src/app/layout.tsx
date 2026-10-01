@@ -4,6 +4,7 @@ import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, VT323, Jersey_25 } from "n
 import ScrollObserver from "@/components/ui/ScrollObserver";
 import LocaleHtmlLangSync from "@/components/ui/LocaleHtmlLangSync";
 import ClientOverlayMount from "@/components/ui/ClientOverlayMount";
+import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -196,6 +197,7 @@ export default function RootLayout({
       >
         <LocaleHtmlLangSync />
         <ScrollObserver />
+        <ScrollProgressBar />
         <ClientOverlayMount />
         {children}
       </body>

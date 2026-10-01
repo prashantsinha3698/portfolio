@@ -619,5 +619,57 @@ img, svg, canvas, video {
   }
 }
 
+/* ============================================================
+   STAGGERED SCROLL REVEALS (Neo-Brutalist Grid Rhythm)
+   Apply .scroll-reveal-stagger on parent, children get delays.
+   ============================================================ */
 
+.scroll-reveal-stagger > .scroll-reveal:nth-child(1) { transition-delay: 0ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(2) { transition-delay: 80ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(3) { transition-delay: 160ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(4) { transition-delay: 240ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(5) { transition-delay: 320ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(6) { transition-delay: 400ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(7) { transition-delay: 480ms; }
+.scroll-reveal-stagger > .scroll-reveal:nth-child(8) { transition-delay: 560ms; }
+
+
+/* ============================================================
+   NAVIGATION SCROLL PROGRESS BAR
+   Thin line at the very top of the page that fills on scroll.
+   ============================================================ */
+
+.nav-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  z-index: 9999;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 80ms linear;
+  pointer-events: none;
+  width: 100%;
+}
+
+/* ============================================================
+   SECTION ACCENT LINE (Left-side vertical accent on headings)
+   A small tactile vertical bar before section headings.
+   ============================================================ */
+
+.section-heading-accent {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.section-heading-accent::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 3px;
+  background: var(--accent-primary);
+}
 

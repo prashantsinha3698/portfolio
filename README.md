@@ -2,6 +2,8 @@
 
 A personal systems engineering portfolio and digital archive designed with an editorial, publication-grade aesthetic, authentic typography tokens, and responsive interactive modules.
 
+**Live:** [portfolio.prashantsinha.dev](https://portfolio.prashantsinha.dev)
+
 ---
 
 ## Technical Stack
@@ -19,6 +21,7 @@ A personal systems engineering portfolio and digital archive designed with an ed
 ```
 My_portfolio/
 ├── .gitignore               # Root gitignore protecting dependencies, builds & secrets
+├── LICENSE                  # MIT
 ├── README.md                # Repository overview & deployment documentation
 └── portfolio/               # Next.js Application Root
     ├── .env.example         # Environment template
@@ -102,3 +105,23 @@ npm run build
 - [x] Zero TypeScript errors (`npm run build` passes with Exit Code 0)
 - [x] Zero ESLint errors (`npm run lint` passes with Exit Code 0)
 - [x] Static assets verified (`resume.pdf`, `onyxflow_system_architecture_overview.md`, cursors)
+
+---
+
+## Part of prashantsinha.dev
+
+This portfolio is one of three projects that make up prashantsinha.dev. Each has its own repository and Vercel project, and all three share the same colours, fonts and light/dark theme.
+
+| Project | Address |
+| --- | --- |
+| Main site: writing, roadmaps, now | [prashantsinha.dev](https://prashantsinha.dev) |
+| **This portfolio** | [portfolio.prashantsinha.dev](https://portfolio.prashantsinha.dev) |
+| Salesforce Mastery Roadmap | [prashantsinha.dev/roadmaps/salesforce](https://prashantsinha.dev/roadmaps/salesforce) |
+
+In this project's Vercel settings, set `NEXT_PUBLIC_SITE_URL=https://portfolio.prashantsinha.dev` so canonical URLs, the sitemap and link previews use the subdomain.
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Prashant Sinha.

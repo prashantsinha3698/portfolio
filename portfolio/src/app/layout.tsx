@@ -4,6 +4,7 @@ import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, VT323, Jersey_25 } from "n
 import ScrollObserver from "@/components/ui/ScrollObserver";
 import LocaleHtmlLangSync from "@/components/ui/LocaleHtmlLangSync";
 import ClientOverlayMount from "@/components/ui/ClientOverlayMount";
+import IntroLoader from "@/components/ui/IntroLoader";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import "./globals.css";
 
@@ -115,6 +116,10 @@ export const viewport: Viewport = {
   ],
 };
 
+// Before paint: show the intro loader only on the first visit in a browser session, and
+// never to visitors who prefer reduced motion (IntroLoader.tsx reads html.psl-on).
+const introScript = `(function(){var d=document.documentElement;try{if(sessionStorage.getItem('ps_intro_seen')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('psl-on');}catch(e){}})();`;
+
 const localeScript = `
   (function() {
     try {
@@ -183,6 +188,7 @@ export default function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -195,6 +201,7 @@ export default function RootLayout({
         data-enable-grammarly="false"
         spellCheck={false}
       >
+        <IntroLoader eyebrow="Portfolio" role="Salesforce Developer" host="portfolio.prashantsinha.dev" />
         <LocaleHtmlLangSync />
         <ScrollObserver />
         <ScrollProgressBar />

@@ -658,9 +658,18 @@ export default function SubtleScrollCanvas() {
         document.querySelector(".pixel-avatar-artifact") ||
         document.getElementById("hero-avatar-frame");
       if (el) {
-        const rect = el.getBoundingClientRect();
-        const cardCenterY = rect.top + rect.height / 2;
-        const cardLeftX = rect.left;
+        // The globe sits on the card when the page is at the top, so measure the card's resting
+        // place in the page layout. offsetTop/offsetLeft ignore CSS transforms and scrolling, so the
+        // card's slide-in, scroll parallax and hover tilt, or a measurement taken while scrolled down
+        // (late timer, resize, restored scroll), can no longer push the globe off its spot.
+        let pageX = 0;
+        let pageY = 0;
+        for (let n: HTMLElement | null = el as HTMLElement; n; n = n.offsetParent as HTMLElement | null) {
+          pageX += n.offsetLeft;
+          pageY += n.offsetTop;
+        }
+        const cardCenterY = pageY + (el as HTMLElement).offsetHeight / 2;
+        const cardLeftX = pageX;
         profileCardPosRef.current = {
           cardLeftNdcX: (cardLeftX / window.innerWidth) * 2 - 1,
           cardCenterNdcY: -(cardCenterY / window.innerHeight) * 2 + 1,
@@ -688,7 +697,10 @@ export default function SubtleScrollCanvas() {
     } else {
       handleReady = () => setIsReady(true);
       window.addEventListener("page_reveal_start", handleReady, { once: true });
-      revealTimer = setTimeout(() => setIsReady(true), 500);
+      // While the intro loader is up, wait for its signal (it always fires, within ~2s).
+      if (!document.documentElement.classList.contains("psl-on")) {
+        revealTimer = setTimeout(() => setIsReady(true), 500);
+      }
     }
 
     const updateTheme = () => {

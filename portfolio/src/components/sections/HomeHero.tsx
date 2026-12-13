@@ -92,7 +92,10 @@ export default function HomeHero({ locale }: HomeHeroProps) {
     } else {
       const handleReveal = () => setIsRevealed(true);
       window.addEventListener("page_reveal_start", handleReveal, { once: true });
-      const timer = setTimeout(() => setIsRevealed(true), 450);
+      // While the intro loader is up, wait for its signal (it always fires, within ~2s).
+      const timer = document.documentElement.classList.contains("psl-on")
+        ? undefined
+        : setTimeout(() => setIsRevealed(true), 450);
       return () => {
         window.removeEventListener("page_reveal_start", handleReveal);
         clearTimeout(timer);

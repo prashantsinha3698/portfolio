@@ -3,11 +3,6 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 
-const PageIntroOverlay = dynamic(
-  () => import("@/components/ui/PageIntroOverlay"),
-  { ssr: false }
-);
-
 const AskLauncher = dynamic(() => import("@/components/terminal/AskLauncher"), {
   ssr: false,
 });
@@ -23,7 +18,6 @@ export default function ClientOverlayMount() {
 
   return (
     <>
-      <PageIntroOverlay />
       {isHomePage && <SubtleScrollCanvas />}
       <AskLauncher />
     </>

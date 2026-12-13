@@ -8,6 +8,10 @@ const PageIntroOverlay = dynamic(
   { ssr: false }
 );
 
+const AskLauncher = dynamic(() => import("@/components/terminal/AskLauncher"), {
+  ssr: false,
+});
+
 const SubtleScrollCanvas = dynamic(
   () => import("@/components/ui/SubtleScrollCanvas"),
   { ssr: false }
@@ -21,6 +25,7 @@ export default function ClientOverlayMount() {
     <>
       <PageIntroOverlay />
       {isHomePage && <SubtleScrollCanvas />}
+      <AskLauncher />
     </>
   );
 }

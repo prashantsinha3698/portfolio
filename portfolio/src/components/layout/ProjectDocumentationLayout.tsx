@@ -226,7 +226,7 @@ export default function ProjectDocumentationLayout({
 
               {/* Action Buttons */}
               {actions && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center", paddingTop: "1.5rem", borderTop: "1px solid var(--border-subtle)" }}>
+                <div className="project-doc-actions" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center", paddingTop: "1.5rem", borderTop: "1px solid var(--border-subtle)" }}>
                   {actions}
                 </div>
               )}

@@ -7,7 +7,7 @@ import SectionLabel from "@/components/ui/SectionLabel";
 import StatusBadge from "@/components/ui/StatusBadge";
 import TechTag from "@/components/ui/TechTag";
 import FolderTab from "@/components/ui/FolderTab";
-import { ArrowRight, ExternalLink, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getLocaleFromPathname, getTranslation, Locale } from "@/locales";
 import ScrollReveal, { ParallaxReveal } from "@/components/ui/ScrollReveal";
@@ -46,7 +46,7 @@ function OnyxFlowCardContent({ locale }: CardContentProps) {
               letterSpacing: "0.06em",
             }}
           >
-            PROJECT 01
+            PROJECT 02
           </span>
           <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
         </div>
@@ -257,7 +257,7 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
               letterSpacing: "0.06em",
             }}
           >
-            PROJECT 02
+            PROJECT 03
           </span>
           <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
         </div>
@@ -448,12 +448,241 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
   );
 }
 
+function ScoreDeckCardContent({ locale }: CardContentProps) {
+  const t = getTranslation(locale);
+  const hp = t.homeProjects;
+  const isDe = locale === "de";
+
+  return (
+    <>
+      {/* Header Strip */}
+      <div
+        style={{
+          padding: "1.25rem 2rem",
+          borderBottom: "1px solid var(--border-subtle)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "1rem",
+          background: "var(--bg-surface-subtle)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+          <span
+            className="font-mono"
+            style={{
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              color: "var(--accent-primary)",
+              letterSpacing: "0.06em",
+            }}
+          >
+            PROJECT 01
+          </span>
+          <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
+        </div>
+
+        <span className="font-mono" style={{ fontSize: "0.74rem", color: "var(--ink-muted)" }}>
+          {hp.scoredeck.categoryTag}
+        </span>
+      </div>
+
+      {/* Content Grid */}
+      <div
+        style={{
+          padding: "2.25rem 2rem",
+          display: "grid",
+          gridTemplateColumns: "1.25fr 0.75fr",
+          gap: "3rem",
+          alignItems: "start",
+        }}
+        className="project-home-grid"
+      >
+        {/* Left Column */}
+        <div>
+          <h3
+            className="font-display"
+            style={{
+              fontSize: "clamp(1.75rem, 3.5vw, 2.3rem)",
+              fontWeight: 700,
+              color: "var(--ink-primary)",
+              letterSpacing: "-0.03em",
+              lineHeight: 1.1,
+              marginBottom: "0.5rem",
+            }}
+          >
+            ScoreDeck
+          </h3>
+
+          <div
+            className="font-mono"
+            style={{
+              fontSize: "0.88rem",
+              color: "var(--accent-primary)",
+              fontWeight: 600,
+              marginBottom: "1rem",
+            }}
+          >
+            {hp.scoredeck.tagline}
+          </div>
+
+          <p
+            style={{
+              fontFamily: "var(--font-ibm-plex-sans), sans-serif",
+              fontSize: "0.95rem",
+              color: "var(--ink-secondary)",
+              lineHeight: 1.68,
+              marginBottom: "1.25rem",
+            }}
+          >
+            {hp.scoredeck.description}
+          </p>
+
+          {/* AI Assistance disclosure */}
+          <div
+            className="font-mono"
+            style={{
+              fontSize: "0.75rem",
+              color: "var(--ink-muted)",
+              marginBottom: "1.25rem",
+              padding: "0.5rem 0.75rem",
+              background: "var(--bg-surface-subtle)",
+              border: "1px solid var(--border-subtle)",
+            }}
+          >
+            {isDe
+              ? "Entwicklung: Konzipiert und iteriert mit KI-Programmierunterstützung."
+              : "Development: Designed and iterated with AI coding assistance."}
+          </div>
+
+          {/* Tech Tags */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.75rem" }}>
+            <TechTag label="Swift 6.2" />
+            <TechTag label="SwiftUI" />
+            <TechTag label="WidgetKit" />
+            <TechTag label="WebSockets" />
+            <TechTag label="Swift Testing" />
+          </div>
+
+          {/* Action Buttons */}
+          <div className="btn-group project-btn-group btn-group-3" style={{ marginTop: "1rem" }}>
+            <Link href={isDe ? "/de/projects/scoredeck" : "/projects/scoredeck"} className="btn-tactile-primary">
+              <FileText size={14} />
+              <span>{isDe ? "PROJEKT ANSEHEN" : "VIEW PROJECT"}</span>
+            </Link>
+
+            <a
+              href="https://github.com/prashantsinha3698/score-deck/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile-secondary"
+            >
+              <Download size={14} />
+              <span>{hp.scoredeck.ctaLive}</span>
+            </a>
+
+            <a
+              href="https://github.com/prashantsinha3698/score-deck"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile-secondary"
+            >
+              <GitHubIcon size={14} />
+              <span>GITHUB REPO</span>
+            </a>
+          </div>
+          <a
+            href="https://prashantsinha.dev/apps/score-deck"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono"
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", marginTop: "1rem", fontSize: "0.78rem", fontWeight: 600, color: "var(--accent-primary)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+          >
+            {isDe ? "App-Seite mit spielbarer Notch" : "App page with a playable notch"}: prashantsinha.dev/apps/score-deck <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Right Column: Key Highlights */}
+        <div
+          style={{
+            background: "var(--bg-surface-subtle)",
+            border: "1px solid var(--border-subtle)",
+            padding: "1.5rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.25rem",
+          }}
+        >
+          <div
+            className="font-mono"
+            style={{
+              fontSize: "0.72rem",
+              color: "var(--ink-muted)",
+              letterSpacing: "0.06em",
+              fontWeight: 600,
+            }}
+          >
+            {isDe ? "SYSTEM-HIGHLIGHTS" : "SYSTEM HIGHLIGHTS"}
+          </div>
+
+          <div>
+            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
+              164 / 164
+            </div>
+            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
+              {isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS"}
+            </div>
+            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
+              {isDe
+                ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."
+                : "Swift Testing against recorded service answers, with no network."}
+            </div>
+          </div>
+
+          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
+
+          <div>
+            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
+              44
+            </div>
+            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
+              {isDe ? "NOTCH-MOMENTE" : "NOTCH MOMENTS"}
+            </div>
+            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
+              {isDe
+                ? "Eine eigene Animation für jedes Ereignis, vom Wicket bis zum Rennstart."
+                : "Its own animation for each event, from a wicket to a race start."}
+            </div>
+          </div>
+
+          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
+
+          <div>
+            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
+              8
+            </div>
+            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
+              {isDe ? "KOSTENLOSE DATENDIENSTE" : "FREE DATA SERVICES"}
+            </div>
+            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
+              {isDe
+                ? "Direkt vom Mac abgefragt. Kein Server, kein Konto, kein Tracking."
+                : "Called straight from the Mac. No server, no account, no tracking."}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 interface HomeProjectsProps {
   locale?: Locale;
 }
 
 export default function HomeProjects({ locale }: HomeProjectsProps) {
-  const [activeTab, setActiveTab] = useState<0 | 1>(0);
+  const [activeTab, setActiveTab] = useState<0 | 1 | 2>(0);
   const pathname = usePathname();
   const activeLocale = locale || getLocaleFromPathname(pathname);
   const t = getTranslation(activeLocale);
@@ -522,7 +751,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
               <FolderTab
                 active={activeTab === 0}
                 number="01"
-                title="ONYXFLOW.SYS"
+                title="SCOREDECK.APP"
                 id="project-tab-0"
                 controls="project-panel-0"
                 onClick={() => setActiveTab(0)}
@@ -531,10 +760,19 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
               <FolderTab
                 active={activeTab === 1}
                 number="02"
-                title="QUANTFOLIO.APP"
+                title="ONYXFLOW.SYS"
                 id="project-tab-1"
                 controls="project-panel-1"
                 onClick={() => setActiveTab(1)}
+              />
+
+              <FolderTab
+                active={activeTab === 2}
+                number="03"
+                title="QUANTFOLIO.APP"
+                id="project-tab-2"
+                controls="project-panel-2"
+                onClick={() => setActiveTab(2)}
               />
             </div>
 
@@ -550,20 +788,44 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
                 zIndex: 2,
               }}
             >
-              {activeTab === 0 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} />}
+              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} />}
             </div>
           </div>
         </ScrollReveal>
 
         {/* Mobile: Sequential Stacked One-by-One */}
         <div className="mobile-projects-stacked" style={{ display: "flex", flexDirection: "column", gap: "3.5rem", marginBottom: "3rem" }}>
-          {/* Project 01: OnyxFlow */}
+          {/* Project 01: ScoreDeck */}
           <ScrollReveal variant="fade-up">
             <div style={{ position: "relative" }}>
               <div style={{ display: "flex", gap: "0.5rem" }}>
                 <FolderTab
                   active={true}
                   number="01"
+                  title="SCOREDECK.APP"
+                />
+              </div>
+              <div
+                style={{
+                  background: "var(--bg-surface)",
+                  border: "1px solid var(--border-primary)",
+                  boxShadow: "var(--shadow-tactile)",
+                  position: "relative",
+                  zIndex: 2,
+                }}
+              >
+                <ScoreDeckCardContent locale={activeLocale} />
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Project 02: OnyxFlow */}
+          <ScrollReveal variant="fade-up" delay={0.08}>
+            <div style={{ position: "relative" }}>
+              <div style={{ display: "flex", gap: "0.5rem" }}>
+                <FolderTab
+                  active={true}
+                  number="02"
                   title="ONYXFLOW.SYS"
                 />
               </div>
@@ -581,13 +843,13 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
             </div>
           </ScrollReveal>
 
-          {/* Project 02: Quantfolio */}
-          <ScrollReveal variant="fade-up" delay={0.08}>
+          {/* Project 03: Quantfolio */}
+          <ScrollReveal variant="fade-up" delay={0.16}>
             <div style={{ position: "relative" }}>
               <div style={{ display: "flex", gap: "0.5rem" }}>
                 <FolderTab
                   active={true}
-                  number="02"
+                  number="03"
                   title="QUANTFOLIO.APP"
                 />
               </div>
@@ -610,7 +872,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
         <ScrollReveal delay={0.12}>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <Link href={isDe ? "/de/projects" : "/projects"} className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              <span>{isDe ? "ALLE 2 PROJEKTE ANSEHEN" : "VIEW ALL PROJECTS"}</span>
+              <span>{isDe ? "ALLE 3 PROJEKTE ANSEHEN" : "VIEW ALL PROJECTS"}</span>
               <ArrowRight size={14} />
             </Link>
           </div>

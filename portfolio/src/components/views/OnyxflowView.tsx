@@ -250,7 +250,7 @@ export default function OnyxflowView({ locale }: OnyxflowViewProps) {
   return (
     <ProjectDocumentationLayout
       locale={locale}
-      projectNumber="01"
+      projectNumber="02"
       title="OnyxFlow"
       tagline={o.tagline}
       description={o.description}
@@ -259,6 +259,7 @@ export default function OnyxflowView({ locale }: OnyxflowViewProps) {
       technologies={technologies}
       metrics={o.metrics}
       chapters={o.chapters}
+      prevProject={{ label: "ScoreDeck", href: isDe ? "/de/projects/scoredeck" : "/projects/scoredeck" }}
       nextProject={{ label: "Quantfolio", href: isDe ? "/de/projects/quantfolio" : "/projects/quantfolio" }}
       actions={
         <>

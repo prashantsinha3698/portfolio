@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects", dePath: "/de/projects", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/projects/onyxflow", dePath: "/de/projects/onyxflow", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/projects/quantfolio", dePath: "/de/projects/quantfolio", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/projects/scoredeck", dePath: "/de/projects/scoredeck", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/experience", dePath: "/de/experience", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/skills", dePath: "/de/skills", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/education", dePath: "/de/education", priority: 0.8, changeFrequency: "monthly" as const },

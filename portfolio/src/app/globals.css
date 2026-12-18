@@ -462,80 +462,46 @@ img, svg, canvas, video {
   }
 }
 
-/* Tablet Portrait & Mobile: Smart Full Width Stack/Grid
-   Buttons expand to take the full width of the container:
-   - 2 Buttons (OnyxFlow): 50% / 50% in a single row across full width.
-   - 3 Buttons (Quantfolio): Primary button takes 100% full width, other two share 50% / 50% below.
+/* Tablet Portrait & Mobile: buttons fill the row.
+   Labels stay on one line. Two buttons share the row 50/50 when both labels fit,
+   otherwise each takes the full row. With three, the first (primary) button takes
+   its own row and the other two pair up the same way, so long labels simply stack.
 */
 @media (max-width: 768px) {
   .btn-group-2,
-  .project-btn-group.btn-group-2 {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+  .btn-group-3,
+  .project-btn-group.btn-group-2,
+  .project-btn-group.btn-group-3 {
+    display: flex !important;
+    flex-wrap: wrap !important;
     gap: 0.65rem !important;
     width: 100% !important;
+    max-width: none !important;
   }
   .btn-group-2 > *,
-  .project-btn-group.btn-group-2 > * {
-    width: 100% !important;
+  .btn-group-3 > *,
+  .project-btn-group.btn-group-2 > *,
+  .project-btn-group.btn-group-3 > * {
+    flex: 1 1 calc(50% - 0.325rem) !important;
+    width: auto !important;
+    min-width: auto !important;
     min-height: 44px !important;
-    padding: 0.7rem 0.5rem !important;
+    padding: 0.7rem 0.75rem !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
+    white-space: nowrap !important;
     font-size: 0.78rem !important;
     box-sizing: border-box !important;
-  }
-
-  .btn-group-3,
-  .project-btn-group.btn-group-3 {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.65rem !important;
-    width: 100% !important;
   }
   .btn-group-3 > *:first-child,
   .btn-group-3 > .btn-full-mobile,
-  .btn-group-3 > .btn-tactile-primary,
   .project-btn-group.btn-group-3 > *:first-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
+    flex-basis: 100% !important;
     font-size: 0.82rem !important;
   }
-  .btn-group-3 > *:not(:first-child):not(.btn-full-mobile),
-  .project-btn-group.btn-group-3 > *:not(:first-child) {
-    width: 100% !important;
-    min-height: 44px !important;
-    padding: 0.7rem 0.5rem !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    font-size: 0.78rem !important;
-    box-sizing: border-box !important;
-  }
 }
-
-/* Compact Mobile (max-width: 480px) */
-@media (max-width: 480px) {
-  .project-btn-group.btn-group-2 {
-    grid-template-columns: 1fr !important;
-  }
-  .project-btn-group.btn-group-3 {
-    grid-template-columns: 1fr !important;
-  }
-  .project-btn-group.btn-group-3 > *:not(:first-child) {
-    grid-column: 1 / -1 !important;
-  }
-}
-
 
 /* Retro Terminal Typewriter Cursor Animation */
 @keyframes retroCursorBlink {
@@ -919,3 +885,25 @@ html.psl-on body { overflow: hidden; }
 @keyframes psl-zoom { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(3.2); } }
 @media (prefers-reduced-motion: reduce) { html.psl-on .psl { display: none; } html.psl-on body { overflow: auto; } }
 .psl { --psl-bg: var(--bg-canvas); --psl-ink: var(--text-primary); --psl-ink-2: var(--text-tertiary); --psl-accent: var(--accent-primary); }
+
+/* Case-study action buttons on phones: same rule as the button groups above.
+   Labels stay on one line; two share a row when they fit, otherwise each takes
+   the full row, and with an odd count the first (primary) button takes its own row. */
+@media (max-width: 768px) {
+  .project-doc-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.65rem !important;
+  }
+  .project-doc-actions > * {
+    flex: 1 1 calc(50% - 0.325rem);
+    min-width: auto;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 0.78rem !important;
+    padding-inline: 0.75rem !important;
+  }
+  .project-doc-actions > :first-child:nth-last-child(odd) { flex-basis: 100%; }
+}

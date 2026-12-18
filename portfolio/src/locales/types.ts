@@ -97,6 +97,21 @@ export interface HomeProjectsTranslations {
     ctaLive: string;
     ctaGithub: string;
   };
+  scoredeck: {
+    categoryTag: string;
+    tagline: string;
+    description: string;
+    bullet1: string;
+    bullet2: string;
+    bullet3: string;
+    bullet4: string;
+    metric1Val: string;
+    metric1Label: string;
+    metric2Val: string;
+    metric2Label: string;
+    ctaLive: string;
+    ctaGithub: string;
+  };
   viewAllProjects: string;
 }
 
@@ -191,6 +206,9 @@ export interface ProjectsPageTranslations {
   compareQuantfolioTitle: string;
   compareQuantfolioSubtitle: string;
   compareQuantfolioBullets: string[];
+  compareScoredeckTitle: string;
+  compareScoredeckSubtitle: string;
+  compareScoredeckBullets: string[];
   card1Status: string;
   card1Category: string;
   card1Tagline: string;
@@ -211,6 +229,16 @@ export interface ProjectsPageTranslations {
   card2Metrics: { val: string; lbl: string; sub: string }[];
   card2CtaDemo: string;
   card2CtaGithub: string;
+  card3Status: string;
+  card3Category: string;
+  card3Tagline: string;
+  card3Desc: string;
+  card3HighlightsTitle: string;
+  card3Highlights: string[];
+  card3MetricsTitle: string;
+  card3Metrics: { val: string; lbl: string; sub: string }[];
+  card3CtaDownload: string;
+  card3CtaGithub: string;
 }
 
 export interface ProjectDocTranslations {
@@ -410,6 +438,7 @@ export interface Translations {
   projectsPage: ProjectsPageTranslations;
   onyxflowPage: ProjectDocTranslations;
   quantfolioPage: ProjectDocTranslations;
+  scoredeckPage: ProjectDocTranslations;
   experiencePage: ExperiencePageTranslations;
   skillsPage: SkillsPageTranslations;
   educationPage: EducationPageTranslations;

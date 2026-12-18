@@ -97,7 +97,7 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
 
   return (
     <ProjectDocumentationLayout
-      projectNumber="02"
+      projectNumber="03"
       title="Quantfolio"
       tagline={q.tagline}
       description={q.description}

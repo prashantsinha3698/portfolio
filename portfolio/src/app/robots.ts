@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+/** Open to every crawler, AI assistants included. A plain-text summary is at /llms.txt. */
 export default function robots(): MetadataRoute.Robots {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||

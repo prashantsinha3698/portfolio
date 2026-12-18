@@ -58,6 +58,16 @@ npm start
 
 ---
 
+## Link previews and AI assistants
+
+- **Share images** (1200x630) are in `public/share/`. `node tools/share.mjs` draws any that are missing with headless
+  Chrome, from `tools/share-card.html` (the same card design as prashantsinha.dev); add `--all` to redraw them.
+  Add a card to the list in `tools/share.mjs`, then point the page's `openGraph.images` at it.
+- **`/llms.txt`** (`src/app/llms.txt/route.ts`) is a plain-text summary of the pages and projects for AI assistants.
+  It reads the same locale text as the pages, so it stays current.
+
+---
+
 ## Environment Variables
 
 Copy `.env.example` to `.env.local`:

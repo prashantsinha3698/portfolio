@@ -220,6 +220,7 @@ const PAGES: Record<string, string> = {
   contact: "/contact",
   onyxflow: "/projects/onyxflow",
   quantfolio: "/projects/quantfolio",
+  scoredeck: "/projects/scoredeck",
 };
 
 const PROJECTS = {
@@ -229,7 +230,14 @@ const PROJECTS = {
     repo: "https://github.com/prashantsinha3698/quantfolio",
     live: "https://quantfolio-prashant-project.vercel.app/",
   },
+  scoredeck: {
+    docs: "/projects/scoredeck",
+    repo: "https://github.com/prashantsinha3698/score-deck",
+    live: "https://github.com/prashantsinha3698/score-deck/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg",
+  },
 };
+
+const PROJECT_NAMES: Record<keyof typeof PROJECTS, string> = { onyxflow: "OnyxFlow", quantfolio: "Quantfolio", scoredeck: "ScoreDeck" };
 
 /** "2015–19", "2025–", "2018" → does the period include this year? */
 function coversYear(period: string, year: number) {
@@ -395,19 +403,21 @@ const COMMANDS: Command[] = [
   {
     name: "projects",
     aliases: ["ls-projects", "projekte", "work-samples"],
-    summary: { en: "OnyxFlow and Quantfolio", de: "OnyxFlow und Quantfolio" },
-    keywords: ["project", "projects", "built", "build", "building", "side", "portfolio", "onyxflow", "quantfolio", "trading", "projekt", "projekte"],
+    summary: { en: "ScoreDeck, OnyxFlow and Quantfolio", de: "ScoreDeck, OnyxFlow und Quantfolio" },
+    keywords: ["project", "projects", "built", "build", "building", "side", "portfolio", "onyxflow", "quantfolio", "scoredeck", "trading", "app", "apps", "mac", "macos", "swift", "projekt", "projekte"],
     run: (_a, { t, ui }) => {
       const p = t.homeProjects;
       return {
         lines: [
           head(p.title),
+          line(accent("scoredeck   "), bold(p.scoredeck.tagline)),
+          indent(dim(p.scoredeck.categoryTag)),
           line(accent("onyxflow    "), bold(p.onyxflow.tagline)),
           indent(dim(p.onyxflow.categoryTag)),
           line(accent("quantfolio  "), bold(p.quantfolio.tagline)),
           indent(dim(p.quantfolio.categoryTag)),
           gap,
-          muted(ui.openHint + " ", cmd("open onyxflow"), "  ", cmd("open quantfolio")),
+          muted(ui.openHint + " ", cmd("open scoredeck"), "  ", cmd("open onyxflow"), "  ", cmd("open quantfolio")),
         ],
       };
     },
@@ -415,20 +425,20 @@ const COMMANDS: Command[] = [
   {
     name: "open",
     summary: { en: "details of a project · open onyxflow", de: "Projektdetails · open onyxflow" },
-    args: ["onyxflow", "quantfolio"],
+    args: ["scoredeck", "onyxflow", "quantfolio"],
     run: (args, { t, ui, path }) => {
       const key = (args[0] ?? "").toLowerCase() as keyof typeof PROJECTS;
       if (!(key in PROJECTS)) {
-        return { lines: [muted(ui.openHint + " ", cmd("open onyxflow"), "  ", cmd("open quantfolio"))] };
+        return { lines: [muted(ui.openHint + " ", cmd("open scoredeck"), "  ", cmd("open onyxflow"), "  ", cmd("open quantfolio"))] };
       }
       const p = t.homeProjects[key];
       const meta = PROJECTS[key];
       const links: Seg[] = [link("docs →", path(meta.docs))];
-      if (meta.live) links.push("  ", link("live demo ↗", meta.live));
+      if (meta.live) links.push("  ", link(key === "scoredeck" ? "download ↗" : "live demo ↗", meta.live));
       if (meta.repo) links.push("  ", link("github ↗", meta.repo));
       return {
         lines: [
-          head(`${key === "onyxflow" ? "OnyxFlow" : "Quantfolio"} · ${p.categoryTag}`),
+          head(`${PROJECT_NAMES[key]} · ${p.categoryTag}`),
           line(p.description),
           gap,
           ...[p.bullet1, p.bullet2, p.bullet3, p.bullet4].map((b) => indent("› ", b)),
@@ -720,7 +730,7 @@ function skillTerms(t: Translations) {
 export function guess(input: string, t: Translations): { name: string; args: string[] } | null {
   const ws = words(input); // may be empty for "what do you do"; phrase keywords still apply
 
-  const project = ws.find((w) => w === "onyxflow" || w === "quantfolio");
+  const project = ws.find((w) => w === "onyxflow" || w === "quantfolio" || w === "scoredeck");
   if (project) return { name: "open", args: [project] };
 
   const years = [...new Set(input.match(/\b20[12]\d\b/g) ?? [])];

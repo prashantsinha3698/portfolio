@@ -3,7 +3,7 @@ import ScoreDeckView from "@/components/views/ScoreDeckView";
 
 export const metadata: Metadata = {
   title: "ScoreDeck Fallstudie | Prashant Sinha",
-  description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball und Formel 1 auf dem Mac, entwickelt mit SwiftUI und WidgetKit von Prashant Sinha.",
+  description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball, Basketball und Formel 1 auf dem Mac, entwickelt mit SwiftUI und WidgetKit von Prashant Sinha.",
   alternates: {
     canonical: "/de/projects/scoredeck",
     languages: {
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     siteName: "Prashant Sinha",
     images: [{ url: "/share/scoredeck-de.png", width: 1200, height: 630, alt: "ScoreDeck Fallstudie" }],
     title: "ScoreDeck Fallstudie | Prashant Sinha",
-    description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball und Formel 1 auf dem Mac, entwickelt mit SwiftUI und WidgetKit von Prashant Sinha.",
+    description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball, Basketball und Formel 1 auf dem Mac, entwickelt mit SwiftUI und WidgetKit von Prashant Sinha.",
   },
   twitter: {
     card: "summary_large_image",
     title: "ScoreDeck Fallstudie | Prashant Sinha",
-    description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball und Formel 1 auf dem Mac.",
+    description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball, Basketball und Formel 1 auf dem Mac.",
     images: ["/share/scoredeck-de.png"],
   },
 };

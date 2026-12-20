@@ -11,6 +11,7 @@ import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "luci
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getLocaleFromPathname, getTranslation, Locale } from "@/locales";
 import ScrollReveal, { ParallaxReveal } from "@/components/ui/ScrollReveal";
+import { SCOREDECK_DOWNLOAD } from "@/lib/scoredeck";
 
 interface CardContentProps {
   locale: Locale;
@@ -573,7 +574,7 @@ function ScoreDeckCardContent({ locale }: CardContentProps) {
             </Link>
 
             <a
-              href="https://github.com/prashantsinha3698/score-deck/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg"
+              href={SCOREDECK_DOWNLOAD}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-tactile-secondary"
@@ -628,7 +629,7 @@ function ScoreDeckCardContent({ locale }: CardContentProps) {
 
           <div>
             <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              164 / 164
+              210 / 210
             </div>
             <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
               {isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS"}

@@ -6,14 +6,13 @@ import { GitHubIcon } from "@/components/ui/SocialIcons";
 import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentationLayout";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getTranslation, Locale } from "@/locales";
+import { SCOREDECK_DOWNLOAD, SCOREDECK_PAGE } from "@/lib/scoredeck";
 
 interface ScoreDeckViewProps {
   locale: Locale;
 }
 
 const REPO = "https://github.com/prashantsinha3698/score-deck";
-const DMG = `${REPO}/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg`;
-const APP_PAGE = "https://prashantsinha.dev/apps/score-deck";
 const img = (f: string) => `/projects/scoredeck/${f}`;
 
 const h2Style = { fontFamily: "var(--font-display)", fontSize: "1.85rem", fontWeight: 400, letterSpacing: "0.02em", margin: "0.5rem 0 1rem" } as const;
@@ -60,25 +59,37 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
   const featureItems = isDe
     ? [
         { icon: MonitorSmartphone, title: "Menüleiste", desc: "Der Spielstand ist immer im Blick. Ein Klick zeigt jedes laufende Spiel und was als Nächstes kommt." },
-        { icon: Sparkles, title: "Die Notch", desc: "Wickets, Tore und Rennstarts öffnen sich aus der Notch, jedes mit eigener Animation. 44 Arten insgesamt." },
+        { icon: Sparkles, title: "Die Notch", desc: "Wickets, Tore, Führungswechsel und Rennstarts öffnen sich aus der Notch, jedes mit eigener Animation. 44 Arten insgesamt." },
         { icon: LayoutGrid, title: "Desktop-Widgets", desc: "Klein, mittel und groß. Jedes kann einem eigenen Sport, Team oder einer eigenen Liga folgen." },
-        { icon: Users, title: "Nur deine Teams", desc: "15 Cricket-Nationen und 12 Ligen, 176 Fußballvereine in 10 Wettbewerben und jedes Formel-1-Rennen. ScoreDeck folgt nur deiner Auswahl." },
-        { icon: FileText, title: "Jeder Ball, jedes Tor", desc: "Scorecards mit jedem Ball des Overs, Aufstellungen und Statistiken, Tabellen, Teamform und ein Countdown bis zum nächsten Spiel." },
-        { icon: Flag, title: "Formel 1", desc: "Rennkalender, Ergebnisse und die Wertungen der Fahrer und Teams." },
+        { icon: Users, title: "Nur deine Teams", desc: "15 Cricket-Nationen und 12 Ligen, 176 Fußballvereine in 10 Wettbewerben, alle 30 NBA-Teams und jedes Formel-1-Rennen. ScoreDeck folgt nur deiner Auswahl." },
+        { icon: FileText, title: "Jeder Ball, jedes Tor", desc: "Scorecards mit jedem Ball des Overs, Aufstellungen mit Fotos, Box Scores, Tabellen, Teamform und ein Countdown bis zum nächsten Spiel." },
+        { icon: Flag, title: "Formel 1", desc: "Autos fahren um die echte Strecke des nächsten Rennens, dazu Kalender, Podium und die Wertungen." },
         { icon: Bell, title: "Kein Start verpasst", desc: "Erinnerungen vor einem Spiel, ein Countdown in den letzten 10 Sekunden und ein Klick, um ein Spiel in den Kalender zu übernehmen." },
         { icon: Newspaper, title: "Nachrichten", desc: "Schlagzeilen von The Guardian, Gerüchte sind als Gerüchte gekennzeichnet." },
         { icon: Shield, title: "Datenschutz", desc: "Kein Konto, keine Werbung, kein Tracking. Deine Schlüssel bleiben im Schlüsselbund deines Macs." },
       ]
     : [
         { icon: MonitorSmartphone, title: "Menu bar", desc: "The score is always in sight. Click it for every match that is on and what comes next." },
-        { icon: Sparkles, title: "The notch", desc: "Wickets, goals and race starts open from the notch, each with its own animation. 44 kinds in all." },
+        { icon: Sparkles, title: "The notch", desc: "Wickets, goals, lead changes and race starts open from the notch, each with its own animation. 44 kinds in all." },
         { icon: LayoutGrid, title: "Desktop widgets", desc: "Small, medium and large. Each can follow its own sport, team or league." },
-        { icon: Users, title: "Only your teams", desc: "15 national cricket sides and 12 leagues, 176 football clubs in 10 competitions, and every Formula 1 race. ScoreDeck follows your picks and nothing else." },
-        { icon: FileText, title: "Every ball, every goal", desc: "Scorecards with every ball of the over, line-ups and statistics, league tables, team form and a countdown to the next match." },
-        { icon: Flag, title: "Formula 1", desc: "The race calendar, results, and the driver and team standings." },
+        { icon: Users, title: "Only your teams", desc: "15 national cricket sides and 12 leagues, 176 football clubs in 10 competitions, all 30 NBA teams, and every Formula 1 race. ScoreDeck follows your picks and nothing else." },
+        { icon: FileText, title: "Every ball, every goal", desc: "Scorecards with every ball of the over, line-ups with photos, box scores, league tables, team form and a countdown to the next match." },
+        { icon: Flag, title: "Formula 1", desc: "Cars race around the real outline of the next circuit, with the calendar, the podium and the standings." },
         { icon: Bell, title: "Never miss a start", desc: "Reminders before a match, a countdown in the last 10 seconds, and one click to add a fixture to your calendar." },
         { icon: Newspaper, title: "News", desc: "Headlines from The Guardian, with rumours labelled as rumours." },
         { icon: Shield, title: "Private by design", desc: "No account, ads or tracking. Your keys stay in your Mac's Keychain." },
+      ];
+
+  const newsItems = isDe
+    ? [
+        { shot: "game-dark.png", width: 2080, height: 1400, title: "Basketball", desc: "Alle 30 NBA-Teams mit Live-Spielständen, Box Scores, Tabellen und einem Diagramm, wer wann vorn lag. Spiel, Ergebnis und Vorschau sind ein einziger Datentyp, den spätere Sportarten mitnutzen können.", alt: "Ein beendetes NBA-Spiel mit den Punkten pro Viertel und einem Diagramm der Führung." },
+        { shot: "race-dark.png", width: 2080, height: 1400, title: "Formel 1 in Bewegung", desc: "Fünf Lichter gehen aus, und Autos fahren um den echten Umriss der nächsten Strecke. Nach zwei Runden steht alles still, damit die offene Seite keine Rechenleistung kostet.", alt: "Das nächste Rennwochenende mit Autos auf einer Karte der Strecke in Bahrain." },
+        { shot: "lineups-dark.png", width: 1720, height: 1252, title: "Aufstellungen mit Gesichtern", desc: "Freie Fotos aus Wikimedia Commons, Rückennummern und Trainer. Der Mac findet das Gesicht selbst, und wer kein freies Foto hat, bekommt ein Trikot mit Nummer.", alt: "Zwei Fußball-Aufstellungen mit Rückennummern, Positionen, Toren und Trainern." },
+      ]
+    : [
+        { shot: "game-dark.png", width: 2080, height: 1400, title: "Basketball", desc: "All 30 NBA teams, with live scores, box scores, tables and a chart of who led and when. A fixture, a live score and a result are one kind of data, ready for more sports to use.", alt: "A finished NBA game, with the points in each quarter and a chart of the lead." },
+        { shot: "race-dark.png", width: 2080, height: 1400, title: "Formula 1 in motion", desc: "Five lights go out and cars race around the real outline of the next circuit. After two laps everything stops, so the page costs nothing while it is left open.", alt: "The next race weekend, with cars on a map of the Bahrain circuit." },
+        { shot: "lineups-dark.png", width: 1720, height: 1252, title: "Line-ups with faces", desc: "Free photos from Wikimedia Commons, shirt numbers and managers. The Mac finds the face by itself, and a player without a free photo gets a shirt with their number.", alt: "Two football line-ups with shirt numbers, positions, goals and managers." },
       ];
 
   const constraints = isDe
@@ -111,7 +122,7 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
     ? [
         { tier: "Vier Targets in einem Swift-Paket", desc: "ScoreDeckCore enthält Modelle, Dienste und Aktualisierungsregeln, und dort liegen auch die Tests. ScoreDeckUI ist das gemeinsame Theme mit den Badges. App und Widget-Erweiterung bauen darauf auf. Es gibt kein Xcode-Projekt: Ein Skript baut, signiert und installiert die App samt Widget." },
         { tier: "Aktualisierungsregeln als reine Funktionen", desc: "Aus den gespeicherten Daten und der Uhrzeit liefert RefreshRules.due die anstehenden Aufgaben: welches Spiel gelesen wird, welche Tabelle veraltet ist. So lässt sich die Planung ohne Netzwerk testen." },
-        { tier: "Live-Push mit Sicherheitsnetz", desc: "Live-Cricket und -Fußball kommen über eine WebSocket-Push-Verbindung. Wird sie still, übernehmen Abfragen alle 30 Sekunden, und andere Quellen springen ein, wenn ein Spiel fehlt." },
+        { tier: "Live-Push mit Sicherheitsnetz", desc: "Live-Cricket, -Fußball und -Basketball kommen über eine WebSocket-Push-Verbindung. Wird sie still, übernehmen Abfragen alle 30 Sekunden, und andere Quellen springen ein, wenn ein Spiel fehlt." },
         { tier: "Ein Anfragebudget", desc: "Das Cricket-Kontingent wird auf die laufenden Spiele verteilt, 15 Anfragen bleiben in Reserve. Scorecards, die extra kosten würden, werden nie ohne Klick geladen." },
         { tier: "Widgets, die nie selbst laden", desc: "Das Widget in der Sandbox liest die gespeicherte Datei und die Bilder der App. Die App entscheidet, wann sich ein Neuzeichnen lohnt: sofort bei Toren, Wickets, Anstoß und Abpfiff, etwa einmal pro Minute während des Spiels und gar nicht, wenn nichts live ist." },
         { tier: "Opt-in für die Grauzonen", desc: "ESPNs Live-Feed ist inoffiziell, und seine Bedingungen erlauben keine automatisierte Nutzung. Deshalb ist er standardmäßig aus und wird erklärt, bevor jemand ihn einschaltet. Ohne ihn funktioniert alles, was ihn nicht braucht." },
@@ -119,7 +130,7 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
     : [
         { tier: "Four targets in one Swift package", desc: "ScoreDeckCore holds models, services and refresh rules, and is where the tests are. ScoreDeckUI is the shared theme and badges. The app and the widget extension sit on top. There is no Xcode project: one script builds, signs and installs the app with its widget." },
         { tier: "Refresh rules as pure functions", desc: "Given saved data and the time, RefreshRules.due returns the jobs to run: which match to read, which table is stale. That makes the scheduling testable without a network." },
-        { tier: "Live push, with a safety net", desc: "Live cricket and football come over a WebSocket push connection. If it goes quiet, timed reads every 30 seconds take over, and other sources step in if a match is missing." },
+        { tier: "Live push, with a safety net", desc: "Live cricket, football and basketball come over a WebSocket push connection. If it goes quiet, timed reads every 30 seconds take over, and other sources step in if a match is missing." },
         { tier: "A request budget", desc: "The cricket allowance is spent on the matches that are on, with 15 requests kept in reserve. Scorecards that would cost extra are never fetched without a click." },
         { tier: "Widgets that never fetch", desc: "The sandboxed widget reads the app's saved file and pictures. The app decides when a redraw is worth asking for: at once for goals, wickets, starts and finishes, about once a minute during play, and not at all when nothing is live." },
         { tier: "Opt-in for the grey areas", desc: "ESPN's live feed is unofficial and its terms do not allow automated use, so it is off by default and explained before anyone turns it on. With it off, every feature that does not need it still works." },
@@ -167,13 +178,13 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       nextProject={{ label: "OnyxFlow", href: isDe ? "/de/projects/onyxflow" : "/projects/onyxflow" }}
       actions={
         <>
-          <a href={DMG} target="_blank" rel="noopener noreferrer" className="btn-tactile-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+          <a href={SCOREDECK_DOWNLOAD} target="_blank" rel="noopener noreferrer" className="btn-tactile-primary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <Download size={15} /> <span>{isDe ? "FÜR MAC LADEN" : "DOWNLOAD FOR MAC"}</span>
           </a>
           <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <GitHubIcon size={15} /> <span>{isDe ? "GITHUB-REPOSITORY" : "GITHUB REPOSITORY"}</span>
           </a>
-          <a href={APP_PAGE} target="_blank" rel="noopener noreferrer" className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+          <a href={SCOREDECK_PAGE} target="_blank" rel="noopener noreferrer" className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
             <ArrowUpRight size={15} /> <span>{isDe ? "ZUR APP-SEITE" : "SEE THE APP PAGE"}</span>
           </a>
           <a href={`${REPO}/blob/main/docs/DESIGN.md`} target="_blank" rel="noopener noreferrer" className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
@@ -188,8 +199,8 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
         <h2 style={h2Style}>{isDe ? "Was ScoreDeck ist" : "What ScoreDeck Is"}</h2>
         <p style={pStyle}>
           {isDe
-            ? "ScoreDeck ist eine native Mac-App, um Cricket, Fußball und Formel 1 zu verfolgen. Man wählt Nationalteams, Vereine, Ligen oder die Formel 1, und ScoreDeck zeigt deren Live-Spielstand in der Menüleiste, blendet große Momente an der Notch ein und füllt Desktop-Widgets in drei Größen. Ein Hauptfenster bietet Scorecards, Aufstellungen, Tabellen, Teamseiten, Wertungen und Nachrichten."
-            : "ScoreDeck is a native Mac app for following cricket, football and Formula 1. You choose national sides, clubs, leagues or F1, and ScoreDeck shows their live score in the menu bar, opens big moments from the notch, and fills desktop widgets in three sizes. A main window has scorecards, line-ups, tables, team pages, standings and news."}
+            ? "ScoreDeck ist eine native Mac-App, um Cricket, Fußball, Basketball und Formel 1 zu verfolgen. Man wählt Nationalteams, Vereine, NBA-Teams, Ligen oder die Formel 1, und ScoreDeck zeigt deren Live-Spielstand in der Menüleiste, blendet große Momente an der Notch ein und füllt Desktop-Widgets in drei Größen. Ein Hauptfenster bietet Scorecards, Aufstellungen, Tabellen, Teamseiten, Wertungen und Nachrichten."
+            : "ScoreDeck is a native Mac app for following cricket, football, basketball and Formula 1. You choose national sides, clubs, NBA teams, leagues or F1, and ScoreDeck shows their live score in the menu bar, opens big moments from the notch, and fills desktop widgets in three sizes. A main window has scorecards, line-ups, tables, team pages, standings and news."}
         </p>
         <p style={pStyle}>
           {isDe
@@ -230,8 +241,32 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             );
           })}
         </div>
+        <h3 id="whats-new" style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem", scrollMarginTop: 100 }}>{isDe ? "Neu in 2.3" : "New in 2.3"}</h3>
+        <p style={pStyle}>
+          {isDe
+            ? "Das bisher größte Update bringt eine vierte Sportart. Seit Version 2.2 läuft ScoreDeck außerdem auf macOS 15 Sequoia, nicht nur auf macOS 26."
+            : "The biggest update so far adds a fourth sport. Since version 2.2 ScoreDeck also runs on macOS 15 Sequoia, not only macOS 26."}
+        </p>
+        <div className="sd-feature-grid" style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
+          {newsItems.map((item) => (
+            <div key={item.title} style={{ border: "1px solid var(--border-primary)", background: "var(--bg-surface)", boxShadow: "var(--shadow-tactile-sm)" }}>
+              <Image
+                src={img(item.shot)}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                sizes="(max-width: 900px) 100vw, 33vw"
+                style={{ display: "block", width: "100%", height: "auto", aspectRatio: "2080 / 1400", objectFit: "cover", objectPosition: "top", borderBottom: "1px solid var(--border-subtle)" }}
+              />
+              <div style={{ padding: "1rem 1.2rem 1.2rem" }}>
+                <div style={{ ...cardTitle, fontSize: "1.15rem" }}>{item.title}</div>
+                <div style={cardText}>{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
         <a
-          href={APP_PAGE}
+          href={SCOREDECK_PAGE}
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono"
@@ -299,7 +334,7 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
           <Figure
             src={img("menubar-dark.png")}
             width={720}
-            height={1294}
+            height={1054}
             alt={isDe ? "Das Menüleisten-Panel mit laufenden und kommenden Spielen." : "The menu bar panel with the matches that are on and what comes next."}
             caption={isDe ? "Ein Klick auf die Menüleiste: alles, was läuft, und was als Nächstes kommt." : "One click on the menu bar: everything that is on, and what comes next."}
           />
@@ -331,15 +366,15 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       {/* 05 / TESTING */}
       <section id="testing" style={{ scrollMarginTop: 100, marginBottom: "3.5rem" }}>
         <SectionLabel number="06" label={isDe ? "TESTS" : "TESTING"} />
-        <h2 style={h2Style}>{isDe ? "164 Tests vor jedem Release" : "164 Tests Before Every Release"}</h2>
+        <h2 style={h2Style}>{isDe ? "210 Tests vor jedem Release" : "210 Tests Before Every Release"}</h2>
         <p style={pStyle}>
           {isDe
-            ? "164 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
-            : "164 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
+            ? "210 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
+            : "210 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
         </p>
         <div className="font-mono" style={{ background: "var(--bg-surface-subtle)", border: "1px solid var(--border-primary)", padding: "1.25rem", fontSize: "0.82rem", lineHeight: 1.75 }}>
           <div style={{ color: "var(--accent-primary)", fontWeight: 700, marginBottom: "0.4rem" }}>{isDe ? "RELEASE-SKRIPT:" : "RELEASE SCRIPT:"}</div>
-          <div>{isDe ? "1. führt alle 164 Tests aus" : "1. runs all 164 tests"}</div>
+          <div>{isDe ? "1. führt alle 210 Tests aus" : "1. runs all 210 tests"}</div>
           <div>{isDe ? "2. baut eine Kopie ohne persönliches Zertifikat" : "2. builds a copy signed without any personal certificate"}</div>
           <div>{isDe ? "3. bricht ab, wenn die App einen Home-Ordner-Pfad oder eine E-Mail-Adresse enthält" : "3. stops if the app contains a home folder path or an email address"}</div>
         </div>

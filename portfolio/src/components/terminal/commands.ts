@@ -1,5 +1,6 @@
 import { getLocalizedPath, getTranslation, type Locale, type Translations } from "@/locales";
 import { profile } from "@/data/profile";
+import { SCOREDECK_DOWNLOAD } from "@/lib/scoredeck";
 
 /* ------------------------------------------------------------------
    Output model. Plain data, so the terminal can render it however it
@@ -233,7 +234,7 @@ const PROJECTS = {
   scoredeck: {
     docs: "/projects/scoredeck",
     repo: "https://github.com/prashantsinha3698/score-deck",
-    live: "https://github.com/prashantsinha3698/score-deck/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg",
+    live: SCOREDECK_DOWNLOAD,
   },
 };
 

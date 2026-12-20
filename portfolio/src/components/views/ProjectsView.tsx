@@ -9,6 +9,7 @@ import FolderTab from "@/components/ui/FolderTab";
 import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getTranslation, Locale } from "@/locales";
+import { SCOREDECK_DOWNLOAD } from "@/lib/scoredeck";
 
 interface ProjectsViewProps {
   locale: Locale;
@@ -212,7 +213,7 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                 </Link>
 
                 <a
-                  href="https://github.com/prashantsinha3698/score-deck/releases/download/v2.01.4/ScoreDeck-2.1.4.dmg"
+                  href={SCOREDECK_DOWNLOAD}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-tactile-secondary"

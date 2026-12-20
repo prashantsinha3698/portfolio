@@ -21,8 +21,8 @@ const HOST = "portfolio.prashantsinha.dev";
 const icon = "../public/projects/scoredeck/icon.png";
 
 const cards = [
-  { out: "public/share/scoredeck.png", k: "Project 01 · Case study", h: "ScoreDeck", p: "A free Mac scoreboard for cricket, football and Formula 1: the problem, the design and the hard parts.", u: `${HOST}/projects/scoredeck`, b: "Swift · SwiftUI · WidgetKit", img: icon },
-  { out: "public/share/scoredeck-de.png", k: "Projekt 01 · Fallstudie", h: "ScoreDeck", p: "Eine kostenlose Mac-Anzeigetafel für Cricket, Fußball und Formel 1: Problem, Design und die kniffligen Teile.", u: `${HOST}/de/projects/scoredeck`, b: "Swift · SwiftUI · WidgetKit", img: icon },
+  { out: "public/share/scoredeck.png", k: "Project 01 · Case study", h: "ScoreDeck", p: "A free Mac scoreboard for cricket, football, basketball and Formula 1: the problem, the design and the hard parts.", u: `${HOST}/projects/scoredeck`, b: "Swift · SwiftUI · WidgetKit", img: icon },
+  { out: "public/share/scoredeck-de.png", k: "Projekt 01 · Fallstudie", h: "ScoreDeck", p: "Eine kostenlose Mac-Anzeigetafel für Cricket, Fußball, Basketball und Formel 1: Problem, Design und die kniffligen Teile.", u: `${HOST}/de/projects/scoredeck`, b: "Swift · SwiftUI · WidgetKit", img: icon },
 ];
 
 let drawn = 0;

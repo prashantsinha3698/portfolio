@@ -35,6 +35,7 @@ export const de: Translations = {
     locationBaseTag: "STANDORT",
     locationValue: "Raipur, Chhattisgarh, Indien",
     returnToTop: "NACH OBEN",
+    privacy: "DATENSCHUTZ",
     copyright: "© 2026 Prashant Sinha · Alle Rechte vorbehalten",
   },
   hero: {

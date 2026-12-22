@@ -189,6 +189,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        {/* Google Analytics and the cookie choice. One file for all the sites, kept in prashantsinha-dev/public. */}
+        <script async src="https://www.prashantsinha.dev/analytics.js" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

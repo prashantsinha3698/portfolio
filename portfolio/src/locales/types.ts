@@ -34,6 +34,7 @@ export interface FooterTranslations {
   locationBaseTag: string;
   locationValue: string;
   returnToTop: string;
+  privacy: string;
   copyright: string;
 }
 

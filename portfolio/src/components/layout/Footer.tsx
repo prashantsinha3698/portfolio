@@ -138,6 +138,13 @@ export default function Footer({ locale }: FooterProps) {
               >
                 [ EMAIL ]
               </a>
+
+              <a
+                href="https://prashantsinha.dev/privacy"
+                className="footer-bracket-link"
+              >
+                [ {f.privacy} ]
+              </a>
             </div>
           </div>
 

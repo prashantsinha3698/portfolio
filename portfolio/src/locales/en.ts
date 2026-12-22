@@ -35,6 +35,7 @@ export const en: Translations = {
     locationBaseTag: "LOCATION BASE",
     locationValue: "Raipur, Chhattisgarh, India",
     returnToTop: "RETURN TO TOP",
+    privacy: "PRIVACY",
     copyright: "© 2026 Prashant Sinha · All rights reserved",
   },
   hero: {

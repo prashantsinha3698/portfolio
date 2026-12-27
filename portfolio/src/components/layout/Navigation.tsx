@@ -130,6 +130,7 @@ export default function Navigation({ locale }: NavigationProps) {
           right: 0,
           width: "100%",
           zIndex: 900,
+          viewTransitionName: "site-header",
           background: "var(--bg-canvas)",
           borderBottom: "1px solid var(--border-primary)",
           transition: "box-shadow var(--motion-fast)",

@@ -9,7 +9,8 @@ import FolderTab from "@/components/ui/FolderTab";
 import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getTranslation, Locale } from "@/locales";
-import { SCOREDECK_DOWNLOAD } from "@/lib/scoredeck";
+import ProjectShot from "@/components/ui/ProjectShot";
+import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
 
 interface ProjectsViewProps {
   locale: Locale;
@@ -176,71 +177,82 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                 <StatusBadge status={p.card3Status} />
               </div>
 
-              <p style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.68, maxWidth: "800px", marginBottom: "1rem" }}>
-                {p.card3Desc}
-              </p>
+              <div className="project-shot-grid">
+                <div className="project-shot-text">
+                  <p style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.68, maxWidth: "800px", marginBottom: "1rem" }}>
+                    {p.card3Desc}
+                  </p>
 
-              <div
-                className="font-mono"
-                style={{
-                  fontSize: "0.75rem",
-                  color: "var(--ink-muted)",
-                  marginBottom: "1.25rem",
-                  padding: "0.5rem 0.75rem",
-                  background: "var(--bg-surface-subtle)",
-                  border: "1px solid var(--border-subtle)",
-                }}
-              >
-                {isDe
-                  ? "Entwicklung: Konzipiert und iterativ entwickelt mit Unterstützung von KI-Programmierwerkzeugen."
-                  : "Development: Designed and iterated with AI coding assistance."}
+                  <div
+                    className="font-mono"
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "var(--ink-muted)",
+                      marginBottom: "1.25rem",
+                      padding: "0.5rem 0.75rem",
+                      background: "var(--bg-surface-subtle)",
+                      border: "1px solid var(--border-subtle)",
+                    }}
+                  >
+                    {isDe
+                      ? "Entwicklung: Konzipiert und iterativ entwickelt mit Unterstützung von KI-Programmierwerkzeugen."
+                      : "Development: Designed and iterated with AI coding assistance."}
+                  </div>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.75rem" }}>
+                    <TechTag label="Swift 6.2" />
+                    <TechTag label="SwiftUI" />
+                    <TechTag label="WidgetKit" />
+                    <TechTag label="WebSockets" />
+                    <TechTag label="Swift Testing" />
+                    <TechTag label="macOS Keychain" />
+                  </div>
+
+                  <div className="btn-group project-btn-group btn-group-3" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.25rem" }}>
+                    <Link href={scoredeckUrl} className="btn-tactile-primary">
+                      <FileText size={14} />
+                      <span>DETAILS</span>
+                      <ArrowRight size={14} />
+                    </Link>
+
+                    <a
+                      href={SCOREDECK_DOWNLOAD}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile-secondary"
+                    >
+                      <Download size={14} />
+                      <span>{p.card3CtaDownload}</span>
+                    </a>
+
+                    <a
+                      href="https://github.com/prashantsinha3698/score-deck"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile-secondary"
+                    >
+                      <GitHubIcon size={14} />
+                      <span>GITHUB REPO</span>
+                    </a>
+                  </div>
+                  <a
+                    href="https://prashantsinha.dev/apps/score-deck"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono"
+                    style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", marginTop: "1rem", fontSize: "0.78rem", fontWeight: 600, color: "var(--accent-primary)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                  >
+                    {isDe ? "App-Seite mit spielbarer Notch" : "App page with a playable notch"}: prashantsinha.dev/apps/score-deck <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="project-shot-area">
+                  <ProjectShot
+                    {...scoredeckShot(isDe)}
+                    href={scoredeckUrl}
+                    linkLabel={isDe ? "ScoreDeck: Projekt ansehen" : "ScoreDeck: view project"}
+                  />
+                </div>
               </div>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.75rem" }}>
-                <TechTag label="Swift 6.2" />
-                <TechTag label="SwiftUI" />
-                <TechTag label="WidgetKit" />
-                <TechTag label="WebSockets" />
-                <TechTag label="Swift Testing" />
-                <TechTag label="macOS Keychain" />
-              </div>
-
-              <div className="btn-group project-btn-group btn-group-3" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.25rem" }}>
-                <Link href={scoredeckUrl} className="btn-tactile-primary">
-                  <FileText size={14} />
-                  <span>DETAILS</span>
-                  <ArrowRight size={14} />
-                </Link>
-
-                <a
-                  href={SCOREDECK_DOWNLOAD}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile-secondary"
-                >
-                  <Download size={14} />
-                  <span>{p.card3CtaDownload}</span>
-                </a>
-
-                <a
-                  href="https://github.com/prashantsinha3698/score-deck"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile-secondary"
-                >
-                  <GitHubIcon size={14} />
-                  <span>GITHUB REPO</span>
-                </a>
-              </div>
-              <a
-                href="https://prashantsinha.dev/apps/score-deck"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono"
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", marginTop: "1rem", fontSize: "0.78rem", fontWeight: 600, color: "var(--accent-primary)", textDecoration: "underline", textUnderlineOffset: "3px" }}
-              >
-                {isDe ? "App-Seite mit spielbarer Notch" : "App page with a playable notch"}: prashantsinha.dev/apps/score-deck <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
             </div>
           </div>
 

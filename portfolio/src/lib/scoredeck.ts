@@ -4,3 +4,14 @@
  */
 export const SCOREDECK_PAGE = "https://prashantsinha.dev/apps/score-deck";
 export const SCOREDECK_DOWNLOAD = `${SCOREDECK_PAGE}/download`;
+
+/** The picture on the cards that grows into the one at the top of the case study. */
+export const scoredeckShot = (isDe: boolean) => ({
+  id: "scoredeck",
+  src: "/projects/scoredeck/hero.png",
+  width: 1920,
+  height: 960,
+  alt: isDe
+    ? "ScoreDeck auf einem Mac: Spielstand in der Menüleiste, ein Tor an der Notch, das Fenster mit einem Cricket-Spiel und ein Widget."
+    : "ScoreDeck on a Mac: the score in the menu bar, a goal at the notch, the window with a cricket match and a widget.",
+});

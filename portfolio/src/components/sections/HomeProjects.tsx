@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import SectionLabel from "@/components/ui/SectionLabel";
@@ -11,7 +11,17 @@ import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "luci
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getLocaleFromPathname, getTranslation, Locale } from "@/locales";
 import ScrollReveal, { ParallaxReveal } from "@/components/ui/ScrollReveal";
-import { SCOREDECK_DOWNLOAD } from "@/lib/scoredeck";
+import ProjectShot from "@/components/ui/ProjectShot";
+import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
+
+// Matches the breakpoint in globals.css that swaps the folder tabs for stacked cards.
+const TABS_QUERY = "(min-width: 769px)";
+
+const subscribeToTabs = (onChange: () => void) => {
+  const query = window.matchMedia(TABS_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
 
 interface CardContentProps {
   locale: Locale;
@@ -449,10 +459,34 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
   );
 }
 
-function ScoreDeckCardContent({ locale }: CardContentProps) {
+function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: boolean }) {
   const t = getTranslation(locale);
   const hp = t.homeProjects;
   const isDe = locale === "de";
+  const caseStudyUrl = isDe ? "/de/projects/scoredeck" : "/projects/scoredeck";
+  const highlights = [
+    {
+      value: "210 / 210",
+      label: isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS",
+      detail: isDe
+        ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."
+        : "Swift Testing against recorded service answers, with no network.",
+    },
+    {
+      value: "44",
+      label: isDe ? "NOTCH-MOMENTE" : "NOTCH MOMENTS",
+      detail: isDe
+        ? "Eine eigene Animation für jedes Ereignis, vom Wicket bis zum Rennstart."
+        : "Its own animation for each event, from a wicket to a race start.",
+    },
+    {
+      value: "8",
+      label: isDe ? "KOSTENLOSE DATENDIENSTE" : "FREE DATA SERVICES",
+      detail: isDe
+        ? "Direkt vom Mac abgefragt. Kein Server, kein Konto, kein Tracking."
+        : "Called straight from the Mac. No server, no account, no tracking.",
+    },
+  ];
 
   return (
     <>
@@ -490,18 +524,8 @@ function ScoreDeckCardContent({ locale }: CardContentProps) {
       </div>
 
       {/* Content Grid */}
-      <div
-        style={{
-          padding: "2.25rem 2rem",
-          display: "grid",
-          gridTemplateColumns: "1.25fr 0.75fr",
-          gap: "3rem",
-          alignItems: "start",
-        }}
-        className="project-home-grid"
-      >
-        {/* Left Column */}
-        <div>
+      <div className="project-shot-grid" style={{ padding: "2.25rem 2rem" }}>
+        <div className="project-shot-text">
           <h3
             className="font-display"
             style={{
@@ -568,7 +592,7 @@ function ScoreDeckCardContent({ locale }: CardContentProps) {
 
           {/* Action Buttons */}
           <div className="btn-group project-btn-group btn-group-3" style={{ marginTop: "1rem" }}>
-            <Link href={isDe ? "/de/projects/scoredeck" : "/projects/scoredeck"} className="btn-tactile-primary">
+            <Link href={caseStudyUrl} className="btn-tactile-primary">
               <FileText size={14} />
               <span>{isDe ? "PROJEKT ANSEHEN" : "VIEW PROJECT"}</span>
             </Link>
@@ -604,74 +628,29 @@ function ScoreDeckCardContent({ locale }: CardContentProps) {
           </a>
         </div>
 
-        {/* Right Column: Key Highlights */}
-        <div
-          style={{
-            background: "var(--bg-surface-subtle)",
-            border: "1px solid var(--border-subtle)",
-            padding: "1.5rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.25rem",
-          }}
-        >
-          <div
-            className="font-mono"
-            style={{
-              fontSize: "0.72rem",
-              color: "var(--ink-muted)",
-              letterSpacing: "0.06em",
-              fontWeight: 600,
-            }}
-          >
-            {isDe ? "SYSTEM-HIGHLIGHTS" : "SYSTEM HIGHLIGHTS"}
-          </div>
+        <div className="project-shot-area">
+          <ProjectShot
+            {...scoredeckShot(isDe)}
+            href={caseStudyUrl}
+            linkLabel={isDe ? "ScoreDeck: Projekt ansehen" : "ScoreDeck: view project"}
+            active={active}
+          />
+        </div>
 
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              210 / 210
+        <div className="project-shot-stats">
+          {highlights.map((item) => (
+            <div key={item.label}>
+              <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
+                {item.value}
+              </div>
+              <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
+                {item.label}
+              </div>
+              <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
+                {item.detail}
+              </div>
             </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."
-                : "Swift Testing against recorded service answers, with no network."}
-            </div>
-          </div>
-
-          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
-
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              44
-            </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "NOTCH-MOMENTE" : "NOTCH MOMENTS"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Eine eigene Animation für jedes Ereignis, vom Wicket bis zum Rennstart."
-                : "Its own animation for each event, from a wicket to a race start."}
-            </div>
-          </div>
-
-          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
-
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              8
-            </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "KOSTENLOSE DATENDIENSTE" : "FREE DATA SERVICES"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Direkt vom Mac abgefragt. Kein Server, kein Konto, kein Tracking."
-                : "Called straight from the Mac. No server, no account, no tracking."}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </>
@@ -684,6 +663,9 @@ interface HomeProjectsProps {
 
 export default function HomeProjects({ locale }: HomeProjectsProps) {
   const [activeTab, setActiveTab] = useState<0 | 1 | 2>(0);
+  // Every card is rendered twice, as a tab and stacked, and CSS hides one. This is read
+  // once, here, so both copies change over in the same update.
+  const tabsVisible = useSyncExternalStore(subscribeToTabs, () => window.matchMedia(TABS_QUERY).matches, () => true);
   const pathname = usePathname();
   const activeLocale = locale || getLocaleFromPathname(pathname);
   const t = getTranslation(activeLocale);
@@ -789,7 +771,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
                 zIndex: 2,
               }}
             >
-              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} />}
+              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} active={tabsVisible} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} />}
             </div>
           </div>
         </ScrollReveal>
@@ -815,7 +797,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
                   zIndex: 2,
                 }}
               >
-                <ScoreDeckCardContent locale={activeLocale} />
+                <ScoreDeckCardContent locale={activeLocale} active={!tabsVisible} />
               </div>
             </div>
           </ScrollReveal>

@@ -6,7 +6,8 @@ import { GitHubIcon } from "@/components/ui/SocialIcons";
 import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentationLayout";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getTranslation, Locale } from "@/locales";
-import { SCOREDECK_DOWNLOAD, SCOREDECK_PAGE } from "@/lib/scoredeck";
+import ProjectShot from "@/components/ui/ProjectShot";
+import { SCOREDECK_DOWNLOAD, SCOREDECK_PAGE, scoredeckShot } from "@/lib/scoredeck";
 
 interface ScoreDeckViewProps {
   locale: Locale;
@@ -174,6 +175,14 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       developmentNote={s.devNote}
       technologies={technologies}
       metrics={s.metrics}
+      cover={
+        <>
+          <ProjectShot {...scoredeckShot(isDe)} eager />
+          <p className="font-mono" style={{ marginTop: "0.9rem", fontSize: "0.75rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
+            {isDe ? "Menüleiste, Notch, Fenster und Widget auf einen Blick." : "The menu bar, the notch, the window and a widget at once."}
+          </p>
+        </>
+      }
       chapters={s.chapters}
       nextProject={{ label: "OnyxFlow", href: isDe ? "/de/projects/onyxflow" : "/projects/onyxflow" }}
       actions={
@@ -207,13 +216,6 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             ? "Die App ist kostenlos und Open Source unter GPL-3.0. Sie hat kein Konto, keine Werbung, kein Tracking und keinen Server."
             : "It is free and open source under GPL-3.0. It has no account, ads or tracking, and no server."}
         </p>
-        <Figure
-          src={img("hero.png")}
-          width={1920}
-          height={960}
-          alt={isDe ? "ScoreDeck auf einem Mac: Spielstand in der Menüleiste, ein Tor an der Notch, das Fenster mit einem Cricket-Spiel und ein Widget." : "ScoreDeck on a Mac: the score in the menu bar, a goal at the notch, the window with a cricket match and a widget."}
-          caption={isDe ? "Menüleiste, Notch, Fenster und Widget auf einen Blick." : "The menu bar, the notch, the window and a widget at once."}
-        />
         <Figure
           src={img("scorecard-light.png")}
           width={2080}

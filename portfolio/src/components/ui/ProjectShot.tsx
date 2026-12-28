@@ -42,7 +42,7 @@ export default function ProjectShot({ id, src, width, height, alt, href, linkLab
           height={height}
           // The same on every page, so the browser reuses the file it already has
           // and the picture is ready the moment it starts to move.
-          sizes="(max-width: 1100px) 92vw, 52vw"
+          sizes="(max-width: 1100px) 92vw, 80vw"
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
           decoding={eager ? "sync" : "async"}

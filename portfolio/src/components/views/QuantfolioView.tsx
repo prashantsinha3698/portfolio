@@ -6,7 +6,8 @@ import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentation
 import SectionLabel from "@/components/ui/SectionLabel";
 import ProjectShot from "@/components/ui/ProjectShot";
 import { getTranslation, Locale } from "@/locales";
-import { quantfolioShot } from "@/lib/quantfolio";
+import QuantfolioShow from "@/components/showcase/shows/QuantfolioShow";
+import { QUANTFOLIO_DEMO, QUANTFOLIO_REPO, quantfolioShot } from "@/lib/quantfolio";
 
 interface QuantfolioViewProps {
   locale: Locale;
@@ -22,7 +23,7 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
     "SciPy",
     "FastAPI",
     "React",
-    "Plotly",
+    "TypeScript",
     "NumPy",
     "Apache Parquet",
   ];
@@ -31,11 +32,11 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
     ? [
         {
           title: "Singuläre Kovarianzmatrizen",
-          desc: "Wenn zwei Assets nahezu identisch korrelieren oder die Datenhistorie zu kurz ist, wird die Stichproben-Kovarianzmatrix nicht-invertierbar. Durch Ledoit-Wolf-Shrinkage wird die Matrix in Richtung einer Diagonalmatrix geschrumpft, um die positive Semidefinitheit rechnerisch zu garantieren.",
+          desc: "Wenn zwei Assets nahezu identisch korrelieren oder die Datenhistorie zu kurz ist, wird die Stichproben-Kovarianzmatrix nicht-invertierbar. Dann wird die Matrix um 5 % in Richtung ihrer Diagonale geschrumpft, um die positive Semidefinitheit rechnerisch zu garantieren.",
         },
         {
           title: "Konvergenzfehler des Solvers",
-          desc: "Strikte Gleichungsnebenbedingungen (wie eine exakte Summe der Gewichte von 1,0) können bei zu hoch gewählten Renditezielen zum Abbruch numerischer Solver führen. Die Implementierung von Schrankenprüfungen und Fallback-Algorithmen gewährleistet eine stabile Ausführung.",
+          desc: "Strikte Gleichungsnebenbedingungen (wie eine exakte Summe der Gewichte von 1,0) können bei zu hoch gewählten Renditezielen zum Abbruch numerischer Solver führen. Unerfüllbare Grenzen werden deshalb vorab mit einer Begründung abgelehnt, und die Kurve endet bei der höchsten Rendite, die die Grenzen zulassen.",
         },
         {
           title: "Latenz durch wiederholte API-Abfragen",
@@ -45,11 +46,11 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
     : [
         {
           title: "Singular Covariance Matrices",
-          desc: "When two assets move almost identically or data history is short, the sample covariance matrix can become non-invertible. Using Ledoit-Wolf shrinkage shrinks the sample matrix toward a diagonal target to ensure positive semi-definiteness.",
+          desc: "When two assets move almost identically or data history is short, the sample covariance matrix can become non-invertible. When that happens, the matrix is shrunk 5% toward its own diagonal to ensure positive semi-definiteness.",
         },
         {
           title: "Solver Convergence Failures",
-          desc: "Strict equality constraints like requiring weights to sum to exactly 1.0 can cause numerical solvers to fail if return targets are set too high. Adding bound checks and fallback solvers keeps the engine stable.",
+          desc: "Strict equality constraints like requiring weights to sum to exactly 1.0 can cause numerical solvers to fail if return targets are set too high. So limits that cannot be met are refused up front with a reason, and the curve stops at the highest return the limits allow.",
         },
         {
           title: "Slow API Polling",
@@ -62,13 +63,13 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
         { tier: "Schicht 1: Dateningestion & Parquet-Cache", desc: "Lädt historische Schlusskurse und speichert tägliche Partitionen lokal ab, um Ratenbegrenzungen zu vermeiden." },
         { tier: "Schicht 2: Kovarianz- & Risikoberechnungen", desc: "Berechnet Renditen, annualisierte Volatilität, Value at Risk (VaR) sowie bereinigte Kovarianzmatrizen." },
         { tier: "Schicht 3: SciPy SLSQP Solver", desc: "Sequential Least Squares Solver zur Ermittlung optimaler Gewichtsvektoren für Sharpe-Ratio- und Minimalvarianz-Ziele." },
-        { tier: "Schicht 4: FastAPI & React Schnittstelle", desc: "FastAPI REST-Endpunkte liefern aggregierte JSON-Daten an ein React-Frontend mit interaktiven Plotly-Diagrammen." },
+        { tier: "Schicht 4: FastAPI & React Schnittstelle", desc: "FastAPI REST-Endpunkte liefern aggregierte JSON-Daten an ein React-Frontend mit eigenen SVG-Diagrammen." },
       ]
     : [
         { tier: "Tier 1: Data Ingestion and Parquet Cache", desc: "Downloads historical closes and stores daily partitions locally to prevent rate limiting." },
         { tier: "Tier 2: Covariance and Risk Calculations", desc: "Calculates returns, annual volatility, Value at Risk (VaR), and covariance matrices." },
         { tier: "Tier 3: SciPy SLSQP Solver", desc: "Sequential Least Squares solver finding optimal weight vectors for Sharpe and minimum variance targets." },
-        { tier: "Tier 4: FastAPI and React Interface", desc: "FastAPI REST endpoints serving JSON data to a React frontend with Plotly charts." },
+        { tier: "Tier 4: FastAPI and React Interface", desc: "FastAPI REST endpoints serving JSON data to a React frontend with hand-built SVG charts." },
       ];
 
   const invariantItems = isDe
@@ -99,30 +100,23 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
 
   return (
     <ProjectDocumentationLayout
-      projectNumber="03"
       title="Quantfolio"
       tagline={q.tagline}
       description={q.description}
-      status={q.personalProjectLabel}
+      status={q.status}
       developmentNote={q.devNote}
       technologies={technologies}
       metrics={q.metrics}
-      cover={
-        <>
-          <ProjectShot {...quantfolioShot(isDe)} eager />
-          <p className="font-mono" style={{ marginTop: "0.9rem", fontSize: "0.75rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
-            {isDe
-              ? "Der Optimierer mit einem Beispielportfolio. Der Stern markiert die höchste Sharpe-Ratio."
-              : "The optimizer with an example portfolio. The star marks the highest Sharpe ratio."}
-          </p>
-        </>
-      }
+      stage="#0C4750"
+      frame="#F6C252"
+      cover={<ProjectShot {...quantfolioShot(isDe)} eager />}
+      showcase={<QuantfolioShow isDe={isDe} />}
       chapters={q.chapters}
       prevProject={{ label: "OnyxFlow", href: isDe ? "/de/projects/onyxflow" : "/projects/onyxflow" }}
       actions={
         <>
           <a
-            href="https://quantfolio-prashant-project.vercel.app/"
+            href={QUANTFOLIO_DEMO}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-tactile-primary"
@@ -131,7 +125,7 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
             <ExternalLink size={15} /> <span>{isDe ? "LIVE-DEMO" : "LIVE DEMO"}</span>
           </a>
           <a
-            href="https://github.com/prashantsinha3698/quantfolio"
+            href={QUANTFOLIO_REPO}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-tactile-secondary"
@@ -242,8 +236,8 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
         </h2>
         <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.7, marginBottom: "1.25rem" }}>
           {isDe
-            ? "Ich habe 22 automatisierte Pytest-Unit-Tests implementiert, um die mathematische Konsistenz vor jeder Codeänderung kontinuierlich zu überprüfen."
-            : "I wrote 22 automated Pytest unit tests to verify mathematical consistency before deploying code changes."}
+            ? "42 automatisierte Pytest-Tests prüfen die Formeln, dass alle Ansichten dasselbe Portfolio beschreiben und dass Fehler wie ein unbekanntes Symbol mit einer Begründung abgelehnt werden."
+            : "42 automated Pytest tests check the formulas, that every screen describes the same portfolio, and that mistakes such as an unknown symbol are refused with a reason."}
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1rem" }}>
@@ -277,8 +271,8 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
           </p>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.92rem", color: "var(--ink-secondary)", lineHeight: 1.68 }}>
             {isDe
-              ? "Ich löste dies durch vorgeschaltete Korrelationsprüfungen und eine geringfügige Regularisierungsstrafe, die dem Solver stets einen eindeutigen Konvergenzgradienten bietet."
-              : "I resolved this by adding asset correlation checks and applying a small regularization penalty to ensure the solver always converges on a clear local minimum."}
+              ? "Ist die Matrix nicht mehr sauber lösbar, wird sie deshalb leicht in Richtung ihrer Diagonale geschrumpft. Findet der Solver die beste Sharpe-Ratio trotzdem nicht, startet er noch einmal bei der Mischung mit dem geringsten Risiko."
+              : "So when the matrix is no longer well behaved, it is shrunk slightly toward its diagonal. If the solver still cannot find the best Sharpe ratio, it starts again from the mix with the lowest risk."}
           </p>
         </div>
       </section>

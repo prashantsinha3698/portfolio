@@ -244,7 +244,7 @@ export interface ProjectsPageTranslations {
 
 export interface ProjectDocTranslations {
   breadcrumbProjects: string;
-  personalProjectLabel: string;
+  status: string;
   devNote: string;
   technologiesHeader: string;
   chaptersHeader: string;

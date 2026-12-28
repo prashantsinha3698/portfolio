@@ -1,8 +1,8 @@
 "use client";
 
-import { Code } from "lucide-react";
-import { GitHubIcon } from "@/components/ui/SocialIcons";
 import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentationLayout";
+import OnyxReplay from "@/components/showcase/OnyxReplay";
+import OnyxflowShow from "@/components/showcase/shows/OnyxflowShow";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getTranslation, Locale } from "@/locales";
 
@@ -250,43 +250,30 @@ export default function OnyxflowView({ locale }: OnyxflowViewProps) {
   return (
     <ProjectDocumentationLayout
       locale={locale}
-      projectNumber="02"
       title="OnyxFlow"
       tagline={o.tagline}
       description={o.description}
-      status={isDe ? "Eigenes Projekt" : "Personal Project"}
+      status={o.status}
       developmentNote={o.devNote}
       technologies={technologies}
       metrics={o.metrics}
+      stage="#CF3F24"
+      cover={<OnyxReplay isDe={isDe} />}
+      showcase={<OnyxflowShow isDe={isDe} />}
       chapters={o.chapters}
       prevProject={{ label: "ScoreDeck", href: isDe ? "/de/projects/scoredeck" : "/projects/scoredeck" }}
       nextProject={{ label: "Quantfolio", href: isDe ? "/de/projects/quantfolio" : "/projects/quantfolio" }}
       actions={
-        <>
-          <a
-            href="https://github.com/prashantsinha3698"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-tactile-primary"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
-          >
-            <GitHubIcon size={15} /> <span>GITHUB REPO</span>
-          </a>
-          <a
-            href="#architecture"
-            className="btn-tactile-secondary"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
-          >
-            <Code size={15} /> <span>{isDe ? "ARCHITEKTUR" : "ARCHITECTURE"}</span>
-          </a>
-        </>
+        <a href="#status" className="btn-tactile-primary">
+          <span>{isDe ? "STAND DER DINGE" : "WHERE IT STANDS"}</span>
+        </a>
       }
     >
       {/* 01 / OVERVIEW */}
       <section id="overview" style={{ scrollMarginTop: 100, marginBottom: "3.5rem" }}>
         <SectionLabel number="01" label={isDe ? "ÜBERSICHT" : "OVERVIEW"} />
         <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.85rem", fontWeight: 400, letterSpacing: "0.02em", margin: "0.5rem 0 1.25rem" }}>
-          {isDe ? "Warum ich dieses System gebaut habe" : "Why I Built This System"}
+          {isDe ? "Warum ich dieses System baue" : "Why I Am Building This System"}
         </h2>
 
         <div style={{ border: "1px solid var(--border-primary)", background: "var(--bg-surface)", padding: "1.75rem 2rem", boxShadow: "var(--shadow-tactile-sm)" }}>

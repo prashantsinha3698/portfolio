@@ -288,7 +288,7 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                   </div>
                 </div>
 
-                <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
+                <StatusBadge status={isDe ? "In Entwicklung" : "In development"} />
               </div>
 
               <p style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.68, maxWidth: "800px", marginBottom: "1rem" }}>
@@ -327,15 +327,9 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                   <ArrowRight size={14} />
                 </Link>
 
-                <a
-                  href="https://github.com/prashantsinha3698"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile-secondary"
-                >
-                  <GitHubIcon size={14} />
-                  <span>GITHUB REPO</span>
-                </a>
+                <Link href={`${onyxflowUrl}#status`} className="btn-tactile-secondary">
+                  <span>{isDe ? "STAND DER DINGE" : "WHERE IT STANDS"}</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -401,7 +395,7 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                     <TechTag label="FastAPI" />
                     <TechTag label="SciPy" />
                     <TechTag label="React" />
-                    <TechTag label="Plotly" />
+                    <TechTag label="TypeScript" />
                     <TechTag label="NumPy" />
                     <TechTag label="Apache Parquet" />
                   </div>

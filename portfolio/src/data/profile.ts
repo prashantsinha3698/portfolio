@@ -9,7 +9,7 @@ export const profile = {
     "Systems Thinker",
     "Independent Builder",
   ],
-  bio: "I build software for a living and spend time understanding what happens around it. My work moved from e-commerce experiments and Salesforce at Tata Consultancy Services to exam preparation, a coffee shop in Raipur, and an algorithmic trading platform called OnyxFlow.",
+  bio: "I build software for a living and spend time understanding what happens around it. My work moved from e-commerce experiments and Salesforce at Tata Consultancy Services to exam preparation, a coffee shop in Raipur, and an algorithmic trading platform I am still building, called OnyxFlow.",
   base: "Raipur, India",
   experienceYears: "3+ years Salesforce",
   currentBuild: "OnyxFlow",

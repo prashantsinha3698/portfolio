@@ -3,7 +3,7 @@ import OnyxflowView from "@/components/views/OnyxflowView";
 
 export const metadata: Metadata = {
   title: "OnyxFlow Project Case Study | Prashant Sinha",
-  description: "Technical case study of OnyxFlow, an algorithmic market data and execution engine built by Prashant Sinha.",
+  description: "OnyxFlow is a crypto futures trading engine in development. See how it is built, pull the plug on a simulation, and read what is being tested.",
   alternates: {
     canonical: "/projects/onyxflow",
     languages: {

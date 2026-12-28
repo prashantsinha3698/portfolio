@@ -60,7 +60,7 @@ function OnyxFlowCardContent({ locale }: CardContentProps) {
           >
             PROJECT 02
           </span>
-          <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
+          <StatusBadge status={isDe ? "In Entwicklung" : "In development"} />
         </div>
 
         <span className="font-mono" style={{ fontSize: "0.74rem", color: "var(--ink-muted)" }}>
@@ -153,15 +153,9 @@ function OnyxFlowCardContent({ locale }: CardContentProps) {
               <span>{isDe ? "PROJEKT ANSEHEN" : "VIEW PROJECT"}</span>
             </Link>
 
-            <a
-              href="https://github.com/prashantsinha3698"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-tactile-secondary"
-            >
-              <GitHubIcon size={14} />
-              <span>GITHUB REPO</span>
-            </a>
+            <Link href={isDe ? "/de/projects/onyxflow#status" : "/projects/onyxflow#status"} className="btn-tactile-secondary">
+              <span>{isDe ? "STAND DER DINGE" : "WHERE IT STANDS"}</span>
+            </Link>
           </div>
         </div>
 
@@ -266,11 +260,11 @@ function QuantfolioCardContent({ locale, active }: CardContentProps & { active: 
   const caseStudyUrl = isDe ? "/de/projects/quantfolio" : "/projects/quantfolio";
   const highlights = [
     {
-      value: "22 / 22",
-      label: isDe ? "TEST-SUITE (INVARIANTEN)" : "UNIT TEST SUITE",
+      value: "42 / 42",
+      label: isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS",
       detail: isDe
-        ? "Automatisierte Tests für mathematische Randfälle und Summenrestriktionen der Gewichte."
-        : "Automated tests covering mathematical edge cases and weight sum constraints.",
+        ? "Sie prüfen die Formeln, die Gewichtsgrenzen und den Umgang mit fehlerhaften Anfragen."
+        : "They cover the formulas, the weight limits and what happens when a request is wrong.",
     },
     {
       value: "SLSQP",
@@ -387,7 +381,7 @@ function QuantfolioCardContent({ locale, active }: CardContentProps & { active: 
             <TechTag label="SciPy" />
             <TechTag label="FastAPI" />
             <TechTag label="React" />
-            <TechTag label="Plotly" />
+            <TechTag label="TypeScript" />
             <TechTag label="NumPy" />
           </div>
 

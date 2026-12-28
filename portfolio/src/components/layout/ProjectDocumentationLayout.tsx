@@ -5,12 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
-import SectionLabel from "@/components/ui/SectionLabel";
-import StatusBadge from "@/components/ui/StatusBadge";
 import TechTag from "@/components/ui/TechTag";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { getLocaleFromPathname, getLocalizedPath, Locale } from "@/locales";
 import { smoothScrollToElement } from "@/lib/scroll";
+import ShowHero from "@/components/showcase/ShowHero";
+import "@/components/showcase/showcase.css";
 
 export interface ProjectChapter {
   id: string;
@@ -25,7 +25,6 @@ export interface ProjectMetric {
 
 export interface ProjectDocumentationLayoutProps {
   locale?: Locale;
-  projectNumber: string;
   title: string;
   tagline: string;
   description: string;
@@ -33,8 +32,14 @@ export interface ProjectDocumentationLayoutProps {
   developmentNote: string;
   technologies: string[];
   actions?: React.ReactNode;
-  /** The project's picture, beside the title (above it on small screens). */
-  cover?: React.ReactNode;
+  /** The product's colour, behind its picture and its 3D stage. */
+  stage: string;
+  /** Another colour behind the main picture, for a product whose screens already have the stage colour. */
+  frame?: string;
+  /** The project's picture, or something to try, under the name. */
+  cover: React.ReactNode;
+  /** The product page: everything between the picture and the written case study. */
+  showcase: React.ReactNode;
   metrics?: ProjectMetric[];
   chapters: ProjectChapter[];
   prevProject?: { label: string; href: string };
@@ -44,7 +49,6 @@ export interface ProjectDocumentationLayoutProps {
 
 export default function ProjectDocumentationLayout({
   locale,
-  projectNumber,
   title,
   tagline,
   description,
@@ -52,7 +56,10 @@ export default function ProjectDocumentationLayout({
   developmentNote,
   technologies,
   actions,
+  stage,
+  frame = stage,
   cover,
+  showcase,
   metrics,
   chapters,
   prevProject,
@@ -61,28 +68,11 @@ export default function ProjectDocumentationLayout({
 }: ProjectDocumentationLayoutProps) {
   const [activeChapter, setActiveChapter] = useState<string>(chapters[0]?.id || "");
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [scrollY, setScrollY] = useState<number>(0);
 
   const pathname = usePathname();
   const activeLocale = locale || getLocaleFromPathname(pathname);
   const isDe = activeLocale === "de";
   const projectsUrl = isDe ? "/de/projects" : "/projects";
-
-  // Parallax scroll listener
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrollY(window.scrollY);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // IntersectionObserver to sync active chapter with natural scroll position
   useEffect(() => {
@@ -120,164 +110,51 @@ export default function ProjectDocumentationLayout({
     <div style={{ minHeight: "100vh", width: "100%", display: "flex", flexDirection: "column", background: "var(--bg-canvas)", color: "var(--ink-primary)" }}>
       <Navigation locale={activeLocale} />
 
-      <main id="main-content" style={{ flex: 1, width: "100%", paddingBottom: "6rem" }}>
-        {/* Full Width Top Band with Parallax Depth */}
-        <div
-          className="project-hero-band"
-          style={{
-            borderBottom: "1px solid var(--border-subtle)",
-            background: "var(--bg-surface-subtle)",
-            padding: "3rem 0 3.5rem",
-            position: "relative",
-            overflow: "hidden",
-            width: "100%",
+      <main id="main-content" className="show" style={{ "--stage": stage, "--frame": frame } as React.CSSProperties}>
+        <ShowHero
+          name={title}
+          tagline={tagline}
+          status={status}
+          crumb={{ href: projectsUrl, label: isDe ? "Projekte" : "Projects" }}
+          actions={actions}
+          skip={{
+            label: isDe ? "Direkt zur Fallstudie" : "Skip to the case study",
+            onClick: () => smoothScrollToElement("case-study", { duration: 700, offset: -59 }),
           }}
         >
-          {/* Subtle Parallax Background Layer */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              top: "-50px",
-              left: 0,
-              right: 0,
-              bottom: "-50px",
-              backgroundImage: "radial-gradient(var(--border-subtle) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-              opacity: 0.5,
-              transform: `translateY(${scrollY * 0.18}px)`,
-              pointerEvents: "none",
-              willChange: "transform",
-            }}
-          />
+          {cover}
+        </ShowHero>
 
-          <div style={{ width: "100%", paddingInline: "clamp(1.25rem, 4vw, 4.5rem)", position: "relative", zIndex: 2 }}>
-            {/* Breadcrumb */}
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontFamily: "var(--font-mono)", fontSize: "0.8rem", color: "var(--ink-muted)", marginBottom: "1.5rem" }}>
-              <Link href={projectsUrl} style={{ color: "var(--ink-secondary)", textDecoration: "none" }}>
-                {isDe ? "Projekte" : "Projects"}
-              </Link>
-              <span>/</span>
-              <span style={{ color: "var(--accent-primary)", fontWeight: 700 }}>{title}</span>
-            </div>
+        {showcase}
 
-            {/* Project Title Card */}
-            <div
-              style={{
-                border: "1px solid var(--border-primary)",
-                background: "var(--bg-surface)",
-                padding: "2.75rem 2.5rem",
-                boxShadow: "var(--shadow-tactile)",
-                width: "100%",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem", marginBottom: "1rem" }}>
-                <SectionLabel number={projectNumber} label={isDe ? "EIGENES PROJEKT" : "PERSONAL PROJECT"} />
-                <StatusBadge status={status} />
+        {/* The written case study starts here */}
+        <section id="case-study" className="spec">
+          <h2>{isDe ? "Unter der Haube" : "Under the hood"}</h2>
+          <div className="spec-grid">
+            <div>
+              <p>{description}</p>
+              <div className="spec-tech">
+                {technologies.map((tech) => (
+                  <TechTag key={tech} label={tech} />
+                ))}
               </div>
-
-              <div className={cover ? "project-shot-grid is-lead" : undefined}>
-                <div className={cover ? "project-shot-text" : undefined}>
-                  <h1
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "clamp(2.6rem, 6vw, 4.25rem)",
-                      fontWeight: 700,
-                      letterSpacing: "-0.04em",
-                      lineHeight: 1.05,
-                      marginBottom: "0.75rem",
-                      color: "var(--ink-primary)",
-                    }}
-                  >
-                    {title}
-                  </h1>
-
-                  <div className="font-mono" style={{ fontSize: "1.1rem", color: "var(--accent-primary)", fontWeight: 700, marginBottom: "1.25rem" }}>
-                    {tagline}
-                  </div>
-
-                  <p style={{ fontFamily: "var(--font-sans)", fontSize: "1.05rem", color: "var(--ink-secondary)", maxWidth: 960, lineHeight: 1.7, marginBottom: "1.5rem" }}>
-                    {description}
-                  </p>
-
-                  {/* AI Development Disclosure Note */}
-                  <div
-                    className="font-mono"
-                    style={{
-                      fontSize: "0.82rem",
-                      color: "var(--ink-muted)",
-                      marginBottom: "1.75rem",
-                      padding: "0.9rem 1.25rem",
-                      background: "var(--bg-surface-subtle)",
-                      border: "1px solid var(--border-subtle)",
-                      lineHeight: 1.6,
-                      maxWidth: 960,
-                    }}
-                  >
-                    {developmentNote}
-                  </div>
-
-                  {/* Technologies Used In This Project */}
-                  <div style={{ marginBottom: "1.75rem" }}>
-                    <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--ink-muted)", marginBottom: "0.5rem", fontWeight: 700, letterSpacing: "0.06em" }}>
-                      {isDe ? "IN DIESEM PROJEKT VERWENDETE TECHNOLOGIEN:" : "TECHNOLOGIES USED IN THIS PROJECT:"}
-                    </div>
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                      {technologies.map((tech) => (
-                        <TechTag key={tech} label={tech} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                {cover && <div className="project-shot-area">{cover}</div>}
-              </div>
-
-              {/* Action Buttons */}
-              {actions && (
-                <div className="project-doc-actions" style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center", paddingTop: "1.5rem", borderTop: "1px solid var(--border-subtle)" }}>
-                  {actions}
-                </div>
-              )}
+              <p className="spec-note">{developmentNote}</p>
             </div>
+            {metrics && metrics.length > 0 && (
+              <dl>
+                {metrics.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.value}</dt>
+                    <dd>
+                      <strong>{item.label}</strong>
+                      {item.detail}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
-        </div>
-
-        {/* Optional Metrics Highlight Band */}
-        {metrics && metrics.length > 0 && (
-          <div style={{ width: "100%", paddingInline: "clamp(1.25rem, 4vw, 4.5rem)", marginTop: "3rem" }}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-                gap: "1.5rem",
-                marginBottom: "3rem",
-                width: "100%",
-              }}
-            >
-              {metrics.map((item, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    border: "1px solid var(--border-primary)",
-                    background: "var(--bg-surface)",
-                    padding: "1.5rem 1.75rem",
-                    boxShadow: "var(--shadow-tactile-sm)",
-                  }}
-                >
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "2rem", fontWeight: 700, color: "var(--accent-primary)", letterSpacing: "-0.03em", lineHeight: 1.1, marginBottom: "0.25rem" }}>
-                    {item.value}
-                  </div>
-                  <div className="font-mono" style={{ fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--ink-primary)", textTransform: "uppercase", marginBottom: "0.35rem" }}>
-                    {item.label}
-                  </div>
-                  <div style={{ fontFamily: "var(--font-sans)", fontSize: "0.85rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
-                    {item.detail}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        </section>
 
         {/* Mobile Sticky Chapter Selector Header (<768px) */}
         <div className="doc-mobile-chapter-bar">

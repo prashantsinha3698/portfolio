@@ -3,7 +3,7 @@ import OnyxflowView from "@/components/views/OnyxflowView";
 
 export const metadata: Metadata = {
   title: "OnyxFlow Fallstudie | Prashant Sinha",
-  description: "Technische Fallstudie zu OnyxFlow, einer Ausführungs- und Marktdaten-Engine für algorithmischen Handel von Prashant Sinha.",
+  description: "OnyxFlow ist eine Trading-Engine für Krypto-Futures in Entwicklung. So ist sie gebaut, so übersteht sie einen Stromausfall, und das wird gerade getestet.",
   alternates: {
     canonical: "/de/projects/onyxflow",
     languages: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     locale: "de_DE",
     title: "OnyxFlow Fallstudie | Prashant Sinha",
-    description: "Technische Fallstudie zu OnyxFlow, einer Ausführungs- und Marktdaten-Engine für algorithmischen Handel von Prashant Sinha.",
+    description: "OnyxFlow ist eine Trading-Engine für Krypto-Futures in Entwicklung. So ist sie gebaut, so übersteht sie einen Stromausfall, und das wird gerade getestet.",
   },
 };
 

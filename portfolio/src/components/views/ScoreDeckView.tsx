@@ -7,6 +7,7 @@ import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentation
 import SectionLabel from "@/components/ui/SectionLabel";
 import { getTranslation, Locale } from "@/locales";
 import ProjectShot from "@/components/ui/ProjectShot";
+import ScoreDeckShow from "@/components/showcase/shows/ScoreDeckShow";
 import { SCOREDECK_DOWNLOAD, SCOREDECK_PAGE, scoredeckShot } from "@/lib/scoredeck";
 
 interface ScoreDeckViewProps {
@@ -83,14 +84,14 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
 
   const newsItems = isDe
     ? [
-        { shot: "game-dark.png", width: 2080, height: 1400, title: "Basketball", desc: "Alle 30 NBA-Teams mit Live-Spielständen, Box Scores, Tabellen und einem Diagramm, wer wann vorn lag. Spiel, Ergebnis und Vorschau sind ein einziger Datentyp, den spätere Sportarten mitnutzen können.", alt: "Ein beendetes NBA-Spiel mit den Punkten pro Viertel und einem Diagramm der Führung." },
-        { shot: "race-dark.png", width: 2080, height: 1400, title: "Formel 1 in Bewegung", desc: "Fünf Lichter gehen aus, und Autos fahren um den echten Umriss der nächsten Strecke. Nach zwei Runden steht alles still, damit die offene Seite keine Rechenleistung kostet.", alt: "Das nächste Rennwochenende mit Autos auf einer Karte der Strecke in Bahrain." },
-        { shot: "lineups-dark.png", width: 1720, height: 1252, title: "Aufstellungen mit Gesichtern", desc: "Freie Fotos aus Wikimedia Commons, Rückennummern und Trainer. Der Mac findet das Gesicht selbst, und wer kein freies Foto hat, bekommt ein Trikot mit Nummer.", alt: "Zwei Fußball-Aufstellungen mit Rückennummern, Positionen, Toren und Trainern." },
+        { title: "Basketball", desc: "Alle 30 NBA-Teams mit Live-Spielständen, Box Scores, Tabellen und einem Diagramm, wer wann vorn lag. Spiel, Ergebnis und Vorschau sind ein einziger Datentyp, den spätere Sportarten mitnutzen können." },
+        { title: "Formel 1 in Bewegung", desc: "Fünf Lichter gehen aus, und Autos fahren um den echten Umriss der nächsten Strecke. Nach zwei Runden steht alles still, damit die offene Seite keine Rechenleistung kostet." },
+        { title: "Aufstellungen mit Gesichtern", desc: "Freie Fotos aus Wikimedia Commons, Rückennummern und Trainer. Der Mac findet das Gesicht selbst, und wer kein freies Foto hat, bekommt ein Trikot mit Nummer." },
       ]
     : [
-        { shot: "game-dark.png", width: 2080, height: 1400, title: "Basketball", desc: "All 30 NBA teams, with live scores, box scores, tables and a chart of who led and when. A fixture, a live score and a result are one kind of data, ready for more sports to use.", alt: "A finished NBA game, with the points in each quarter and a chart of the lead." },
-        { shot: "race-dark.png", width: 2080, height: 1400, title: "Formula 1 in motion", desc: "Five lights go out and cars race around the real outline of the next circuit. After two laps everything stops, so the page costs nothing while it is left open.", alt: "The next race weekend, with cars on a map of the Bahrain circuit." },
-        { shot: "lineups-dark.png", width: 1720, height: 1252, title: "Line-ups with faces", desc: "Free photos from Wikimedia Commons, shirt numbers and managers. The Mac finds the face by itself, and a player without a free photo gets a shirt with their number.", alt: "Two football line-ups with shirt numbers, positions, goals and managers." },
+        { title: "Basketball", desc: "All 30 NBA teams, with live scores, box scores, tables and a chart of who led and when. A fixture, a live score and a result are one kind of data, ready for more sports to use." },
+        { title: "Formula 1 in motion", desc: "Five lights go out and cars race around the real outline of the next circuit. After two laps everything stops, so the page costs nothing while it is left open." },
+        { title: "Line-ups with faces", desc: "Free photos from Wikimedia Commons, shirt numbers and managers. The Mac finds the face by itself, and a player without a free photo gets a shirt with their number." },
       ];
 
   const constraints = isDe
@@ -167,22 +168,16 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
 
   return (
     <ProjectDocumentationLayout
-      projectNumber="01"
       title="ScoreDeck"
       tagline={s.tagline}
       description={s.description}
-      status={s.personalProjectLabel}
+      status={s.status}
       developmentNote={s.devNote}
       technologies={technologies}
       metrics={s.metrics}
-      cover={
-        <>
-          <ProjectShot {...scoredeckShot(isDe)} eager />
-          <p className="font-mono" style={{ marginTop: "0.9rem", fontSize: "0.75rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
-            {isDe ? "Menüleiste, Notch, Fenster und Widget auf einen Blick." : "The menu bar, the notch, the window and a widget at once."}
-          </p>
-        </>
-      }
+      stage="#5A3FC9"
+      cover={<ProjectShot {...scoredeckShot(isDe)} eager />}
+      showcase={<ScoreDeckShow isDe={isDe} />}
       chapters={s.chapters}
       nextProject={{ label: "OnyxFlow", href: isDe ? "/de/projects/onyxflow" : "/projects/onyxflow" }}
       actions={
@@ -216,13 +211,6 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             ? "Die App ist kostenlos und Open Source unter GPL-3.0. Sie hat kein Konto, keine Werbung, kein Tracking und keinen Server."
             : "It is free and open source under GPL-3.0. It has no account, ads or tracking, and no server."}
         </p>
-        <Figure
-          src={img("scorecard-light.png")}
-          width={2080}
-          height={1400}
-          alt={isDe ? "Das ScoreDeck-Fenster mit einer Cricket-Scorecard." : "The ScoreDeck window with a cricket scorecard."}
-          caption={isDe ? "Das Hauptfenster: jeder Ball des Overs, Schlagleute und Bowler." : "The main window: every ball of the over, the batters and the bowlers."}
-        />
       </section>
 
       {/* 02 / FEATURES */}
@@ -252,14 +240,6 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
         <div className="sd-feature-grid" style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
           {newsItems.map((item) => (
             <div key={item.title} style={{ border: "1px solid var(--border-primary)", background: "var(--bg-surface)", boxShadow: "var(--shadow-tactile-sm)" }}>
-              <Image
-                src={img(item.shot)}
-                alt={item.alt}
-                width={item.width}
-                height={item.height}
-                sizes="(max-width: 900px) 100vw, 33vw"
-                style={{ display: "block", width: "100%", height: "auto", aspectRatio: "2080 / 1400", objectFit: "cover", objectPosition: "top", borderBottom: "1px solid var(--border-subtle)" }}
-              />
               <div style={{ padding: "1rem 1.2rem 1.2rem" }}>
                 <div style={{ ...cardTitle, fontSize: "1.15rem" }}>{item.title}</div>
                 <div style={cardText}>{item.desc}</div>

@@ -244,7 +244,7 @@ export const de: Translations = {
       "SLSQP-Solver zur Berechnung der Markowitz-Effizienzgrenze",
       "Diagonal-Shrinkage für schlecht konditionierte Kovarianzmatrizen",
       "Interaktive Benutzeroberfläche mit dynamischen Risiko-Rendite-Plots",
-      "Automatisiertes Pytest-Testset mit 22 mathematischen Invarianten",
+      "42 automatisierte Tests mit Pytest",
     ],
     compareScoredeckTitle: "PROJEKT 01: SCOREDECK",
     compareScoredeckSubtitle: "Native Mac-App",

@@ -244,7 +244,7 @@ export const en: Translations = {
       "Constrained SLSQP solver for Markowitz Efficient Frontier",
       "Diagonal shrinkage on ill-conditioned covariance matrices",
       "Interactive web UI with real-time risk-return slider plots",
-      "Automated Pytest suite testing 22 mathematical invariants",
+      "42 automated tests in Pytest",
     ],
     compareScoredeckTitle: "PROJECT 01: SCOREDECK",
     compareScoredeckSubtitle: "Native Mac App",

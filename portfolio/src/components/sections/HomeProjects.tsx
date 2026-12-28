@@ -13,6 +13,7 @@ import { getLocaleFromPathname, getTranslation, Locale } from "@/locales";
 import ScrollReveal, { ParallaxReveal } from "@/components/ui/ScrollReveal";
 import ProjectShot from "@/components/ui/ProjectShot";
 import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
+import { quantfolioShot } from "@/lib/quantfolio";
 
 // Matches the breakpoint in globals.css that swaps the folder tabs for stacked cards.
 const TABS_QUERY = "(min-width: 769px)";
@@ -238,10 +239,54 @@ function OnyxFlowCardContent({ locale }: CardContentProps) {
   );
 }
 
-function QuantfolioCardContent({ locale }: CardContentProps) {
+function Highlights({ items }: { items: { value: string; label: string; detail: string }[] }) {
+  return (
+    <div className="project-shot-stats">
+      {items.map((item) => (
+        <div key={item.label}>
+          <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
+            {item.value}
+          </div>
+          <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
+            {item.label}
+          </div>
+          <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
+            {item.detail}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function QuantfolioCardContent({ locale, active }: CardContentProps & { active: boolean }) {
   const t = getTranslation(locale);
   const hp = t.homeProjects;
   const isDe = locale === "de";
+  const caseStudyUrl = isDe ? "/de/projects/quantfolio" : "/projects/quantfolio";
+  const highlights = [
+    {
+      value: "22 / 22",
+      label: isDe ? "TEST-SUITE (INVARIANTEN)" : "UNIT TEST SUITE",
+      detail: isDe
+        ? "Automatisierte Tests für mathematische Randfälle und Summenrestriktionen der Gewichte."
+        : "Automated tests covering mathematical edge cases and weight sum constraints.",
+    },
+    {
+      value: "SLSQP",
+      label: isDe ? "NUMERISCHER SOLVER" : "OPTIMIZATION SOLVER",
+      detail: isDe
+        ? "Nutzt SciPy Sequential Least Squares zur Maximierung der Sharpe-Ratio unter Allokationsgrenzen."
+        : "Uses SciPy sequential least squares to maximize Sharpe ratio under allocation bounds.",
+    },
+    {
+      value: "4 TIERS",
+      label: isDe ? "ENTKOPPELTER STACK" : "DECOUPLED STACK",
+      detail: isDe
+        ? "Datenaufnahme, mathematische Berechnungen, FastAPI-Backend und React-Frontend."
+        : "Data ingestion, mathematical calculations, FastAPI backend, and React UI.",
+    },
+  ];
 
   return (
     <>
@@ -279,18 +324,8 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
       </div>
 
       {/* Content Grid */}
-      <div
-        style={{
-          padding: "2.25rem 2rem",
-          display: "grid",
-          gridTemplateColumns: "1.25fr 0.75fr",
-          gap: "3rem",
-          alignItems: "start",
-        }}
-        className="project-home-grid"
-      >
-        {/* Left Column */}
-        <div>
+      <div className="project-shot-grid" style={{ padding: "2.25rem 2rem" }}>
+        <div className="project-shot-text">
           <h3
             className="font-display"
             style={{
@@ -358,7 +393,7 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
 
           {/* Action Buttons */}
           <div className="btn-group project-btn-group btn-group-3" style={{ marginTop: "1rem" }}>
-            <Link href={isDe ? "/de/projects/quantfolio" : "/projects/quantfolio"} className="btn-tactile-primary">
+            <Link href={caseStudyUrl} className="btn-tactile-primary">
               <FileText size={14} />
               <span>{isDe ? "PROJEKT ANSEHEN" : "VIEW PROJECT"}</span>
             </Link>
@@ -385,75 +420,16 @@ function QuantfolioCardContent({ locale }: CardContentProps) {
           </div>
         </div>
 
-        {/* Right Column: Key Highlights */}
-        <div
-          style={{
-            background: "var(--bg-surface-subtle)",
-            border: "1px solid var(--border-subtle)",
-            padding: "1.5rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.25rem",
-          }}
-        >
-          <div
-            className="font-mono"
-            style={{
-              fontSize: "0.72rem",
-              color: "var(--ink-muted)",
-              letterSpacing: "0.06em",
-              fontWeight: 600,
-            }}
-          >
-            {isDe ? "SYSTEM-HIGHLIGHTS" : "SYSTEM HIGHLIGHTS"}
-          </div>
-
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              22 / 22
-            </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "TEST-SUITE (INVARIANTEN)" : "UNIT TEST SUITE"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Automatisierte Tests für mathematische Randfälle und Summenrestriktionen der Gewichte."
-                : "Automated tests covering mathematical edge cases and weight sum constraints."}
-            </div>
-          </div>
-
-          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
-
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              SLSQP
-            </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "NUMERISCHER SOLVER" : "OPTIMIZATION SOLVER"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Nutzt SciPy Sequential Least Squares zur Maximierung der Sharpe-Ratio unter Allokationsgrenzen."
-                : "Uses SciPy sequential least squares to maximize Sharpe ratio under allocation bounds."}
-            </div>
-          </div>
-
-          <div style={{ height: "1px", background: "var(--border-subtle)" }} />
-
-          <div>
-            <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-              4 TIERS
-            </div>
-            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-              {isDe ? "ENTKOPPELTER STACK" : "DECOUPLED STACK"}
-            </div>
-            <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-              {isDe
-                ? "Datenaufnahme, mathematische Berechnungen, FastAPI-Backend und React-Frontend."
-                : "Data ingestion, mathematical calculations, FastAPI backend, and React UI."}
-            </div>
-          </div>
+        <div className="project-shot-area">
+          <ProjectShot
+            {...quantfolioShot(isDe)}
+            href={caseStudyUrl}
+            linkLabel={isDe ? "Quantfolio: Projekt ansehen" : "Quantfolio: view project"}
+            active={active}
+          />
         </div>
+
+        <Highlights items={highlights} />
       </div>
     </>
   );
@@ -637,21 +613,7 @@ function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: b
           />
         </div>
 
-        <div className="project-shot-stats">
-          {highlights.map((item) => (
-            <div key={item.label}>
-              <div className="font-display" style={{ fontSize: "1.7rem", fontWeight: 700, color: "var(--ink-primary)", lineHeight: 1 }}>
-                {item.value}
-              </div>
-              <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--accent-primary)", fontWeight: 600, marginTop: "3px" }}>
-                {item.label}
-              </div>
-              <div style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.8rem", color: "var(--ink-muted)", marginTop: "3px", lineHeight: 1.4 }}>
-                {item.detail}
-              </div>
-            </div>
-          ))}
-        </div>
+        <Highlights items={highlights} />
       </div>
     </>
   );
@@ -771,7 +733,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
                 zIndex: 2,
               }}
             >
-              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} active={tabsVisible} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} />}
+              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} active={tabsVisible} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} active={tabsVisible} />}
             </div>
           </div>
         </ScrollReveal>
@@ -845,7 +807,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
                   zIndex: 2,
                 }}
               >
-                <QuantfolioCardContent locale={activeLocale} />
+                <QuantfolioCardContent locale={activeLocale} active={!tabsVisible} />
               </div>
             </div>
           </ScrollReveal>

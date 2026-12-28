@@ -11,6 +11,7 @@ import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getTranslation, Locale } from "@/locales";
 import ProjectShot from "@/components/ui/ProjectShot";
 import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
+import { quantfolioShot } from "@/lib/quantfolio";
 
 interface ProjectsViewProps {
   locale: Locale;
@@ -373,62 +374,73 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                 <StatusBadge status={isDe ? "Eigenes Projekt" : "Personal Project"} />
               </div>
 
-              <p style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.68, maxWidth: "800px", marginBottom: "1rem" }}>
-                {p.card2Desc}
-              </p>
+              <div className="project-shot-grid">
+                <div className="project-shot-text">
+                  <p style={{ fontFamily: "var(--font-ibm-plex-sans), sans-serif", fontSize: "0.95rem", color: "var(--ink-secondary)", lineHeight: 1.68, maxWidth: "800px", marginBottom: "1rem" }}>
+                    {p.card2Desc}
+                  </p>
 
-              <div
-                className="font-mono"
-                style={{
-                  fontSize: "0.75rem",
-                  color: "var(--ink-muted)",
-                  marginBottom: "1.25rem",
-                  padding: "0.5rem 0.75rem",
-                  background: "var(--bg-surface-subtle)",
-                  border: "1px solid var(--border-subtle)",
-                }}
-              >
-                {isDe
-                  ? "Entwicklung: Konzipiert und iterativ entwickelt unter Zuhilfenahme von KI-Programmierwerkzeugen (Codex, Claude Code)."
-                  : "Development: Designed and iterated with AI coding assistance using Claude Code."}
-              </div>
+                  <div
+                    className="font-mono"
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "var(--ink-muted)",
+                      marginBottom: "1.25rem",
+                      padding: "0.5rem 0.75rem",
+                      background: "var(--bg-surface-subtle)",
+                      border: "1px solid var(--border-subtle)",
+                    }}
+                  >
+                    {isDe
+                      ? "Entwicklung: Konzipiert und iterativ entwickelt unter Zuhilfenahme von KI-Programmierwerkzeugen (Codex, Claude Code)."
+                      : "Development: Designed and iterated with AI coding assistance using Claude Code."}
+                  </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.75rem" }}>
-                <TechTag label="Python" />
-                <TechTag label="FastAPI" />
-                <TechTag label="SciPy" />
-                <TechTag label="React" />
-                <TechTag label="Plotly" />
-                <TechTag label="NumPy" />
-                <TechTag label="Apache Parquet" />
-              </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.75rem" }}>
+                    <TechTag label="Python" />
+                    <TechTag label="FastAPI" />
+                    <TechTag label="SciPy" />
+                    <TechTag label="React" />
+                    <TechTag label="Plotly" />
+                    <TechTag label="NumPy" />
+                    <TechTag label="Apache Parquet" />
+                  </div>
 
-              <div className="btn-group project-btn-group btn-group-3" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.25rem" }}>
-                <Link href={quantfolioUrl} className="btn-tactile-primary">
-                  <FileText size={14} />
-                  <span>{isDe ? "DETAILS" : "DETAILS"}</span>
-                  <ArrowRight size={14} />
-                </Link>
+                  <div className="btn-group project-btn-group btn-group-3" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.25rem" }}>
+                    <Link href={quantfolioUrl} className="btn-tactile-primary">
+                      <FileText size={14} />
+                      <span>{isDe ? "DETAILS" : "DETAILS"}</span>
+                      <ArrowRight size={14} />
+                    </Link>
 
-                <a
-                  href="https://quantfolio-prashant-project.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile-secondary"
-                >
-                  <ExternalLink size={14} />
-                  <span>LIVE DEMO</span>
-                </a>
+                    <a
+                      href="https://quantfolio-prashant-project.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile-secondary"
+                    >
+                      <ExternalLink size={14} />
+                      <span>LIVE DEMO</span>
+                    </a>
 
-                <a
-                  href="https://github.com/prashantsinha3698/quantfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tactile-secondary"
-                >
-                  <GitHubIcon size={14} />
-                  <span>GITHUB REPO</span>
-                </a>
+                    <a
+                      href="https://github.com/prashantsinha3698/quantfolio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile-secondary"
+                    >
+                      <GitHubIcon size={14} />
+                      <span>GITHUB REPO</span>
+                    </a>
+                  </div>
+                </div>
+                <div className="project-shot-area">
+                  <ProjectShot
+                    {...quantfolioShot(isDe)}
+                    href={quantfolioUrl}
+                    linkLabel={isDe ? "Quantfolio: Projekt ansehen" : "Quantfolio: view project"}
+                  />
+                </div>
               </div>
             </div>
           </div>

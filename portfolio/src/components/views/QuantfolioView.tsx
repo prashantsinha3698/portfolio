@@ -4,7 +4,9 @@ import { ExternalLink } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import ProjectDocumentationLayout from "@/components/layout/ProjectDocumentationLayout";
 import SectionLabel from "@/components/ui/SectionLabel";
+import ProjectShot from "@/components/ui/ProjectShot";
 import { getTranslation, Locale } from "@/locales";
+import { quantfolioShot } from "@/lib/quantfolio";
 
 interface QuantfolioViewProps {
   locale: Locale;
@@ -105,6 +107,16 @@ export default function QuantfolioView({ locale }: QuantfolioViewProps) {
       developmentNote={q.devNote}
       technologies={technologies}
       metrics={q.metrics}
+      cover={
+        <>
+          <ProjectShot {...quantfolioShot(isDe)} eager />
+          <p className="font-mono" style={{ marginTop: "0.9rem", fontSize: "0.75rem", color: "var(--ink-muted)", lineHeight: 1.5 }}>
+            {isDe
+              ? "Der Optimierer mit einem Beispielportfolio. Der Stern markiert die höchste Sharpe-Ratio."
+              : "The optimizer with an example portfolio. The star marks the highest Sharpe ratio."}
+          </p>
+        </>
+      }
       chapters={q.chapters}
       prevProject={{ label: "OnyxFlow", href: isDe ? "/de/projects/onyxflow" : "/projects/onyxflow" }}
       actions={

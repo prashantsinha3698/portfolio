@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import TechTag from "@/components/ui/TechTag";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
@@ -108,8 +107,6 @@ export default function ProjectDocumentationLayout({
 
   return (
     <div style={{ minHeight: "100vh", width: "100%", display: "flex", flexDirection: "column", background: "var(--bg-canvas)", color: "var(--ink-primary)" }}>
-      <Navigation locale={activeLocale} />
-
       <main id="main-content" className="show" style={{ "--stage": stage, "--frame": frame } as React.CSSProperties}>
         <ShowHero
           name={title}

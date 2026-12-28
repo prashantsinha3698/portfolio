@@ -1,17 +1,20 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import SectionLabel from "@/components/ui/SectionLabel";
 import { ArrowRight } from "lucide-react";
 import { getLocaleFromPathname, Locale } from "@/locales";
-import ScrollReveal, { StaggerReveal, StaggerItem } from "@/components/ui/ScrollReveal";
-import { motion } from "framer-motion";
+import Head from "@/components/home/Head";
+import Moving from "@/components/home/Moving";
 
 interface HomeSkillsProps {
   locale?: Locale;
 }
 
+const TONES = ["#ecb937", "#c0391e", "#5a3fc4", "#2e6b5b"];
+
+/** The keyboard from the Skills page, flat: it stands up as you scroll and types itself through once. */
 export default function HomeSkills({ locale }: HomeSkillsProps) {
   const pathname = usePathname();
   const activeLocale = locale || getLocaleFromPathname(pathname);
@@ -63,138 +66,38 @@ export default function HomeSkills({ locale }: HomeSkillsProps) {
         },
       ];
 
+  const total = skillGroups.reduce((n, g) => n + g.items.length + 1, 0);
+  // Which key of the whole keyboard a row starts with: the wave runs through all of them in order.
+  const starts = skillGroups.map((_, i) => skillGroups.slice(0, i).reduce((n, g) => n + g.items.length + 1, 0));
+
   return (
-    <section
-      id="skills"
-      aria-label="Skills Overview"
-      style={{
-        padding: "5rem 0 5.5rem",
-        borderBottom: "1px solid var(--border-primary)",
-        background: "transparent",
-      }}
-    >
-      <div className="container">
-        {/* Section Header */}
-        <ScrollReveal variant="fade-up" style={{ marginBottom: "3rem" }}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              flexWrap: "wrap",
-              gap: "1.5rem",
-            }}
-          >
-            <div>
-              <SectionLabel number="04" label={isDe ? "KENNTNISSE" : "SKILLS"} />
-              <h2
-                className="font-display"
-                style={{
-                  fontSize: "clamp(2rem, 4.5vw, 3rem)",
-                  color: "var(--ink-primary)",
-                  letterSpacing: "-0.03em",
-                  fontWeight: 700,
-                  lineHeight: 1.1,
-                }}
-              >
-                {isDe ? "Praktische Kenntnisse" : "Practical Skills"}
-              </h2>
+    <Moving id="skills" label={isDe ? "Kenntnisse" : "Skills"} className="hk" offset={["start 0.75", "end 0.95"]}>
+      <Head
+        number="04"
+        label={isDe ? "KENNTNISSE" : "SKILLS"}
+        title={isDe ? "Praktische Kenntnisse" : "Practical Skills"}
+        text={isDe
+          ? "Technologien, mit denen ich beruflich gearbeitet habe, sowie Werkzeuge meiner eigenständigen Softwareprojekte."
+          : "Technologies I have worked with professionally and tools I use in personal software projects."}
+      />
+      <div className="hk-room">
+        <div className="hk-board" style={{ "--n": total } as CSSProperties}>
+          {skillGroups.map((group, row) => (
+            <div key={group.title} className="hk-row" style={{ "--c": TONES[row] } as CSSProperties}>
+              <div className="hk-key hk-name" style={{ "--k": starts[row] } as CSSProperties}><h3>{group.title}</h3><p>{group.summary}</p></div>
+              <ul>
+                {group.items.map((item, i) => <li key={item} className="hk-key" style={{ "--k": starts[row] + i + 1 } as CSSProperties}>{item}</li>)}
+              </ul>
             </div>
-
-            <p
-              style={{
-                fontFamily: "var(--font-ibm-plex-sans), sans-serif",
-                fontSize: "0.95rem",
-                color: "var(--ink-secondary)",
-                maxWidth: "460px",
-                lineHeight: 1.6,
-              }}
-            >
-              {isDe
-                ? "Technologien, mit denen ich beruflich gearbeitet habe, sowie Werkzeuge meiner eigenständigen Softwareprojekte."
-                : "Technologies I have worked with professionally and tools I use in personal software projects."}
-            </p>
-          </div>
-        </ScrollReveal>
-
-        {/* 4 Groups Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
-            gap: "1.5rem",
-            marginBottom: "3rem",
-          }}
-        >
-          {skillGroups.map((group, idx) => (
-            <ScrollReveal key={group.title} delay={idx * 0.08} style={{ height: "100%" }}>
-              <motion.div
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                style={{
-                  background: "var(--bg-surface)",
-                  border: "1px solid var(--border-primary)",
-                  boxShadow: "var(--shadow-tactile-sm)",
-                  padding: "1.5rem",
-                  height: "100%",
-                }}
-              >
-                <div
-                  className="font-mono"
-                  style={{
-                    fontSize: "0.72rem",
-                    color: "var(--accent-primary)",
-                    fontWeight: 600,
-                    letterSpacing: "0.06em",
-                    marginBottom: "0.25rem",
-                  }}
-                >
-                  {group.summary.toUpperCase()}
-                </div>
-
-                <h3
-                  className="font-display"
-                  style={{
-                    fontSize: "1.2rem",
-                    fontWeight: 700,
-                    color: "var(--ink-primary)",
-                    letterSpacing: "-0.01em",
-                    marginBottom: "1rem",
-                  }}
-                >
-                  {group.title}
-                </h3>
-
-                <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      style={{
-                        fontFamily: "var(--font-ibm-plex-sans), sans-serif",
-                        fontSize: "0.86rem",
-                        color: "var(--ink-secondary)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                      }}
-                    >
-                      <span style={{ width: 4, height: 4, background: "var(--accent-primary)", display: "inline-block", flexShrink: 0 }} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </ScrollReveal>
           ))}
         </div>
-
-        {/* Section Footer Link */}
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <Link href={isDe ? "/de/skills" : "/skills"} className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-            <span>{isDe ? "VOLLSTÄNDIGE KOMPETENZÜBERSICHT ANSEHEN" : "VIEW DETAILED SKILLS BREAKDOWN"}</span>
-            <ArrowRight size={14} />
-          </Link>
-        </div>
       </div>
-    </section>
+      <p className="hm-more">
+        <Link href={isDe ? "/de/skills" : "/skills"} className="btn-tactile-secondary">
+          <span>{isDe ? "VOLLSTÄNDIGE KOMPETENZÜBERSICHT ANSEHEN" : "VIEW DETAILED SKILLS BREAKDOWN"}</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </p>
+    </Moving>
   );
 }

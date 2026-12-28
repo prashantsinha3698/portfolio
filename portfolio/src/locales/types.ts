@@ -10,22 +10,7 @@ export interface NavTranslations {
   contact: string;
   resume: string;
   downloadResume: string;
-  reachOutBadge: string;
   activeBadge: string;
-  contactModal: {
-    sectionTag: string;
-    title: string;
-    closeDialogAria: string;
-    availabilityStatus: string;
-    primaryEmailTag: string;
-    copyEmail: string;
-    copiedEmail: string;
-    openEmailClient: string;
-    locationNote: string;
-    verifiedProfilesTag: string;
-    homepageContactLink: string;
-    escHint: string;
-  };
 }
 
 export interface FooterTranslations {

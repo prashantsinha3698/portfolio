@@ -15,6 +15,8 @@ p{color:#b5b2aa;max-width:900px;display:-webkit-box;-webkit-box-orient:vertical;
 .a img{width:100%;height:100%;display:block;image-rendering:pixelated}
 .f{position:absolute;left:60px;right:60px;bottom:42px;display:flex;justify-content:space-between;align-items:center;font:600 22px "IBM Plex Mono"}
 .f b{background:#f0694a;color:#0e1012;padding:12px 18px;box-shadow:5px 5px 0 #000;border-radius:2px}
+.s{width:440px;height:410px;background:center/cover}
+.s img{display:none}
 </style>
 <div class="k"><i></i><span id="k"></span></div>
 <main><div><h1 id="h"></h1><p id="p"></p></div><div class="a" id="a"><img src="../public/avatar.svg" alt=""></div></main>
@@ -22,7 +24,9 @@ p{color:#b5b2aa;max-width:900px;display:-webkit-box;-webkit-box-orient:vertical;
 <script>
 const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
 for (const k of ["k", "h", "p", "u", "b"]) document.getElementById(k).textContent = d[k];
-if (d.avatar || d.img) document.getElementById("a").style.display = "block";
+// A photo of the page's own scene: a bigger frame.
+if (d.scene) { const a = document.getElementById("a"); a.classList.add("s"); a.style.backgroundImage = `url(${d.scene})`; }
+if (d.avatar || d.img || d.scene) document.getElementById("a").style.display = "block";
 // An app icon instead of the pixel portrait: drawn smooth, without the frame.
 if (d.img) { const a = document.getElementById("a"), i = a.querySelector("img"); i.src = d.img; i.style.imageRendering = "auto"; a.style.background = "none"; a.style.border = "0"; a.style.boxShadow = "none"; a.style.filter = "drop-shadow(9px 9px 0 #f0694a)"; }
 // Long titles step down until the title and summary fit between the label and the footer.

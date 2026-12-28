@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/ui/PageHeader";
 import StatusBadge from "@/components/ui/StatusBadge";
@@ -11,7 +10,8 @@ import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getTranslation, Locale } from "@/locales";
 import ProjectShot from "@/components/ui/ProjectShot";
 import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
-import { quantfolioShot } from "@/lib/quantfolio";
+import { QUANTFOLIO_DEMO, quantfolioShot } from "@/lib/quantfolio";
+import Console, { type Game } from "@/components/play/Console";
 
 interface ProjectsViewProps {
   locale: Locale;
@@ -26,11 +26,15 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
   const quantfolioUrl = isDe ? "/de/projects/quantfolio" : "/projects/quantfolio";
   const scoredeckUrl = isDe ? "/de/projects/scoredeck" : "/projects/scoredeck";
 
+  const games: Game[] = [
+    { name: "ScoreDeck", status: p.card3Status, line: p.card3Tagline, href: scoredeckUrl, second: { label: isDe ? "Für Mac laden" : "Download for Mac", href: SCOREDECK_DOWNLOAD, icon: "download" } },
+    { name: "OnyxFlow", status: p.card1Status, line: p.card1Tagline, href: onyxflowUrl, second: { label: isDe ? "Stand der Dinge" : "Where it stands", href: `${onyxflowUrl}#status` } },
+    { name: "Quantfolio", status: p.card2Status, line: p.card2Tagline, href: quantfolioUrl, second: { label: isDe ? "Live-Demo" : "Live demo", href: QUANTFOLIO_DEMO, icon: "open" } },
+  ];
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg-canvas)", color: "var(--ink-primary)" }}>
-      <Navigation locale={locale} />
-
-      <main style={{ flex: 1, width: "100%", maxWidth: "100%", padding: "3rem clamp(1.25rem, 4vw, 4.5rem) 6rem" }}>
+      <main id="main-content" style={{ flex: 1, width: "100%", paddingBottom: "6rem" }}>
         <PageHeader
           sectionNumber={p.headerNumber}
           category={p.headerCategory}
@@ -38,105 +42,9 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
           description={p.headerDescription}
         />
 
-        {/* Project Comparison Overview */}
-        <div
-          style={{
-            background: "var(--bg-surface)",
-            border: "1px solid var(--border-primary)",
-            boxShadow: "var(--shadow-tactile)",
-            padding: "2rem",
-            marginBottom: "3.5rem",
-          }}
-        >
-          <div
-            className="font-mono"
-            style={{
-              fontSize: "0.74rem",
-              color: "var(--accent-primary)",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              marginBottom: "0.5rem",
-            }}
-          >
-            {p.compareTag}
-          </div>
+        <Console games={games} isDe={isDe} />
 
-          <h2
-            className="font-display"
-            style={{
-              fontSize: "clamp(1.5rem, 2.5vw, 1.95rem)",
-              fontWeight: 400,
-              color: "var(--ink-primary)",
-              letterSpacing: "0.02em",
-              marginBottom: "1rem",
-            }}
-          >
-            {p.compareHeading}
-          </h2>
-
-          <p
-            style={{
-              fontFamily: "var(--font-ibm-plex-sans), sans-serif",
-              fontSize: "0.95rem",
-              color: "var(--ink-secondary)",
-              lineHeight: 1.68,
-              maxWidth: "840px",
-              marginBottom: "1.75rem",
-            }}
-          >
-            {p.compareParagraph}
-          </p>
-
-          <div
-            className="font-mono projects-compare-grid"
-            style={{
-              border: "1px solid var(--border-subtle)",
-              background: "var(--bg-surface-subtle)",
-            }}
-          >
-            <div className="projects-compare-col-1">
-              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
-                {p.compareScoredeckTitle}
-              </div>
-              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
-                {p.compareScoredeckSubtitle}
-              </div>
-              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
-                {p.compareScoredeckBullets.map((bullet, idx) => (
-                  <li key={idx}>• {bullet}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="projects-compare-col-2">
-              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
-                {p.compareOnyxflowTitle}
-              </div>
-              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
-                {p.compareOnyxflowSubtitle}
-              </div>
-              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
-                {p.compareOnyxflowBullets.map((bullet, idx) => (
-                  <li key={idx}>• {bullet}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="projects-compare-col-3">
-              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
-                {p.compareQuantfolioTitle}
-              </div>
-              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
-                {p.compareQuantfolioSubtitle}
-              </div>
-              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
-                {p.compareQuantfolioBullets.map((bullet, idx) => (
-                  <li key={idx}>• {bullet}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+        <div className="container" id="written">
 
         {/* Project Rows */}
         <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem", marginBottom: "4rem" }}>
@@ -438,6 +346,107 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Project Comparison Overview */}
+        <div
+          style={{
+            background: "var(--bg-surface)",
+            border: "1px solid var(--border-primary)",
+            boxShadow: "var(--shadow-tactile)",
+            padding: "2rem",
+            marginBottom: 0,
+          }}
+        >
+          <div
+            className="font-mono"
+            style={{
+              fontSize: "0.74rem",
+              color: "var(--accent-primary)",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              marginBottom: "0.5rem",
+            }}
+          >
+            {p.compareTag}
+          </div>
+
+          <h2
+            className="font-display"
+            style={{
+              fontSize: "clamp(1.5rem, 2.5vw, 1.95rem)",
+              fontWeight: 400,
+              color: "var(--ink-primary)",
+              letterSpacing: "0.02em",
+              marginBottom: "1rem",
+            }}
+          >
+            {p.compareHeading}
+          </h2>
+
+          <p
+            style={{
+              fontFamily: "var(--font-ibm-plex-sans), sans-serif",
+              fontSize: "0.95rem",
+              color: "var(--ink-secondary)",
+              lineHeight: 1.68,
+              maxWidth: "840px",
+              marginBottom: "1.75rem",
+            }}
+          >
+            {p.compareParagraph}
+          </p>
+
+          <div
+            className="font-mono projects-compare-grid"
+            style={{
+              border: "1px solid var(--border-subtle)",
+              background: "var(--bg-surface-subtle)",
+            }}
+          >
+            <div className="projects-compare-col-1">
+              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
+                {p.compareScoredeckTitle}
+              </div>
+              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
+                {p.compareScoredeckSubtitle}
+              </div>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
+                {p.compareScoredeckBullets.map((bullet, idx) => (
+                  <li key={idx}>• {bullet}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="projects-compare-col-2">
+              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
+                {p.compareOnyxflowTitle}
+              </div>
+              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
+                {p.compareOnyxflowSubtitle}
+              </div>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
+                {p.compareOnyxflowBullets.map((bullet, idx) => (
+                  <li key={idx}>• {bullet}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="projects-compare-col-3">
+              <div style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, letterSpacing: "0.05em" }}>
+                {p.compareQuantfolioTitle}
+              </div>
+              <div className="font-display" style={{ fontSize: "1.2rem", fontWeight: 400, letterSpacing: "0.03em", color: "var(--ink-primary)", margin: "0.35rem 0" }}>
+                {p.compareQuantfolioSubtitle}
+              </div>
+              <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.82rem", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
+                {p.compareQuantfolioBullets.map((bullet, idx) => (
+                  <li key={idx}>• {bullet}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
         </div>
       </main>
 

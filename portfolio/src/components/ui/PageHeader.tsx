@@ -23,6 +23,7 @@ export default function PageHeader({
 
   return (
     <div
+      className="page-band"
       style={{
         padding: "3.5rem 0 2.5rem",
         borderBottom: "1px solid var(--border-primary)",

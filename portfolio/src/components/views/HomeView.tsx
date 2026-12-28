@@ -1,4 +1,3 @@
-import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import HomeHero from "@/components/sections/HomeHero";
 import HomeProjects from "@/components/sections/HomeProjects";
@@ -8,6 +7,7 @@ import HomeEducation from "@/components/sections/HomeEducation";
 import HomeAbout from "@/components/sections/HomeAbout";
 import HomeContact from "@/components/sections/HomeContact";
 import { Locale } from "@/locales";
+import "@/components/home/home.css";
 
 interface HomeViewProps {
   locale: Locale;
@@ -16,7 +16,6 @@ interface HomeViewProps {
 export default function HomeView({ locale }: HomeViewProps) {
   return (
     <>
-      <Navigation locale={locale} />
       <main id="main-content">
         <HomeHero locale={locale} />
         <HomeProjects locale={locale} />

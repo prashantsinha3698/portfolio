@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
 import SectionLabel from "@/components/ui/SectionLabel";
-import { Mail, Copy, Check, ArrowUpRight, Download } from "lucide-react";
+import { Mail, Copy, Check, ArrowUpRight, Download, PenLine } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, CodewarsIcon } from "@/components/ui/SocialIcons";
 import { getLocaleFromPathname, Locale } from "@/locales";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import Moving from "@/components/home/Moving";
 
 interface HomeContactProps {
   locale?: Locale;
@@ -31,34 +32,20 @@ export default function HomeContact({ locale }: HomeContactProps) {
   };
 
   return (
-    <section
-      id="contact"
-      aria-label="Contact Information"
-      style={{
-        padding: "5.5rem 0 6rem",
-        borderBottom: "1px solid var(--border-primary)",
-        position: "relative",
-      }}
-    >
-      <div className="container">
-        <ScrollReveal variant="fade-up">
-          <SectionLabel number="07" label={isDe ? "KONTAKT" : "CONTACT"} />
-        </ScrollReveal>
+    <Moving id="contact" label={isDe ? "Kontakt" : "Contact"} className="hc" offset={["start 0.7", "end 1"]}>
+      <SectionLabel number="07" label={isDe ? "KONTAKT" : "CONTACT"} />
 
-        {/* Poster Layout */}
-        <ScrollReveal variant="fade-up" delay={0.05}>
+      {/* The letter comes out of its envelope while you scroll. */}
+      <div className="hc-post">
+        <div className="hc-back" aria-hidden="true" />
           <div
             style={{
-              background: "var(--bg-surface)",
-              border: "1px solid var(--border-primary)",
-              boxShadow: "var(--shadow-tactile)",
-              padding: "3.5rem",
               display: "grid",
               gridTemplateColumns: "1.2fr 0.8fr",
               gap: "4rem",
               alignItems: "start",
             }}
-            className="contact-poster-grid"
+            className="hc-letter contact-poster-grid"
           >
           {/* Left Column: Direct Invitation & Paragraph */}
           <div>
@@ -176,18 +163,18 @@ export default function HomeContact({ locale }: HomeContactProps) {
                 href={`mailto:${profile.email}`}
                 style={{
                   background: "var(--bg-surface-subtle)",
-                  padding: "1rem 1.25rem",
+                  padding: "1rem 0.6rem",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.6rem",
                   color: "var(--ink-primary)",
                   fontWeight: 700,
-                  fontSize: "0.95rem",
+                  fontSize: "clamp(0.7rem, 3.5vw, 0.95rem)",
                   textDecoration: "none",
                   borderBottom: "1px solid var(--border-primary)",
                   transition: "color var(--motion-fast)",
-                  wordBreak: "break-all",
+                  overflowWrap: "anywhere",
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-primary)")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "var(--ink-primary)")}
@@ -252,6 +239,24 @@ export default function HomeContact({ locale }: HomeContactProps) {
 
             {/* Profile Action Buttons Stack */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", width: "100%" }}>
+              <Link
+                href={isDe ? "/de/contact" : "/contact"}
+                className="btn-tactile-primary"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  width: "100%",
+                  padding: "0.85rem 1.25rem",
+                }}
+              >
+                <span style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                  <PenLine size={16} aria-hidden="true" style={{ flexShrink: 0 }} />
+                  <span>{isDe ? "SCHREIBEN SIE MIR EINEN BRIEF" : "WRITE ME A LETTER"}</span>
+                </span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+
               <a
                 href={profile.linkedin}
                 target="_blank"
@@ -348,7 +353,13 @@ export default function HomeContact({ locale }: HomeContactProps) {
             </div>
           </div>
         </div>
-        </ScrollReveal>
+        <div className="hc-front" aria-hidden="true">
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <path d="M0 0 L500 170 L1000 0 V300 H0Z" fill="#f3e3bd" stroke="#17151a" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <path d="M0 300 L420 142 M1000 300 L580 142" fill="none" stroke="#17151a" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <p className="hc-to font-display">Prashant Sinha<span>{isDe ? "Raipur, Indien" : "Raipur, India"}</span></p>
+        </div>
       </div>
 
       <style suppressHydrationWarning>{`
@@ -375,7 +386,6 @@ export default function HomeContact({ locale }: HomeContactProps) {
           .contact-poster-grid {
             grid-template-columns: 1fr !important;
             gap: 2.5rem !important;
-            padding: 2rem !important;
           }
           .contact-email-desktop {
             display: none !important;
@@ -389,6 +399,6 @@ export default function HomeContact({ locale }: HomeContactProps) {
           }
         }
       `}</style>
-    </section>
+    </Moving>
   );
 }

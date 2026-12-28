@@ -227,7 +227,7 @@ export default function PixelAvatar({ className, style }: PixelAvatarProps) {
             CURRENT BUILDS
           </div>
           <div style={{ fontSize: "0.84rem", color: "var(--accent-primary)", fontWeight: 700 }}>
-            OnyxFlow (Trading Engine) & Quantfolio (Analytics)
+            ScoreDeck (Mac App), OnyxFlow (Trading Engine) & Quantfolio (Analytics)
           </div>
         </div>
       </div>

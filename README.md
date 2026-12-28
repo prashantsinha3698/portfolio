@@ -23,6 +23,7 @@ Three of the project pages are scroll tours with live 3D scenes.
 
 - [The project pages](#the-project-pages)
 - [Ask the terminal](#ask-the-terminal)
+- [Pages you can play with](#pages-you-can-play-with)
 - [What else is in it](#what-else-is-in-it)
 - [Built with](#built-with)
 - [Run it yourself](#run-it-yourself)
@@ -70,6 +71,31 @@ The "Ask me" button opens a small terminal that knows what is on the site. Type 
 
 Start with `help`. A few commands are hidden.
 
+## Pages you can play with
+
+The other pages show their content as things you can move. Scrolling is enough, and everything is also there as plain text.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/projects.webp" alt="The projects page: a red television on a desk, with one game cartridge for each project."></td>
+    <td width="50%"><img src="docs/images/experience.webp" alt="The experience page: a parcel on a conveyor belt stops at a machine with a round gauge."></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Projects</b>: plug a project into the console</td>
+    <td align="center"><b>Experience</b>: a parcel passes eight machines, one for each kind of work</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/about.webp" alt="The about page: a portrait made of small cubes."></td>
+    <td width="50%"><img src="docs/images/skills.webp" alt="The skills page in the dark theme."></td>
+  </tr>
+  <tr>
+    <td align="center"><b>About</b>: a portrait of cubes that turns into other things</td>
+    <td align="center"><b>Skills</b>: a keyboard with a key for every skill</td>
+  </tr>
+</table>
+
+**Education** is a circuit board with a chip for every lab course, and **Contact** is a letter that you stamp and seal. It opens in your own email app.
+
 ## What else is in it
 
 | | |
@@ -82,18 +108,7 @@ Start with `help`. A few commands are hidden.
 | **Search and assistants** | Sitemap, `robots.txt`, structured data, share images, and an [`llms.txt`](https://portfolio.prashantsinha.dev/llms.txt) built from the same text as the pages. |
 | **Your choice on cookies** | A banner asks before Google Analytics is used. The details are in the [privacy page](https://prashantsinha.dev/privacy). |
 
-<img src="docs/images/phones.webp" width="900" alt="Four pages on a phone: the home page, ScoreDeck in German, Quantfolio, and work experience in the dark theme.">
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/experience.webp" alt="The experience page in the light theme."></td>
-    <td width="50%"><img src="docs/images/skills.webp" alt="The skills page in the dark theme."></td>
-  </tr>
-  <tr>
-    <td align="center">Experience, light theme</td>
-    <td align="center">Skills, dark theme</td>
-  </tr>
-</table>
+<img src="docs/images/phones.webp" width="900" alt="Four pages on a phone: the home page, ScoreDeck in German, the projects console, and work experience in the dark theme.">
 
 ## Built with
 
@@ -107,6 +122,7 @@ Version **1.0.0** of the site uses:
 | [Tailwind CSS](https://tailwindcss.com) | 4.3 | Styling, together with the site's own colour and spacing variables |
 | [three.js](https://threejs.org) | 0.186 | The 3D scenes |
 | [React Three Fiber](https://r3f.docs.pmnd.rs) | 9.8 | The moving background |
+| [cannon-es](https://pmndrs.github.io/cannon-es/) | 0.20 | Falling and bumping, in the 3D scenes that need it |
 | [GSAP](https://gsap.com) | 3.15 | Ties the scenes to the scroll position |
 | [Framer Motion](https://motion.dev) | 13.4 | Smaller entrances and transitions |
 | [Lucide](https://lucide.dev) | 1.42 | Icons |
@@ -150,6 +166,7 @@ Almost all of the text sits apart from the layout, so you can change it without 
 | --- | --- |
 | Text on the pages | `src/locales/en.ts` and `src/locales/de.ts` |
 | Name, links and location | `src/data/profile.ts` |
+| Page titles, descriptions and dates for search engines | `src/data/pages.ts` |
 | The words in the scroll tours | `src/components/showcase/shows/` |
 | What the terminal answers | `src/components/terminal/commands.ts` |
 | Colours, spacing and shadows | `src/app/globals.css` |
@@ -171,6 +188,9 @@ Almost all of the text sits apart from the layout, so you can change it without 
         │   ├── layout/     Header, footer and the case study layout
         │   ├── sections/   The parts of the home page
         │   ├── views/      The content of each page, shared by both languages
+        │   ├── home/       The moving parts of the home page
+        │   ├── play/       The scenes on the other pages
+        │   ├── letter/     The contact letter
         │   ├── showcase/   Scroll tours, 3D scenes and the OnyxFlow demo
         │   ├── terminal/   The terminal
         │   └── ui/         Small shared pieces

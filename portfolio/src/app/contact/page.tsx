@@ -1,5 +1,8 @@
-import { redirect } from "next/navigation";
+import { pageMeta } from "@/lib/meta";
+import ContactView from "@/components/views/ContactView";
+
+export const metadata = pageMeta("contact", "en");
 
 export default function ContactPage() {
-  redirect("/#contact");
+  return <ContactView locale="en" />;
 }

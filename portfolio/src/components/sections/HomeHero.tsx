@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue, type Variants } from "framer-motion";
 import { profile } from "@/data/profile";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon, CodewarsIcon } from "@/components/ui/SocialIcons";
@@ -49,6 +49,26 @@ const ITEM_FAST: Variants = {
     transition: { duration: 0.70, ease: CUSTOM_EASE },
   },
 };
+
+/** Letters fall at their own speed as the page scrolls on, and hop when you point at them. */
+function FallingLetter({ letter, n, progress }: { letter: string; n: number; progress: MotionValue<number> }) {
+  const y = useTransform(progress, [0, 0.08 + (n % 4) * 0.05, 1], [0, 0, 260 + ((n * 137) % 330)]);
+  const rotate = useTransform(progress, [0, 0.08 + (n % 4) * 0.05, 1], [0, 0, ((n * 73) % 150) - 75]);
+  return <motion.span style={{ y, rotate }}><b>{letter}</b></motion.span>;
+}
+
+function FallingName({ progress }: { progress: MotionValue<number> }) {
+  return (
+    <>
+      <span className="sr-only">Prashant Sinha</span>
+      {["PRASHANT", "SINHA"].map((line, l) => (
+        <span key={line} className="hn-line" aria-hidden="true">
+          {[...line].map((letter, i) => <FallingLetter key={i} letter={letter} n={l * 8 + i} progress={progress} />)}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export default function HomeHero({ locale }: HomeHeroProps) {
   const pathname = usePathname();
@@ -199,7 +219,7 @@ export default function HomeHero({ locale }: HomeHeroProps) {
                 marginBottom: "0.85rem",
               }}
             >
-              PRASHANT<br />SINHA
+              <FallingName progress={scrollYProgress} />
             </motion.h1>
 
             {/* Typewriter role */}
@@ -272,7 +292,7 @@ export default function HomeHero({ locale }: HomeHeroProps) {
                 paddingTop: "1.1rem",
               }}
             >
-              <span style={{ fontWeight: 600 }}>{isDe ? "KANALE:" : "CHANNELS:"}</span>
+              <span style={{ fontWeight: 600 }}>{isDe ? "KANÄLE:" : "CHANNELS:"}</span>
               {[
                 { href: profile.github, icon: <GitHubIcon size={14} />, label: "GitHub" },
                 { href: profile.linkedin, icon: <LinkedInIcon size={14} />, label: "LinkedIn" },

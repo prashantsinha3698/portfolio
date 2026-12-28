@@ -28,10 +28,10 @@ export default function FolderTab({
   return (
     <button
       type="button"
-      role={onClick ? "tab" : undefined}
+      role={controls ? "tab" : undefined}
       id={id}
       aria-controls={controls}
-      aria-selected={onClick ? active : undefined}
+      aria-selected={controls ? active : undefined}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

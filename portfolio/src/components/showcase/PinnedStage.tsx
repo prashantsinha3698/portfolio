@@ -106,7 +106,7 @@ export default function PinnedStage({ label, steps, poster, scene, stepLabel }: 
           <ol className="pin-steps">
             {steps.map((s, i) => (
               <li key={s.title} data-on={i === step}>
-                <h3>{s.title}</h3>
+                <h2>{s.title}</h2>
                 <p>{s.text}</p>
               </li>
             ))}

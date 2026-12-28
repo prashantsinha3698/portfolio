@@ -1,22 +1,7 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import EducationView from "@/components/views/EducationView";
 
-export const metadata: Metadata = {
-  title: "Studium & Qualifikationen | Prashant Sinha",
-  description: "Ingenieurwissenschaftliches Studium, vollständiger Noten- und Laborpraktikaspiegel, berufliche Fachtrainings, Zertifizierungen und Meilensteine.",
-  alternates: {
-    canonical: "/de/education",
-    languages: {
-      en: "/education",
-      de: "/de/education",
-    },
-  },
-  openGraph: {
-    locale: "de_DE",
-    title: "Studium & Qualifikationen | Prashant Sinha",
-    description: "Ingenieurwissenschaftliches Studium, vollständiger Noten- und Laborpraktikaspiegel, berufliche Fachtrainings, Zertifizierungen und Meilensteine.",
-  },
-};
+export const metadata = pageMeta("education", "de");
 
 export default function GermanEducationPage() {
   return <EducationView locale="de" />;

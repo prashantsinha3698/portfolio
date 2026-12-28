@@ -1,0 +1,58 @@
+.ed-block { padding-block: clamp(4rem, 9vw, 7rem) 0; }
+.ed-block > h2, .ed-degree h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 400; line-height: 1; text-wrap: balance; }
+.ed-lead { margin: 0.8rem 0 2rem; max-width: 46rem; color: var(--ink-secondary); line-height: 1.6; }
+
+/* ---------- The degree ---------- */
+.ed-degree { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
+.ed-degree h2 { margin-bottom: 1rem; }
+.ed-degree strong { display: block; font-size: 1.12rem; color: var(--accent-primary); }
+.ed-degree p { margin-top: 0.9rem; max-width: 46rem; line-height: 1.7; color: var(--ink-secondary); }
+.ed-degree .ed-uni { margin-top: 0.3rem; font-size: 0.95rem; }
+.ed-meter { display: grid; grid-template-columns: 1fr 1fr; background: #17151a; border: 1px solid #0b0a0d; box-shadow: var(--shadow-tactile-lg); padding: 0.8rem; gap: 0.8rem; }
+.ed-meter > div { padding: 0.9rem 1rem 0.8rem; background: #c6d3b0; color: #1d2416; box-shadow: inset 0 4px 0 rgb(0 0 0 / 0.16); min-width: 0; }
+.ed-meter dt { font: 600 0.78rem/1.3 var(--font-mono); }
+.ed-meter dd b { display: block; font: 400 clamp(2.6rem, 4.6vw, 4rem)/0.95 var(--font-terminal); white-space: nowrap; }
+.ed-meter dd span { font: 500 0.78rem/1.3 var(--font-mono); }
+
+/* ---------- Training and its two toys ---------- */
+.ed-training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2rem; }
+.ed-training article { display: flex; flex-direction: column; background: var(--bg-surface); border: 1px solid var(--border-primary); box-shadow: var(--shadow-tactile-lg); padding: clamp(1.3rem, 2.4vw, 2rem); }
+.ed-training h3 { font-size: 1.95rem; font-weight: 400; line-height: 1; }
+.ed-training p { margin: 0.8rem 0 0; line-height: 1.6; color: var(--ink-secondary); font-size: 0.96rem; }
+.ed-training .ed-by { font: 500 0.84rem/1.55 var(--font-mono); color: var(--accent-primary); }
+.toy { margin-top: auto; padding-top: 1.6rem; }
+.toy p, .toy label { font-size: 0.9rem; font-weight: 600; color: var(--ink-primary); margin: 0; }
+.toy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.1rem; min-height: 4.2rem; padding: 0.8rem 1rem; margin-top: 0.7rem; background: #2e6b5b; color: #fdf6e6; border: 1px solid #17151a; }
+[data-theme="dark"] .toy-row { background: #1d4a3f; }
+.toy pre { margin: 0; padding: 0.8rem 1rem; overflow-x: auto; background: #101714; color: #8dffbf; border: 1px solid #17151a; border-top: 0; font: 500 0.8rem/1.6 var(--font-mono); }
+.toy-switch { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: 700 0.86rem/1 var(--font-mono); cursor: pointer; }
+.toy-switch i { position: relative; width: 24px; height: 38px; background: #17151a; border: 2px solid #0b0a0d; border-radius: 4px; }
+.toy-switch i::after { content: ""; position: absolute; inset: 50% 2px 2px; background: #cfc4ac; border-radius: 2px; transition: inset 140ms cubic-bezier(0.5, 0, 0.2, 1.6), background-color 140ms; }
+.toy-switch[aria-checked="true"] i::after { inset: 2px 2px 50%; background: #ffd34d; }
+.toy-lamp { display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.86rem/1 var(--font-mono); }
+.toy-lamp i { width: 17px; height: 17px; border-radius: 50%; background: #1a3a33; border: 2px solid #0b0a0d; transition: background-color 120ms, box-shadow 120ms; }
+.toy-lamp[data-on="true"] i { background: #ff6a45; box-shadow: 0 0 14px #ff6a45; }
+.toy-lcd { padding: 0 0.6rem; font-size: 2.2rem; line-height: 1.1; background: #c6d3b0; color: #1d2416; border: 2px solid #0b0a0d; min-width: 5.4rem; text-align: right; }
+.toy-bits { display: flex; gap: 4px; }
+.toy-bits i { width: 11px; height: 22px; background: #1a3a33; border: 1px solid #0b0a0d; }
+.toy-bits i[data-on="true"] { background: #ffd34d; }
+.toy input[type="range"] { display: block; width: 100%; height: 30px; margin-top: 0.5rem; appearance: none; background: none; cursor: grab; }
+.toy input[type="range"]::-webkit-slider-runnable-track { height: 8px; border: 1px solid var(--border-primary); background: linear-gradient(90deg, #8cc3d4, #ecb937 55%, #c0391e); }
+.toy input[type="range"]::-moz-range-track { height: 8px; border: 1px solid var(--border-primary); background: linear-gradient(90deg, #8cc3d4, #ecb937 55%, #c0391e); }
+.toy input[type="range"]::-webkit-slider-thumb { appearance: none; width: 22px; height: 28px; margin-top: -11px; background: var(--bg-surface); border: 2px solid var(--ink-primary); box-shadow: 2px 2px 0 var(--ink-primary); }
+.toy input[type="range"]::-moz-range-thumb { width: 18px; height: 24px; border-radius: 0; background: var(--bg-surface); border: 2px solid var(--ink-primary); }
+
+/* ---------- Letters ---------- */
+.ed-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-bottom: 1rem; }
+.ed-letter { position: relative; display: flex; flex-direction: column; min-height: 17rem; padding: 2rem 1.7rem 1.5rem; background: linear-gradient(transparent 31px, rgb(23 21 26 / 0.07) 32px) 0 12px / 100% 32px, #fffaf0; color: #17151a; border: 1px solid #17151a; box-shadow: 5px 6px 0 rgb(23 21 26 / 0.85); rotate: var(--lean); transition: rotate 220ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+[data-theme="dark"] .ed-letter { background-color: #e9e1cf; box-shadow: 5px 6px 0 #000; }
+.ed-letter:hover { rotate: 0deg; z-index: 1; }
+.ed-letter h3 { font-size: 1.8rem; font-weight: 400; line-height: 1; text-wrap: balance; }
+.ed-letter p { margin: 0.9rem 0 1.6rem; line-height: 1.6; font-size: 0.96rem; color: #45403a; }
+.ed-letter span { align-self: flex-end; margin-top: auto; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; text-align: center; line-height: 0.95; font-size: 1.1rem; color: #fff6e8; background: radial-gradient(circle, #c0391e 58%, #9d2c15 59%); border-radius: 50%; border: 2px solid #17151a; transform: rotate(-10deg); }
+.ed-next { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: clamp(3rem, 6vw, 4.5rem); }
+
+@media (max-width: 900px) {
+  .ed-degree, .ed-training, .ed-letters { grid-template-columns: minmax(0, 1fr); }
+  .ed-letter { min-height: 0; }
+}

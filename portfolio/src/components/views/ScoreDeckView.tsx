@@ -348,15 +348,15 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       {/* 05 / TESTING */}
       <section id="testing" style={{ scrollMarginTop: 100, marginBottom: "3.5rem" }}>
         <SectionLabel number="06" label={isDe ? "TESTS" : "TESTING"} />
-        <h2 style={h2Style}>{isDe ? "210 Tests vor jedem Release" : "210 Tests Before Every Release"}</h2>
+        <h2 style={h2Style}>{isDe ? "222 Tests vor jedem Release" : "222 Tests Before Every Release"}</h2>
         <p style={pStyle}>
           {isDe
-            ? "210 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
-            : "210 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
+            ? "222 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
+            : "222 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
         </p>
         <div className="font-mono" style={{ background: "var(--bg-surface-subtle)", border: "1px solid var(--border-primary)", padding: "1.25rem", fontSize: "0.82rem", lineHeight: 1.75 }}>
           <div style={{ color: "var(--accent-primary)", fontWeight: 700, marginBottom: "0.4rem" }}>{isDe ? "RELEASE-SKRIPT:" : "RELEASE SCRIPT:"}</div>
-          <div>{isDe ? "1. führt alle 210 Tests aus" : "1. runs all 210 tests"}</div>
+          <div>{isDe ? "1. führt alle 222 Tests aus" : "1. runs all 222 tests"}</div>
           <div>{isDe ? "2. baut eine Kopie ohne persönliches Zertifikat" : "2. builds a copy signed without any personal certificate"}</div>
           <div>{isDe ? "3. bricht ab, wenn die App einen Home-Ordner-Pfad oder eine E-Mail-Adresse enthält" : "3. stops if the app contains a home folder path or an email address"}</div>
         </div>

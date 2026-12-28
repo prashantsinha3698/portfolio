@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, VT323, Jersey_25 } from "next/font/google";
 import ScrollObserver from "@/components/ui/ScrollObserver";
 import LocaleHtmlLangSync from "@/components/ui/LocaleHtmlLangSync";
 import ClientOverlayMount from "@/components/ui/ClientOverlayMount";
 import IntroLoader from "@/components/ui/IntroLoader";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
+import Navigation from "@/components/layout/Navigation";
+import { siteUrl } from "@/lib/meta";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   display: "swap",
+  preload: false, // only the small tags use it
   weight: ["500", "600", "700"],
 });
 
@@ -42,16 +44,7 @@ const jersey25 = Jersey_25({
   subsets: ["latin"],
   variable: "--font-jersey-25",
   display: "swap",
-  preload: false,
 });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://iam-prashant-sinha-portfolio.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -133,6 +126,7 @@ const localeScript = `
   })();
 `;
 
+// Plain inline scripts, so theme and language are set before the first paint (next/script runs them a moment later).
 const themeScript = `
   (function() {
     try {
@@ -178,16 +172,8 @@ export default function RootLayout({
         <link rel="icon" type="image/png" href="/icon.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icon.png" />
-        <Script
-          id="locale-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: localeScript }}
-        />
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: themeScript }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: localeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* Google Analytics and the cookie choice. One file for all the sites, kept in prashantsinha-dev/public. */}
         <script async src="https://www.prashantsinha.dev/analytics.js" />
@@ -208,6 +194,7 @@ export default function RootLayout({
         <ScrollObserver />
         <ScrollProgressBar />
         <ClientOverlayMount />
+        <Navigation />
         {children}
       </body>
     </html>

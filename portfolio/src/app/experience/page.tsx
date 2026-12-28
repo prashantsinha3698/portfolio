@@ -1,17 +1,7 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import ExperienceView from "@/components/views/ExperienceView";
 
-export const metadata: Metadata = {
-  title: "Experience | Prashant Sinha",
-  description: "Professional Salesforce development, automation, and enterprise integration experience at Tata Consultancy Services.",
-  alternates: {
-    canonical: "/experience",
-    languages: {
-      en: "/experience",
-      de: "/de/experience",
-    },
-  },
-};
+export const metadata = pageMeta("experience", "en");
 
 export default function ExperiencePage() {
   return <ExperienceView locale="en" />;

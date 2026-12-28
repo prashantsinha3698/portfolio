@@ -10,7 +10,7 @@ export default function LitText({ children }: { children: string }) {
   useScrollAnimation(ref, ({ gsap }, root) => {
     gsap.fromTo(
       root.querySelectorAll("span"),
-      { opacity: 0.16 },
+      { opacity: 0.5 },
       { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: root, start: "top 78%", end: "bottom 48%", scrub: true } }
     );
   });

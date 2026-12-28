@@ -1,28 +1,17 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import SectionLabel from "@/components/ui/SectionLabel";
 import StatusBadge from "@/components/ui/StatusBadge";
 import TechTag from "@/components/ui/TechTag";
-import FolderTab from "@/components/ui/FolderTab";
+import FolderStack from "@/components/home/FolderStack";
+import Head from "@/components/home/Head";
 import { ArrowRight, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { getLocaleFromPathname, getTranslation, Locale } from "@/locales";
-import ScrollReveal, { ParallaxReveal } from "@/components/ui/ScrollReveal";
 import ProjectShot from "@/components/ui/ProjectShot";
 import { SCOREDECK_DOWNLOAD, scoredeckShot } from "@/lib/scoredeck";
 import { quantfolioShot } from "@/lib/quantfolio";
-
-// Matches the breakpoint in globals.css that swaps the folder tabs for stacked cards.
-const TABS_QUERY = "(min-width: 769px)";
-
-const subscribeToTabs = (onChange: () => void) => {
-  const query = window.matchMedia(TABS_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
 
 interface CardContentProps {
   locale: Locale;
@@ -436,7 +425,7 @@ function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: b
   const caseStudyUrl = isDe ? "/de/projects/scoredeck" : "/projects/scoredeck";
   const highlights = [
     {
-      value: "210 / 210",
+      value: "222 / 222",
       label: isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS",
       detail: isDe
         ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."
@@ -618,214 +607,27 @@ interface HomeProjectsProps {
 }
 
 export default function HomeProjects({ locale }: HomeProjectsProps) {
-  const [activeTab, setActiveTab] = useState<0 | 1 | 2>(0);
-  // Every card is rendered twice, as a tab and stacked, and CSS hides one. This is read
-  // once, here, so both copies change over in the same update.
-  const tabsVisible = useSyncExternalStore(subscribeToTabs, () => window.matchMedia(TABS_QUERY).matches, () => true);
   const pathname = usePathname();
   const activeLocale = locale || getLocaleFromPathname(pathname);
-  const t = getTranslation(activeLocale);
-  const hp = t.homeProjects;
+  const hp = getTranslation(activeLocale).homeProjects;
   const isDe = activeLocale === "de";
 
   return (
-    <section
-      id="projects"
-      aria-label="Selected Projects"
-      style={{
-        padding: "5rem 0 5.5rem",
-        borderBottom: "1px solid var(--border-primary)",
-      }}
-    >
+    <section id="projects" aria-label={isDe ? "Projekte" : "Projects"} className="hm">
       <div className="container">
-        {/* Section Header */}
-        <ScrollReveal variant="fade-up" style={{ marginBottom: "3.5rem" }}>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              flexWrap: "wrap",
-              gap: "1.5rem",
-            }}
-          >
-            <div>
-              <SectionLabel number="02" label={isDe ? "PROJEKTE" : "PROJECTS"} />
-              <h2
-                className="font-display"
-                style={{
-                  fontSize: "clamp(2rem, 4.5vw, 3rem)",
-                  color: "var(--ink-primary)",
-                  letterSpacing: "-0.03em",
-                  fontWeight: 700,
-                  lineHeight: 1.1,
-                }}
-              >
-                {hp.title}
-              </h2>
-            </div>
-
-            <p
-              style={{
-                fontFamily: "var(--font-ibm-plex-sans), sans-serif",
-                fontSize: "0.95rem",
-                color: "var(--ink-secondary)",
-                maxWidth: "460px",
-                lineHeight: 1.6,
-              }}
-            >
-              {hp.subtitle}
-            </p>
-          </div>
-        </ScrollReveal>
-
-        {/* Desktop & Horizontal Tablet: Interactive Folder Tabs */}
-        <ScrollReveal variant="fade-up" delay={0.05} style={{ marginBottom: "3rem" }}>
-          <div className="desktop-projects-tabbed" style={{ position: "relative" }}>
-            <div
-              role="tablist"
-              aria-label="Projects tab navigation"
-              style={{ display: "flex", gap: "0.25rem", alignItems: "flex-end" }}
-            >
-              <FolderTab
-                active={activeTab === 0}
-                number="01"
-                title="SCOREDECK.APP"
-                id="project-tab-0"
-                controls="project-panel-0"
-                onClick={() => setActiveTab(0)}
-              />
-
-              <FolderTab
-                active={activeTab === 1}
-                number="02"
-                title="ONYXFLOW.SYS"
-                id="project-tab-1"
-                controls="project-panel-1"
-                onClick={() => setActiveTab(1)}
-              />
-
-              <FolderTab
-                active={activeTab === 2}
-                number="03"
-                title="QUANTFOLIO.APP"
-                id="project-tab-2"
-                controls="project-panel-2"
-                onClick={() => setActiveTab(2)}
-              />
-            </div>
-
-            <div
-              role="tabpanel"
-              id={`project-panel-${activeTab}`}
-              aria-labelledby={`project-tab-${activeTab}`}
-              style={{
-                background: "var(--bg-surface)",
-                border: "1px solid var(--border-primary)",
-                boxShadow: "var(--shadow-tactile)",
-                position: "relative",
-                zIndex: 2,
-              }}
-            >
-              {activeTab === 0 ? <ScoreDeckCardContent locale={activeLocale} active={tabsVisible} /> : activeTab === 1 ? <OnyxFlowCardContent locale={activeLocale} /> : <QuantfolioCardContent locale={activeLocale} active={tabsVisible} />}
-            </div>
-          </div>
-        </ScrollReveal>
-
-        {/* Mobile: Sequential Stacked One-by-One */}
-        <div className="mobile-projects-stacked" style={{ display: "flex", flexDirection: "column", gap: "3.5rem", marginBottom: "3rem" }}>
-          {/* Project 01: ScoreDeck */}
-          <ScrollReveal variant="fade-up">
-            <div style={{ position: "relative" }}>
-              <div style={{ display: "flex", gap: "0.5rem" }}>
-                <FolderTab
-                  active={true}
-                  number="01"
-                  title="SCOREDECK.APP"
-                />
-              </div>
-              <div
-                style={{
-                  background: "var(--bg-surface)",
-                  border: "1px solid var(--border-primary)",
-                  boxShadow: "var(--shadow-tactile)",
-                  position: "relative",
-                  zIndex: 2,
-                }}
-              >
-                <ScoreDeckCardContent locale={activeLocale} active={!tabsVisible} />
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Project 02: OnyxFlow */}
-          <ScrollReveal variant="fade-up" delay={0.08}>
-            <div style={{ position: "relative" }}>
-              <div style={{ display: "flex", gap: "0.5rem" }}>
-                <FolderTab
-                  active={true}
-                  number="02"
-                  title="ONYXFLOW.SYS"
-                />
-              </div>
-              <div
-                style={{
-                  background: "var(--bg-surface)",
-                  border: "1px solid var(--border-primary)",
-                  boxShadow: "var(--shadow-tactile)",
-                  position: "relative",
-                  zIndex: 2,
-                }}
-              >
-                <OnyxFlowCardContent locale={activeLocale} />
-              </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Project 03: Quantfolio */}
-          <ScrollReveal variant="fade-up" delay={0.16}>
-            <div style={{ position: "relative" }}>
-              <div style={{ display: "flex", gap: "0.5rem" }}>
-                <FolderTab
-                  active={true}
-                  number="03"
-                  title="QUANTFOLIO.APP"
-                />
-              </div>
-              <div
-                style={{
-                  background: "var(--bg-surface)",
-                  border: "1px solid var(--border-primary)",
-                  boxShadow: "var(--shadow-tactile)",
-                  position: "relative",
-                  zIndex: 2,
-                }}
-              >
-                <QuantfolioCardContent locale={activeLocale} active={!tabsVisible} />
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Section Footer Link */}
-        <ScrollReveal delay={0.12}>
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <Link href={isDe ? "/de/projects" : "/projects"} className="btn-tactile-secondary" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              <span>{isDe ? "ALLE 3 PROJEKTE ANSEHEN" : "VIEW ALL PROJECTS"}</span>
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </ScrollReveal>
+        <Head number="02" label={isDe ? "PROJEKTE" : "PROJECTS"} title={hp.title} text={hp.subtitle} />
+        <FolderStack titles={["SCOREDECK.APP", "ONYXFLOW.SYS", "QUANTFOLIO.APP"]}>
+          <ScoreDeckCardContent locale={activeLocale} active />
+          <OnyxFlowCardContent locale={activeLocale} />
+          <QuantfolioCardContent locale={activeLocale} active />
+        </FolderStack>
+        <p className="hm-more">
+          <Link href={isDe ? "/de/projects" : "/projects"} className="btn-tactile-secondary">
+            <span>{isDe ? "ALLE 3 PROJEKTE ANSEHEN" : "VIEW ALL PROJECTS"}</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </p>
       </div>
-
-      <style suppressHydrationWarning>{`
-        @media (max-width: 900px) {
-          .project-home-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

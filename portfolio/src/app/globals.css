@@ -322,6 +322,11 @@ button {
   }
 }
 
+/* A page whose first thing is the PageHeader band: the band runs edge to edge, the rest keeps the page margin. */
+.band-page { --gut: clamp(1.25rem, 4vw, 4.5rem); flex: 1; width: 100%; padding: 0 var(--gut) 6rem; }
+.band-page > .page-band { margin-inline: calc(var(--gut) * -1); }
+@media (max-width: 768px) { .band-page { --gut: clamp(0.75rem, 3.5vw, 1.25rem); padding-bottom: 4rem; } }
+
 /* Defensive responsive media constraints */
 img, svg, canvas, video {
   max-width: 100%;
@@ -524,25 +529,6 @@ img, svg, canvas, video {
   image-rendering: -webkit-crisp-edges;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-}
-
-
-@media (min-width: 769px) {
-  .desktop-projects-tabbed {
-    display: block !important;
-  }
-  .mobile-projects-stacked {
-    display: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .desktop-projects-tabbed {
-    display: none !important;
-  }
-  .mobile-projects-stacked {
-    display: flex !important;
-  }
 }
 
 /* Apple-Grade Cinematic Scroll Reveal System */
@@ -974,3 +960,6 @@ html.psl-on body { overflow: hidden; }
     animation-delay: 0s !important;
   }
 }
+
+/* Safari's floating toolbar sits below the fixed backdrop: fade the backdrop out there instead of cutting it off. */
+@media (hover: none) { .subtle-canvas-container { mask-image: linear-gradient(#000 82%, transparent); } }

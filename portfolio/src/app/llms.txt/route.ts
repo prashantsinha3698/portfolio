@@ -1,4 +1,5 @@
 import { getTranslation } from "@/locales";
+import { pages } from "@/data/pages";
 import { profile } from "@/data/profile";
 
 /** /llms.txt (format: https://llmstxt.org), built from the same text as the pages. */
@@ -13,20 +14,20 @@ export function GET() {
   const lines = [
     "# Prashant Sinha: portfolio",
     "",
-    `> ${p.metaDescription}`,
+    `> ${pages.home.en.description}`,
     "",
     `Prashant Sinha is a Salesforce developer based in ${profile.location}. He spent three years on Salesforce at Tata Consultancy Services. ` +
       `This site covers his projects, experience, skills and education. His notes, free learning roadmaps and free apps are on ${MAIN}.`,
     "",
     "## Pages",
     "",
-    `- [Home](${SITE}/): Overview, featured projects and contact.`,
+    `- [Home](${SITE}/): Overview, featured projects, experience, skills and contact.`,
     `- [Projects](${SITE}/projects): ${p.headerDescription}`,
-    `- [Experience](${SITE}/experience): Salesforce work at Tata Consultancy Services.`,
-    `- [Skills](${SITE}/skills): Technologies, platforms and tools.`,
+    `- [Experience](${SITE}/experience): Salesforce work at Tata Consultancy Services from 2020 to 2022, shown as a production line you scroll through.`,
+    `- [Skills](${SITE}/skills): Technologies, platforms, tools and certifications.`,
     `- [Education](${SITE}/education): Engineering degree, coursework and certifications.`,
-    `- [About](${SITE}/about): Background and story.`,
-    `- [Contact](${SITE}/contact): How to get in touch.`,
+    `- [About](${SITE}/about): Background, story and how he works, including his free Mac app ScoreDeck.`,
+    `- [Contact](${SITE}/contact): Write him a letter about a role, a project or his work. It opens as an email.`,
     `- [Résumé](${SITE}${profile.resumeUrl}): PDF.`,
     "",
     "## Projects",

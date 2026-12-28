@@ -64,6 +64,8 @@ export const buildFrontier =
       riskWord.position.set(X - 0.5, -Y - 0.45, 0);
       returnWord.position.set(-X + 0.1, Y + 0.42, 0);
       world.add(floor, wall, riskWord, returnWord);
+      /** The left end of the chart: the upright line, or its word where that reaches further. */
+      const chartLeft = Math.min(wall.position.x, returnWord.position.x - (returnWord.geometry.parameters.width as number) / 2) - 0.15;
 
       const path = new CatmullRomCurve3(data.frontier.map((p) => place(p.risk, p.ret, 0.42)));
       const curve = new Mesh(new TubeGeometry(path, 160, 0.035, 8), new MeshBasicMaterial({ color: 0xff7a5c }));
@@ -123,7 +125,13 @@ export const buildFrontier =
         const close = between(t, 2.75, 3.3);
         const target = tag.getWorldPosition(new Vector3());
         look.set(0, 0, 0).lerp(target, close * 0.75);
-        camera.position.set(look.x, look.y, mix(d, distance(3.4, 2.6), close));
+        const away = mix(d, distance(3.4, 2.6), close);
+        if (!wide()) {
+          // A narrow screen shows less of the chart up close, so the camera stays far enough left to keep the axis in view.
+          const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * away * camera.aspect;
+          look.x += Math.min(0, chartLeft + halfWidth - look.x) * close;
+        }
+        camera.position.set(look.x, look.y, away);
         camera.lookAt(look);
       };
     });

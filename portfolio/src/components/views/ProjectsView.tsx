@@ -145,7 +145,7 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
                     </a>
                   </div>
                   <a
-                    href="https://prashantsinha.dev/apps/score-deck"
+                    href="https://www.prashantsinha.dev/apps/score-deck"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono"

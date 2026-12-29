@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 export const dynamic = "force-static";
 
 const SITE = "https://portfolio.prashantsinha.dev";
-const MAIN = "https://prashantsinha.dev";
+const MAIN = "https://www.prashantsinha.dev";
 
 export function GET() {
   const t = getTranslation("en");

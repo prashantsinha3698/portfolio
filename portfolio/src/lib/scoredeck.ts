@@ -2,7 +2,9 @@
  * ScoreDeck's links. The download address is on the main site and always leads to the .dmg of the
  * newest GitHub release, so nothing here changes when a version ships.
  */
-export const SCOREDECK_PAGE = "https://prashantsinha.dev/apps/score-deck";
+/** With "www", the address that is served: the bare domain redirects to it. */
+export const MAIN_SITE = "https://www.prashantsinha.dev";
+export const SCOREDECK_PAGE = `${MAIN_SITE}/apps/score-deck`;
 export const SCOREDECK_DOWNLOAD = `${SCOREDECK_PAGE}/download`;
 
 /** The picture on the cards that grows into the one at the top of the case study. */

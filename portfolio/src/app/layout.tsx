@@ -6,7 +6,9 @@ import ClientOverlayMount from "@/components/ui/ClientOverlayMount";
 import IntroLoader from "@/components/ui/IntroLoader";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import Navigation from "@/components/layout/Navigation";
+import JsonLd from "@/components/JsonLd";
 import { siteUrl } from "@/lib/meta";
+import { siteLd } from "@/lib/schema";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -138,27 +140,6 @@ const themeScript = `
   })();
 `;
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Prashant Sinha",
-  jobTitle: "Salesforce Developer & Systems Engineer",
-  description:
-    "Salesforce Developer and Systems Engineer. 3+ years enterprise Salesforce integrations at Tata Consultancy Services.",
-  url: siteUrl,
-  email: "iam.prashantsinha@yahoo.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Raipur",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/prashant-sinha3",
-    "https://github.com/prashantsinha3698",
-    "https://www.codewars.com/users/prashant.sinha",
-  ],
-};
-
 export default function RootLayout({
   children,
 }: {
@@ -177,10 +158,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* Google Analytics and the cookie choice. One file for all the sites, kept in prashantsinha-dev/public. */}
         <script async src="https://www.prashantsinha.dev/analytics.js" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={siteLd} />
+        <link rel="alternate" type="text/plain" href={`${siteUrl}/llms.txt`} title="Text version for AI assistants" />
       </head>
       <body
         className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${vt323.variable} ${jersey25.variable}`}

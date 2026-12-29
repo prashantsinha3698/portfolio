@@ -140,7 +140,7 @@ export default function Footer({ locale }: FooterProps) {
               </a>
 
               <a
-                href="https://prashantsinha.dev/privacy"
+                href="https://www.prashantsinha.dev/privacy"
                 className="footer-bracket-link"
               >
                 [ {f.privacy} ]

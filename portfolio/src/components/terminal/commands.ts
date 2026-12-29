@@ -559,7 +559,7 @@ const COMMANDS: Command[] = [
         kv("LinkedIn", link(profile.linkedin.replace("https://www.", ""), profile.linkedin)),
         kv("GitHub", link(profile.github.replace("https://", ""), profile.github)),
         kv("Codewars", link(profile.codewars.replace("https://www.", ""), profile.codewars)),
-        kv("Writing", link("prashantsinha.dev", "https://prashantsinha.dev")),
+        kv("Writing", link("prashantsinha.dev", "https://www.prashantsinha.dev")),
       ],
     }),
   },

@@ -19,7 +19,7 @@ export const pages = {
   scoredeck: {
     path: "/projects/scoredeck",
     updated: "2026-12-29",
-    en: { title: "ScoreDeck Project Case Study", description: "Case study for ScoreDeck, a free, open source Mac scoreboard for cricket, football, basketball and Formula 1, built with SwiftUI and WidgetKit by Prashant Sinha." },
+    en: { title: "ScoreDeck Project Case Study", description: "Case study: ScoreDeck, a free, open source Mac scoreboard for cricket, football, basketball and Formula 1, built with SwiftUI and WidgetKit by Prashant Sinha." },
     de: { title: "ScoreDeck Fallstudie", description: "Fallstudie zu ScoreDeck, einer kostenlosen Open-Source-Anzeigetafel für Cricket, Fußball, Basketball und Formel 1 auf dem Mac, gebaut mit SwiftUI und WidgetKit." },
   },
   onyxflow: {

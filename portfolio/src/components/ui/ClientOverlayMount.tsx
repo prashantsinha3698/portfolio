@@ -2,15 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import HomeBackdrop from "@/components/ui/HomeBackdrop";
 
 const AskLauncher = dynamic(() => import("@/components/terminal/AskLauncher"), {
   ssr: false,
 });
-
-const SubtleScrollCanvas = dynamic(
-  () => import("@/components/ui/SubtleScrollCanvas"),
-  { ssr: false }
-);
 
 export default function ClientOverlayMount() {
   const pathname = usePathname();
@@ -18,7 +14,7 @@ export default function ClientOverlayMount() {
 
   return (
     <>
-      {isHomePage && <SubtleScrollCanvas />}
+      {isHomePage && <HomeBackdrop />}
       <AskLauncher />
     </>
   );

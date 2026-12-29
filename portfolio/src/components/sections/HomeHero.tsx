@@ -20,9 +20,8 @@ interface HomeHeroProps {
 const CUSTOM_EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 
 const CONTAINER_VARIANTS: Variants = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: {
       staggerChildren: 0.14,
       delayChildren: 0.08,
@@ -48,6 +47,12 @@ const ITEM_FAST: Variants = {
     filter: "blur(0px)",
     transition: { duration: 0.70, ease: CUSTOM_EASE },
   },
+};
+
+/** The introduction only slides: text that starts invisible counts as loading late. */
+const SLIDE: Variants = {
+  hidden: { y: 24 },
+  visible: { y: 0, transition: { duration: 0.85, ease: CUSTOM_EASE } },
 };
 
 /** Letters fall at their own speed as the page scrolls on, and hop when you point at them. */
@@ -206,7 +211,7 @@ export default function HomeHero({ locale }: HomeHeroProps) {
             animate={isRevealed ? "visible" : "hidden"}
             style={{ zIndex: 3, minWidth: 0 }}
           >
-            {/* Headline. It only slides in: text that starts invisible counts as loading late. */}
+            {/* Headline. It only slides in, for the same reason. */}
             <motion.div className="hn" initial={{ y: 36 }} animate={isRevealed ? { y: 0 } : { y: 36 }} transition={{ duration: 0.85, delay: 0.08, ease: CUSTOM_EASE }}>
               <h1 className="font-display"><FallingName progress={scrollYProgress} /></h1>
             </motion.div>
@@ -232,7 +237,7 @@ export default function HomeHero({ locale }: HomeHeroProps) {
 
             {/* Bio */}
             <motion.p
-              variants={ITEM_VARIANTS}
+              variants={SLIDE}
               style={{
                 fontFamily: "var(--font-sans), sans-serif",
                 fontSize: "clamp(1.05rem, 1.5vw, 1.35rem)",

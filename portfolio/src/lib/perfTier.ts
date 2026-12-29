@@ -5,6 +5,29 @@
 
 export type PerfTier = "low" | "medium" | "high";
 
+let gpu: boolean | null = null;
+
+/**
+ * Whether a graphics card draws WebGL here. Without one the browser draws every 3D frame on the
+ * processor, which freezes the page for seconds, however many cores the machine has.
+ */
+export function hasGpu(): boolean {
+  if (typeof window === "undefined") return false;
+  if (gpu === null) {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+      // Some browsers pass the check above and only admit it in the renderer's name.
+      const info = gl?.getExtension("WEBGL_debug_renderer_info");
+      const name = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : "";
+      gpu = !!gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      gpu = false;
+    }
+  }
+  return gpu;
+}
+
 export function detectPerfTier(): PerfTier {
   if (typeof window === "undefined") return "medium";
   try {
@@ -13,6 +36,8 @@ export function detectPerfTier(): PerfTier {
     const stored = localStorage.getItem("site-perf-tier");
     if (stored === "low" || stored === "medium" || stored === "high") return stored;
   } catch (_) {}
+
+  if (!hasGpu()) return "low";
 
   const cores = navigator.hardwareConcurrency ?? 4;
   const mem = (navigator as any).deviceMemory ?? 4;

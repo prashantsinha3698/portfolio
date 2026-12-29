@@ -368,8 +368,8 @@ export default function HomeContact({ locale }: HomeContactProps) {
           box-shadow: var(--shadow-tactile-lg);
         }
         .contact-resume-btn:active {
-          transform: translate(2px, 2px);
-          box-shadow: 1px 1px 0 var(--border-primary);
+          transform: translate(5px, 5px);
+          box-shadow: 0 0 0 var(--shade);
         }
         @media (min-width: 901px) {
           .contact-email-desktop {

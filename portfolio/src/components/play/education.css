@@ -45,7 +45,7 @@
 /* ---------- Letters ---------- */
 .ed-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-bottom: 1rem; }
 .ed-letter { position: relative; display: flex; flex-direction: column; min-height: 17rem; padding: 2rem 1.7rem 1.5rem; background: linear-gradient(transparent 31px, rgb(23 21 26 / 0.07) 32px) 0 12px / 100% 32px, #fffaf0; color: #17151a; border: 1px solid #17151a; box-shadow: 5px 6px 0 rgb(23 21 26 / 0.85); rotate: var(--lean); transition: rotate 220ms cubic-bezier(0.2, 1.4, 0.4, 1); }
-[data-theme="dark"] .ed-letter { background-color: #e9e1cf; box-shadow: 5px 6px 0 #000; }
+[data-theme="dark"] .ed-letter { background-color: #e9e1cf; box-shadow: 5px 6px 0 var(--shade); }
 .ed-letter:hover { rotate: 0deg; z-index: 1; }
 .ed-letter h3 { font-size: 1.8rem; font-weight: 400; line-height: 1; text-wrap: balance; }
 .ed-letter p { margin: 0.9rem 0 1.6rem; line-height: 1.6; font-size: 0.96rem; color: #45403a; }

@@ -59,7 +59,7 @@ export default function LanguageSwitcher({ className = "", isMobile = false }: L
             border: "1px solid var(--border-primary)",
             background: currentLocale === "en" ? "var(--ink-primary)" : "var(--bg-surface)",
             color: currentLocale === "en" ? "var(--bg-canvas)" : "var(--ink-secondary)",
-            boxShadow: currentLocale === "en" ? "none" : "2px 2px 0 var(--border-primary)",
+            boxShadow: currentLocale === "en" ? "none" : "2px 2px 0 var(--shade)",
             cursor: "pointer",
             transition: "all var(--motion-fast)",
           }}
@@ -89,7 +89,7 @@ export default function LanguageSwitcher({ className = "", isMobile = false }: L
             border: "1px solid var(--border-primary)",
             background: currentLocale === "de" ? "var(--ink-primary)" : "var(--bg-surface)",
             color: currentLocale === "de" ? "var(--bg-canvas)" : "var(--ink-secondary)",
-            boxShadow: currentLocale === "de" ? "none" : "2px 2px 0 var(--border-primary)",
+            boxShadow: currentLocale === "de" ? "none" : "2px 2px 0 var(--shade)",
             cursor: "pointer",
             transition: "all var(--motion-fast)",
           }}
@@ -117,7 +117,7 @@ export default function LanguageSwitcher({ className = "", isMobile = false }: L
         boxSizing: "border-box",
         border: "1px solid var(--border-primary)",
         background: "var(--bg-surface)",
-        boxShadow: "2px 2px 0 var(--border-primary)",
+        boxShadow: "2px 2px 0 var(--shade)",
         padding: "3px",
         gap: "2px",
         fontFamily: "var(--font-mono)",

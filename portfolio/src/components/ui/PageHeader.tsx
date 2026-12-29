@@ -80,10 +80,10 @@ export default function PageHeader({
           <h1
             className="font-display"
             style={{
-              fontSize: "clamp(2.8rem, 6.5vw, 4.8rem)",
+              fontSize: "clamp(3.2rem, 8.4vw, 7.6rem)",
               color: "var(--ink-primary)",
               letterSpacing: "0.02em",
-              lineHeight: 1,
+              lineHeight: 0.84,
               fontWeight: 400,
             }}
           >

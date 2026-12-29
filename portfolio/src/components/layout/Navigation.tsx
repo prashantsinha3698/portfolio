@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { pixelSwitch } from "@/lib/pixelSwitch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Moon, Sun, Menu, X, Download } from "lucide-react";
@@ -62,15 +63,17 @@ export default function Navigation() {
     };
   }, [mobileOpen]);
 
-  const toggleTheme = () => {
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     const nextTheme = theme === "light" ? "dark" : "light";
     setTheme(nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
     try {
       localStorage.setItem("theme", nextTheme);
     } catch {
       // ignore
     }
+    pixelSwitch(e.currentTarget, nextTheme === "dark" ? "#0e1012" : "#f5f0e8", () =>
+      document.documentElement.setAttribute("data-theme", nextTheme),
+    );
   };
 
   const isLinkActive = (href: string) => {
@@ -361,13 +364,13 @@ export default function Navigation() {
           border: 1px solid var(--border-primary);
           background: var(--bg-surface);
           color: var(--ink-primary);
-          box-shadow: 2px 2px 0 var(--border-primary);
+          box-shadow: 2px 2px 0 var(--shade);
           transition: transform var(--motion-fast), box-shadow var(--motion-fast);
           cursor: pointer;
         }
         .nav-square-btn:active {
-          transform: translate(1px, 1px);
-          box-shadow: 1px 1px 0 var(--border-primary);
+          transform: translate(2px, 2px);
+          box-shadow: 0 0 0 var(--shade);
         }
         .show-mobile-btn {
           display: none;
@@ -396,7 +399,7 @@ export default function Navigation() {
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            box-shadow: 2px 2px 0 var(--border-primary) !important;
+            box-shadow: 2px 2px 0 var(--shade) !important;
             box-sizing: border-box !important;
           }
           .hide-resume-text {

@@ -204,30 +204,19 @@ export default function HomeHero({ locale }: HomeHeroProps) {
             variants={CONTAINER_VARIANTS}
             initial="hidden"
             animate={isRevealed ? "visible" : "hidden"}
-            style={{ zIndex: 3 }}
+            style={{ zIndex: 3, minWidth: 0 }}
           >
-            {/* Headline */}
-            <motion.h1
-              variants={ITEM_VARIANTS}
-              className="font-display"
-              style={{
-                fontSize: "clamp(3.4rem, 7vw, 5.6rem)",
-                color: "var(--ink-primary)",
-                letterSpacing: "0.02em",
-                lineHeight: 0.92,
-                fontWeight: 400,
-                marginBottom: "0.85rem",
-              }}
-            >
-              <FallingName progress={scrollYProgress} />
-            </motion.h1>
+            {/* Headline. It only slides in: text that starts invisible counts as loading late. */}
+            <motion.div className="hn" initial={{ y: 36 }} animate={isRevealed ? { y: 0 } : { y: 36 }} transition={{ duration: 0.85, delay: 0.08, ease: CUSTOM_EASE }}>
+              <h1 className="font-display"><FallingName progress={scrollYProgress} /></h1>
+            </motion.div>
 
             {/* Typewriter role */}
             <motion.div
               variants={ITEM_VARIANTS}
               className="font-mono"
               style={{
-                fontSize: "clamp(1.15rem, 2vw, 1.45rem)",
+                fontSize: "clamp(1.25rem, 2.2vw, 1.9rem)",
                 color: "var(--accent-primary)",
                 fontWeight: 700,
                 letterSpacing: "-0.01em",
@@ -246,10 +235,11 @@ export default function HomeHero({ locale }: HomeHeroProps) {
               variants={ITEM_VARIANTS}
               style={{
                 fontFamily: "var(--font-sans), sans-serif",
-                fontSize: "0.98rem",
+                fontSize: "clamp(1.05rem, 1.5vw, 1.35rem)",
                 color: "var(--ink-secondary)",
-                lineHeight: 1.62,
-                maxWidth: "520px",
+                lineHeight: 1.55,
+                maxWidth: "36rem",
+                textWrap: "pretty",
                 marginBottom: "1.65rem",
               }}
             >

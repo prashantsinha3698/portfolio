@@ -45,7 +45,8 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
    and technical documentation aesthetics.
    ============================================================ */
 
-:root {
+/* .tone is a coloured section: it always uses the light set, in both themes (see "Coloured sections" below). */
+:root, .tone {
   /* Proposed Core Editorial Palette — Harmonized with Pixel Character */
   --bg-canvas: #F5F0E8;          /* Warm paper canvas */
   --bg-surface: #FFFDF8;         /* Warm pure card surface */
@@ -57,6 +58,7 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
 
   --accent-primary: #C0391E;     /* Rich Burnt Crimson — WCAG AA 4.78:1+ on canvas, 5.47:1+ with white */
   --accent-subtle: rgba(192, 57, 30, 0.08);
+  --accent-ink: #FFFFFF;           /* Text on the accent colour */
 
   /* Identity & Semantic Accents */
   --accent-green: #2E6B5B;        /* Deep muted forest green (derived from pixel character shirt) */
@@ -91,6 +93,16 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
   --border-medium: 1px solid var(--border-primary);
   --border-heavy: 2px solid var(--border-primary);
 
+  /* Hard shadows without blur. --shade is their colour: ink on paper, yellow in the dark. */
+  --shade: #17151A;
+  --shadow-tactile-sm: 3px 3px 0 var(--shade);
+  --shadow-tactile: 5px 5px 0 var(--shade);
+  --shadow-tactile-lg: 7px 7px 0 var(--shade);
+  --shadow-pixel: var(--shadow-tactile);
+  --shadow-heavy: var(--shadow-tactile-lg);
+}
+
+:root {
   /* Typography System — Direct Google Fonts & Next.js Fallbacks */
   --font-space-grotesk: "Space Grotesk", sans-serif;
   --font-ibm-plex-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -135,13 +147,6 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
   --radius-1: 2px;
   --radius-2: 4px;
 
-  /* Tactile Physics (Hard 0-Blur Shadows) */
-  --shadow-tactile-sm: 2px 2px 0 var(--border-primary);
-  --shadow-tactile: 3px 3px 0 var(--border-primary);
-  --shadow-tactile-lg: 4px 4px 0 var(--border-primary);
-  --shadow-pixel: var(--shadow-tactile);
-  --shadow-heavy: var(--shadow-tactile-lg);
-
   /* Timing & Motion (Crisp & Mechanical: 100-200ms) */
   --motion-instant: 80ms;
   --motion-fast: 140ms;
@@ -162,6 +167,7 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
 
   --accent-primary: #FF5E3D;
   --accent-subtle: rgba(255, 94, 61, 0.12);
+  --accent-ink: #0E1012;
 
   --accent-green: #3D8B77;
   --accent-green-surface: rgba(61, 139, 119, 0.16);
@@ -169,19 +175,55 @@ h1[style*="Jersey 25"], h2[style*="Jersey 25"], h3[style*="Jersey 25"], h4[style
   --accent-lavender: #958DA3;
   --accent-blue: #4A84FF;
 
-  --border-primary: #2B2F36;
-  --border-subtle: #1F2228;
-
-  --shadow-tactile-sm: 2px 2px 0 #000000;
-  --shadow-tactile: 3px 3px 0 #000000;
-  --shadow-tactile-lg: 4px 4px 0 #000000;
-  --shadow-pixel: var(--shadow-tactile);
-  --shadow-heavy: var(--shadow-tactile-lg);
+  /* Cream outlines and yellow shadows: ink on near-black would hide the whole style. */
+  --border-primary: #EFEAE0;
+  --border-subtle: #4C515B;
+  --shade: #E5B93F;
 
   --status-active: var(--accent-green);
   --status-testing: var(--accent-primary);
   --status-pending: var(--accent-yellow);
 }
+
+/* ============================================================
+   COLOURED SECTIONS
+   <section class="tone tone-yellow">: a full-width block of colour. The light set above gives it dark text and white
+   cards in both themes; here the accents get darker, so they stay readable on the colour (4.5:1 or more).
+   ============================================================ */
+
+.tone {
+  --bg-canvas: var(--tone);
+  --ink-secondary: #2F2B28;
+  --ink-muted: #3A3632;
+  --accent-primary: #7D1D0B;
+  --accent-green: #1B4A3D;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink-primary);
+  background: var(--tone);
+  border-block: 3px solid #17151A;
+}
+.tone-yellow { --tone: #EFC24C; }
+.tone-lavender { --tone: #CBBBF2; }
+.tone-coral { --tone: #F5AB97; }
+/* A little deeper in the dark theme, so they don't dazzle. */
+[data-theme="dark"] .tone-yellow { --tone: #DDB03A; }
+[data-theme="dark"] .tone-lavender { --tone: #B9A9E6; }
+[data-theme="dark"] .tone-coral { --tone: #EC9F89; }
+.tone .btn-tactile-primary { background: #C0391E; }
+
+/* Printed dots that get smaller towards the top. The colour is the element's background. */
+.tone::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 156px;
+  pointer-events: none;
+  background: #17151A;
+  -webkit-mask: url(/halftone.svg) 0 100% / 12px 156px repeat-x;
+  mask: url(/halftone.svg) 0 100% / 12px 156px repeat-x;
+}
+.tone::before { z-index: -1; opacity: 0.13; }
 
 /* ============================================================
    GLOBAL RESETS & FOUNDATIONS
@@ -339,8 +381,8 @@ img, svg, canvas, video {
 
 .btn-tactile-primary {
   background: var(--accent-primary);
-  color: #FFFFFF;
-  border: 1px solid var(--border-primary);
+  color: var(--accent-ink);
+  border: 2px solid var(--border-primary);
   box-shadow: var(--shadow-tactile);
   font-family: var(--font-mono);
   font-weight: 700;
@@ -360,25 +402,22 @@ img, svg, canvas, video {
   box-sizing: border-box;
 }
 
-[data-theme="dark"] .btn-tactile-primary {
-  color: #0E1012;
-  font-weight: 700;
-}
-
+/* The shadow is how far a button stands off the page. Pressed, it goes down by exactly that much. */
 .btn-tactile-primary:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--border-primary);
+  box-shadow: 6px 6px 0 var(--shade);
 }
 
 .btn-tactile-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--border-primary);
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--shade);
+  transition-duration: 50ms;
 }
 
 .btn-tactile-secondary {
   background: var(--bg-surface);
   color: var(--ink-primary);
-  border: 1px solid var(--border-primary);
+  border: 2px solid var(--border-primary);
   box-shadow: var(--shadow-tactile-sm);
   font-family: var(--font-mono);
   font-weight: 600;
@@ -400,13 +439,14 @@ img, svg, canvas, video {
 
 .btn-tactile-secondary:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--border-primary);
+  box-shadow: 4px 4px 0 var(--shade);
   background: var(--bg-surface-subtle);
 }
 
 .btn-tactile-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--border-primary);
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shade);
+  transition-duration: 50ms;
 }
 
 /* ============================================================
@@ -654,9 +694,8 @@ img, svg, canvas, video {
   cursor: pointer;
   transition: transform var(--motion-fast) var(--ease-mechanical), box-shadow var(--motion-fast) var(--ease-mechanical);
 }
-[data-theme="dark"] .askt-launch { border-color: #3A3F47; }
 .askt-launch:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-tactile-lg); }
-.askt-launch:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border-primary); }
+.askt-launch:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shade); }
 .askt-launch:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 .askt-launch[hidden], .askt[hidden] { display: none; }
 .askt-launch-glyph { color: #FF6A4A; }
@@ -675,13 +714,12 @@ img, svg, canvas, video {
   background: #121417;
   color: #ECE8E1;
   border: 2px solid var(--border-primary);
-  box-shadow: 5px 5px 0 var(--border-primary);
+  box-shadow: 5px 5px 0 var(--shade);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.55;
   animation: askt-in 220ms var(--ease-out);
 }
-[data-theme="dark"] .askt { border-color: #3A3F47; box-shadow: 5px 5px 0 #000; }
 @keyframes askt-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 
 .askt-bar {
@@ -900,6 +938,7 @@ html.psl-on body { overflow: hidden; }
    the top of the case study (see ProjectShot). */
 .project-shot {
   display: block;
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--border-primary);
   background: var(--bg-surface-subtle);
@@ -908,6 +947,22 @@ html.psl-on body { overflow: hidden; }
 /* A hair larger than its frame, to tuck away the screenshot's own rounded corners. */
 .project-shot img { display: block; width: 100%; height: auto; transform: scale(1.012); }
 .project-shot-link { display: block; }
+/* On the cards the picture has printed dots along its lower edge. They drop away when you point at it. */
+.project-shot-link .project-shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 104px;
+  pointer-events: none;
+  background: #17151A;
+  opacity: 0.5;
+  -webkit-mask: url(/halftone.svg) 0 100% / 8px 104px repeat-x; /* whole pixels: Safari leaves a gap otherwise */
+  mask: url(/halftone.svg) 0 100% / 8px 104px repeat-x;
+  transition: transform 260ms var(--ease-out);
+}
+@media (hover: none) { .project-shot-link .project-shot::after { height: 39px; -webkit-mask-size: 3px 39px; mask-size: 3px 39px; } }
+@media (hover: hover) { .project-shot-link:hover .project-shot::after { transform: translateY(101%); } }
+.project-shot-link:focus-visible .project-shot::after { transform: translateY(101%); }
 .project-shot-link .project-shot { transition: transform 160ms ease, box-shadow 160ms ease; }
 .project-shot-link:hover .project-shot { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent-primary); }
 .project-shot-link:active .project-shot { transform: translate(1px, 1px); box-shadow: var(--shadow-tactile-sm); }

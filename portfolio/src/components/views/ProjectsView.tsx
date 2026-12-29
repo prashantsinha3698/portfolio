@@ -69,7 +69,7 @@ export default function ProjectsView({ locale }: ProjectsViewProps) {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem", marginBottom: "1rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                  <Image src="/projects/scoredeck/icon.png" alt="" width={64} height={64} style={{ flex: "none", filter: "drop-shadow(3px 3px 0 var(--border-primary))" }} />
+                  <Image src="/projects/scoredeck/icon.png" alt="" width={64} height={64} style={{ flex: "none", filter: "drop-shadow(3px 3px 0 var(--shade))" }} />
                   <div>
                     <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--accent-primary)", fontWeight: 700, marginBottom: "0.25rem" }}>
                       01 // {isDe ? "EIGENES PROJEKT" : "PERSONAL PROJECT"}

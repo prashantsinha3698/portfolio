@@ -71,7 +71,7 @@ export default function HomeSkills({ locale }: HomeSkillsProps) {
   const starts = skillGroups.map((_, i) => skillGroups.slice(0, i).reduce((n, g) => n + g.items.length + 1, 0));
 
   return (
-    <Moving id="skills" label={isDe ? "Kenntnisse" : "Skills"} className="hk" offset={["start 0.75", "end 0.95"]}>
+    <Moving id="skills" label={isDe ? "Kenntnisse" : "Skills"} className="hk tone tone-lavender" offset={["start 0.75", "end 0.95"]}>
       <Head
         number="04"
         label={isDe ? "KENNTNISSE" : "SKILLS"}

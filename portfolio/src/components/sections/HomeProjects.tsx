@@ -73,7 +73,7 @@ function OnyxFlowCardContent({ locale }: CardContentProps) {
           <h3
             className="font-display"
             style={{
-              fontSize: "clamp(1.75rem, 3.5vw, 2.3rem)",
+              fontSize: "clamp(2.6rem, 5vw, 4.4rem)",
               fontWeight: 700,
               color: "var(--ink-primary)",
               letterSpacing: "-0.03em",
@@ -312,7 +312,7 @@ function QuantfolioCardContent({ locale, active }: CardContentProps & { active: 
           <h3
             className="font-display"
             style={{
-              fontSize: "clamp(1.75rem, 3.5vw, 2.3rem)",
+              fontSize: "clamp(2.6rem, 5vw, 4.4rem)",
               fontWeight: 700,
               color: "var(--ink-primary)",
               letterSpacing: "-0.03em",
@@ -425,7 +425,7 @@ function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: b
   const caseStudyUrl = isDe ? "/de/projects/scoredeck" : "/projects/scoredeck";
   const highlights = [
     {
-      value: "222 / 222",
+      value: "244 / 244",
       label: isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS",
       detail: isDe
         ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."
@@ -488,7 +488,7 @@ function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: b
           <h3
             className="font-display"
             style={{
-              fontSize: "clamp(1.75rem, 3.5vw, 2.3rem)",
+              fontSize: "clamp(2.6rem, 5vw, 4.4rem)",
               fontWeight: 700,
               color: "var(--ink-primary)",
               letterSpacing: "-0.03em",
@@ -613,7 +613,7 @@ export default function HomeProjects({ locale }: HomeProjectsProps) {
   const isDe = activeLocale === "de";
 
   return (
-    <section id="projects" aria-label={isDe ? "Projekte" : "Projects"} className="hm">
+    <section id="projects" aria-label={isDe ? "Projekte" : "Projects"} className="hm tone tone-yellow">
       <div className="container">
         <Head number="02" label={isDe ? "PROJEKTE" : "PROJECTS"} title={hp.title} text={hp.subtitle} />
         <FolderStack titles={["SCOREDECK.APP", "ONYXFLOW.SYS", "QUANTFOLIO.APP"]}>

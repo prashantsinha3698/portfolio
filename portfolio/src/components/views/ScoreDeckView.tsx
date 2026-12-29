@@ -62,8 +62,8 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
     ? [
         { icon: MonitorSmartphone, title: "Menüleiste", desc: "Der Spielstand ist immer im Blick. Ein Klick zeigt jedes laufende Spiel und was als Nächstes kommt." },
         { icon: Sparkles, title: "Die Notch", desc: "Wickets, Tore, Führungswechsel und Rennstarts öffnen sich aus der Notch, jedes mit eigener Animation. 44 Arten insgesamt." },
-        { icon: LayoutGrid, title: "Desktop-Widgets", desc: "Klein, mittel und groß. Jedes kann einem eigenen Sport, Team oder einer eigenen Liga folgen." },
-        { icon: Users, title: "Nur deine Teams", desc: "15 Cricket-Nationen und 12 Ligen, 176 Fußballvereine in 10 Wettbewerben, alle 30 NBA-Teams und jedes Formel-1-Rennen. ScoreDeck folgt nur deiner Auswahl." },
+        { icon: LayoutGrid, title: "Desktop-Widgets", desc: "Spielstände, dein Team, ein Countdown und die ICC-Rangliste, jedes in vier Stilen." },
+        { icon: Users, title: "Nur deine Teams", desc: "15 Cricket-Nationen und 12 Ligen, 217 Fußballländer, 176 Vereine, alle 30 NBA-Teams und jedes Formel-1-Rennen. ScoreDeck folgt nur deiner Auswahl." },
         { icon: FileText, title: "Jeder Ball, jedes Tor", desc: "Scorecards mit jedem Ball des Overs, Aufstellungen mit Fotos, Box Scores, Tabellen, Teamform und ein Countdown bis zum nächsten Spiel." },
         { icon: Flag, title: "Formel 1", desc: "Autos fahren um die echte Strecke des nächsten Rennens, dazu Kalender, Podium und die Wertungen." },
         { icon: Bell, title: "Kein Start verpasst", desc: "Erinnerungen vor einem Spiel, ein Countdown in den letzten 10 Sekunden und ein Klick, um ein Spiel in den Kalender zu übernehmen." },
@@ -73,8 +73,8 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
     : [
         { icon: MonitorSmartphone, title: "Menu bar", desc: "The score is always in sight. Click it for every match that is on and what comes next." },
         { icon: Sparkles, title: "The notch", desc: "Wickets, goals, lead changes and race starts open from the notch, each with its own animation. 44 kinds in all." },
-        { icon: LayoutGrid, title: "Desktop widgets", desc: "Small, medium and large. Each can follow its own sport, team or league." },
-        { icon: Users, title: "Only your teams", desc: "15 national cricket sides and 12 leagues, 176 football clubs in 10 competitions, all 30 NBA teams, and every Formula 1 race. ScoreDeck follows your picks and nothing else." },
+        { icon: LayoutGrid, title: "Desktop widgets", desc: "Scores, your team, a countdown and the ICC rankings, each in four styles." },
+        { icon: Users, title: "Only your teams", desc: "15 national cricket sides and 12 leagues, 217 football countries, 176 clubs, all 30 NBA teams, and every Formula 1 race. ScoreDeck follows your picks and nothing else." },
         { icon: FileText, title: "Every ball, every goal", desc: "Scorecards with every ball of the over, line-ups with photos, box scores, league tables, team form and a countdown to the next match." },
         { icon: Flag, title: "Formula 1", desc: "Cars race around the real outline of the next circuit, with the calendar, the podium and the standings." },
         { icon: Bell, title: "Never miss a start", desc: "Reminders before a match, a countdown in the last 10 seconds, and one click to add a fixture to your calendar." },
@@ -84,14 +84,14 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
 
   const newsItems = isDe
     ? [
-        { title: "Basketball", desc: "Alle 30 NBA-Teams mit Live-Spielständen, Box Scores, Tabellen und einem Diagramm, wer wann vorn lag. Spiel, Ergebnis und Vorschau sind ein einziger Datentyp, den spätere Sportarten mitnutzen können." },
-        { title: "Formel 1 in Bewegung", desc: "Fünf Lichter gehen aus, und Autos fahren um den echten Umriss der nächsten Strecke. Nach zwei Runden steht alles still, damit die offene Seite keine Rechenleistung kostet." },
-        { title: "Aufstellungen mit Gesichtern", desc: "Freie Fotos aus Wikimedia Commons, Rückennummern und Trainer. Der Mac findet das Gesicht selbst, und wer kein freies Foto hat, bekommt ein Trikot mit Nummer." },
+        { title: "Titel und Sterne", desc: "Jedes Team mit einem großen Titel hat einen Tab mit gezeichneten Pokalen und Jahreszahlen. Kein kostenloser Dienst führt diese Titel, deshalb liest ein Skript die Sieger aus Wikipedia in eine Textdatei. Verliert eine neue Liste ein Zehntel ihrer Zeilen, wird sie abgelehnt." },
+        { title: "Vier Widget-Stile", desc: "Drei neue Widgets: Mein Team, Countdown und ICC-Rangliste. Jedes Widget gibt es in vier Stilen: wie bisher, als grüne Anzeigetafel, als Fallblattanzeige vom Bahnhof oder nur mit Wörtern und Zahlen." },
+        { title: "Ranglisten und 217 Länder", desc: "ICC-Ranglisten für Tests, ODIs und T20s, dazu 217 Fußballländer mit ihrem nächsten Turnier. Eine Tabelle mit zu wenigen Teams oder falscher Reihenfolge wird ignoriert, die letzte gute bleibt stehen." },
       ]
     : [
-        { title: "Basketball", desc: "All 30 NBA teams, with live scores, box scores, tables and a chart of who led and when. A fixture, a live score and a result are one kind of data, ready for more sports to use." },
-        { title: "Formula 1 in motion", desc: "Five lights go out and cars race around the real outline of the next circuit. After two laps everything stops, so the page costs nothing while it is left open." },
-        { title: "Line-ups with faces", desc: "Free photos from Wikimedia Commons, shirt numbers and managers. The Mac finds the face by itself, and a player without a free photo gets a shirt with their number." },
+        { title: "Honours and stars", desc: "A team with a major title has a tab of drawn trophies and the years they were won. No free service lists them, so a script reads the winners from Wikipedia into one text file. A newer list that has lost a tenth of its lines is refused." },
+        { title: "Four widget styles", desc: "Three new widgets: My team, Countdown and ICC rankings. Every widget comes in four styles: the look it had, a green village scoreboard, a station's flip board, or only words and numbers." },
+        { title: "Rankings and 217 countries", desc: "The ICC rankings for Tests, ODIs and T20s, and 217 football countries with their next tournament. A table with too few teams, or out of order, is ignored and the last good one stays." },
       ];
 
   const constraints = isDe
@@ -222,7 +222,7 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             const Icon = item.icon;
             return (
               <div key={item.title} style={{ border: "1px solid var(--border-subtle)", background: "var(--bg-surface)", padding: "1.1rem 1.2rem" }}>
-                <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 34, height: 34, border: "1px solid var(--border-primary)", background: "var(--bg-surface-subtle)", color: "var(--accent-primary)", boxShadow: "2px 2px 0 var(--border-primary)", marginBottom: "0.7rem" }}>
+                <span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 34, height: 34, border: "1px solid var(--border-primary)", background: "var(--bg-surface-subtle)", color: "var(--accent-primary)", boxShadow: "2px 2px 0 var(--shade)", marginBottom: "0.7rem" }}>
                   <Icon size={17} />
                 </span>
                 <div style={{ ...cardTitle, fontSize: "1.15rem" }}>{item.title}</div>
@@ -231,11 +231,11 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             );
           })}
         </div>
-        <h3 id="whats-new" style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem", scrollMarginTop: 100 }}>{isDe ? "Neu in 2.3" : "New in 2.3"}</h3>
+        <h3 id="whats-new" style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem", scrollMarginTop: 100 }}>{isDe ? "Neu in 2.5" : "New in 2.5"}</h3>
         <p style={pStyle}>
           {isDe
-            ? "Das bisher größte Update bringt eine vierte Sportart. Seit Version 2.2 läuft ScoreDeck außerdem auf macOS 15 Sequoia, nicht nur auf macOS 26."
-            : "The biggest update so far adds a fourth sport. Since version 2.2 ScoreDeck also runs on macOS 15 Sequoia, not only macOS 26."}
+            ? "Das Update vom 29. Dezember 2026. Basketball und Aufstellungen mit Fotos kamen in 2.3, die Seiten für Formel-1-Teams in 2.4."
+            : "Released on 29 December 2026. Basketball and line-ups with photos came in 2.3, and pages for Formula 1 teams in 2.4."}
         </p>
         <div className="sd-feature-grid" style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
           {newsItems.map((item) => (
@@ -247,6 +247,13 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             </div>
           ))}
         </div>
+        <Figure
+          src={img("widget-styles.webp")}
+          width={1464}
+          height={1138}
+          alt={isDe ? "Die vier Widget-Stile nebeneinander: Default, Classic, Retro und Minimal." : "The four widget styles side by side: Default, Classic, Retro and Minimal."}
+          caption={isDe ? "Vier Stile, hier bei Nacht. Jede Kopie behält ihren eigenen." : "Four styles, seen here at night. Each copy keeps its own."}
+        />
         <a
           href={SCOREDECK_PAGE}
           target="_blank"
@@ -348,15 +355,15 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       {/* 05 / TESTING */}
       <section id="testing" style={{ scrollMarginTop: 100, marginBottom: "3.5rem" }}>
         <SectionLabel number="06" label={isDe ? "TESTS" : "TESTING"} />
-        <h2 style={h2Style}>{isDe ? "222 Tests vor jedem Release" : "222 Tests Before Every Release"}</h2>
+        <h2 style={h2Style}>{isDe ? "244 Tests vor jedem Release" : "244 Tests Before Every Release"}</h2>
         <p style={pStyle}>
           {isDe
-            ? "222 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
-            : "222 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
+            ? "244 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
+            : "244 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
         </p>
         <div className="font-mono" style={{ background: "var(--bg-surface-subtle)", border: "1px solid var(--border-primary)", padding: "1.25rem", fontSize: "0.82rem", lineHeight: 1.75 }}>
           <div style={{ color: "var(--accent-primary)", fontWeight: 700, marginBottom: "0.4rem" }}>{isDe ? "RELEASE-SKRIPT:" : "RELEASE SCRIPT:"}</div>
-          <div>{isDe ? "1. führt alle 222 Tests aus" : "1. runs all 222 tests"}</div>
+          <div>{isDe ? "1. führt alle 244 Tests aus" : "1. runs all 244 tests"}</div>
           <div>{isDe ? "2. baut eine Kopie ohne persönliches Zertifikat" : "2. builds a copy signed without any personal certificate"}</div>
           <div>{isDe ? "3. bricht ab, wenn die App einen Home-Ordner-Pfad oder eine E-Mail-Adresse enthält" : "3. stops if the app contains a home folder path or an email address"}</div>
         </div>

@@ -19,7 +19,7 @@
 .sk-words .sk-note { font-size: 0.9rem; }
 .sk-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
 .sk-chip { padding: 0.35rem 0.7rem; min-height: 34px; background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-primary); border-left: 5px solid var(--c); box-shadow: var(--shadow-tactile-sm); font: 600 0.8rem/1.3 var(--font-mono); cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
-.sk-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--border-primary); }
+.sk-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shade); }
 .sk-chip:active, .sk-chip[aria-pressed="true"] { transform: translate(2px, 2px); box-shadow: none; }
 .sk-chip[aria-pressed="true"] { background: var(--c); color: var(--ct); }
 .sk-detail { min-height: 4.6rem; padding: 0.8rem 1rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-secondary); border-left: 3px solid var(--accent-primary); background: var(--bg-surface); visibility: hidden; }

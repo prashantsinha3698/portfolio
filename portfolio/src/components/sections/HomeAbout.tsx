@@ -55,7 +55,7 @@ export default function HomeAbout({ locale }: { locale?: Locale }) {
   const c = copy[isDe ? "de" : "en"];
 
   return (
-    <Moving id="about" label={c.title} className="ha" offset={["start 0.4", "end 0.95"]}>
+    <Moving id="about" label={c.title} className="ha tone tone-coral" offset={["start 0.4", "end 0.95"]}>
       <Head number="06" label={c.label} title={c.title} text={c.text} />
       <div className="ha-top">
         <PixelPortrait alt={c.portrait} />

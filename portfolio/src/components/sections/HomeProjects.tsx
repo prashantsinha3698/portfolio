@@ -425,7 +425,7 @@ function ScoreDeckCardContent({ locale, active }: CardContentProps & { active: b
   const caseStudyUrl = isDe ? "/de/projects/scoredeck" : "/projects/scoredeck";
   const highlights = [
     {
-      value: "244 / 244",
+      value: "254 / 254",
       label: isDe ? "AUTOMATISIERTE TESTS" : "AUTOMATED TESTS",
       detail: isDe
         ? "Swift Testing mit aufgezeichneten Dienstantworten, ganz ohne Netzwerk."

@@ -82,6 +82,18 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
         { icon: Shield, title: "Private by design", desc: "No account, ads or tracking. Your keys stay in your Mac's Keychain." },
       ];
 
+  const updateItems = isDe
+    ? [
+        { title: "Updates mit einem Klick", desc: "Einmal am Tag fragt ScoreDeck bei GitHub nach der neuesten Version. Ein Klick lädt sie, prüft sie und startet die App neu. Dafür habe ich einen kleinen eigenen Updater geschrieben statt Sparkle: GitHub liefert Version, Datei und Prüfsumme bereits, und die App bleibt ohne fremden Code." },
+        { title: "Erst prüfen, dann ersetzen", desc: "Die Adresse muss zu diesem Repository gehören, Größe und SHA-256 müssen stimmen, und die App darin muss ScoreDeck sein, neuer und unverändert. Sonst wird der Download verworfen und die alte Version bleibt. Was das nicht abdeckt: Wer mein GitHub-Konto übernähme, könnte eine Version veröffentlichen." },
+        { title: "Ein ruhiger Moment", desc: "Automatisches Installieren ist aus, bis man es einschaltet. Dann wartet es, bis kein Spiel läuft und das Fenster geschlossen ist. Beim Anmelden öffnen ist ebenfalls neu und bleibt nach einem Update erhalten." },
+      ]
+    : [
+        { title: "Updates with one click", desc: "Once a day ScoreDeck asks GitHub for the newest version. One click downloads it, checks it and restarts. I wrote a small updater of my own instead of using Sparkle: GitHub already gives the version, the file and its checksum, and the app stays free of other people's code." },
+        { title: "Check first, then replace", desc: "The address has to be this repository's, the size and SHA-256 have to match, and the app inside has to be ScoreDeck, newer and unchanged. Otherwise the download is thrown away and the old version stays. What this does not cover: someone who took over my GitHub account could publish a version." },
+        { title: "A quiet moment", desc: "Installing by itself is off until you turn it on. It then waits until no match is on and the window is closed. Open at login is new too, and stays on after an update." },
+      ];
+
   const newsItems = isDe
     ? [
         { title: "Titel und Sterne", desc: "Jedes Team mit einem großen Titel hat einen Tab mit gezeichneten Pokalen und Jahreszahlen. Kein kostenloser Dienst führt diese Titel, deshalb liest ein Skript die Sieger aus Wikipedia in eine Textdatei. Verliert eine neue Liste ein Zehntel ihrer Zeilen, wird sie abgelehnt." },
@@ -231,10 +243,33 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
             );
           })}
         </div>
-        <h3 id="whats-new" style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem", scrollMarginTop: 100 }}>{isDe ? "Neu in 2.5" : "New in 2.5"}</h3>
+        <h3 id="whats-new" style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem", scrollMarginTop: 100 }}>{isDe ? "Neu in 2.6" : "New in 2.6"}</h3>
         <p style={pStyle}>
           {isDe
-            ? "Das Update vom 29. Dezember 2026. Basketball und Aufstellungen mit Fotos kamen in 2.3, die Seiten für Formel-1-Teams in 2.4."
+            ? "Das Update vom 2. Januar 2027. ScoreDeck hält sich jetzt selbst aktuell. Ältere Versionen können das noch nicht, sie brauchen diese eine von Hand."
+            : "Released on 2 January 2027. ScoreDeck now keeps itself up to date. Older versions cannot do that yet, so they need this one by hand."}
+        </p>
+        <div className="sd-feature-grid" style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
+          {updateItems.map((item) => (
+            <div key={item.title} style={{ border: "1px solid var(--border-primary)", background: "var(--bg-surface)", boxShadow: "var(--shadow-tactile-sm)" }}>
+              <div style={{ padding: "1rem 1.2rem 1.2rem" }}>
+                <div style={{ ...cardTitle, fontSize: "1.15rem" }}>{item.title}</div>
+                <div style={cardText}>{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <Figure
+          src={img("updates.png")}
+          width={1080}
+          height={430}
+          alt={isDe ? "Der Bereich Updates in den Einstellungen: eine neuere Version mit einem Knopf zum Aktualisieren, zwei Schalter und ein Link zu GitHub." : "The Updates part of Settings: a newer version with a button to update and restart, two switches, and a link to GitHub."}
+          caption={isDe ? "Der neue Bereich in den Einstellungen. Version 2.7.0 ist ein Beispiel." : "The new part of Settings. Version 2.7.0 is an example."}
+        />
+        <h3 style={{ ...cardTitle, fontSize: "1.5rem", margin: "2rem 0 0.4rem" }}>{isDe ? "Aus 2.5" : "From 2.5"}</h3>
+        <p style={pStyle}>
+          {isDe
+            ? "Vom 29. Dezember 2026. Basketball und Aufstellungen mit Fotos kamen in 2.3, die Seiten für Formel-1-Teams in 2.4."
             : "Released on 29 December 2026. Basketball and line-ups with photos came in 2.3, and pages for Formula 1 teams in 2.4."}
         </p>
         <div className="sd-feature-grid" style={{ display: "grid", gap: "1rem", marginBottom: "1.5rem" }}>
@@ -355,15 +390,15 @@ export default function ScoreDeckView({ locale }: ScoreDeckViewProps) {
       {/* 05 / TESTING */}
       <section id="testing" style={{ scrollMarginTop: 100, marginBottom: "3.5rem" }}>
         <SectionLabel number="06" label={isDe ? "TESTS" : "TESTING"} />
-        <h2 style={h2Style}>{isDe ? "244 Tests vor jedem Release" : "244 Tests Before Every Release"}</h2>
+        <h2 style={h2Style}>{isDe ? "254 Tests vor jedem Release" : "254 Tests Before Every Release"}</h2>
         <p style={pStyle}>
           {isDe
-            ? "244 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
-            : "244 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
+            ? "254 Tests mit Swift Testing, die vor jedem Release laufen. Sie decken die Parser für jeden Dienst ab, Aktualisierungsregeln und Budgets, welche Momente eine Änderung des Spielstands auslöst, Widget-Zeitleisten und Aktualität sowie die Auswahl der verfolgten Teams. Die Testdaten haben die Form der echten Antworten jedes Dienstes, mit erfundenen Spielern und Schlagzeilen, sodass die Tests nie das Netzwerk berühren."
+            : "254 tests in Swift Testing, run before every release. They cover the parsers for each service, refresh rules and budgets, which moments a change in score sets off, widget timelines and freshness, and the follow choices. The test data has the shape of each service's real answers, with invented players and headlines, so the tests never touch the network."}
         </p>
         <div className="font-mono" style={{ background: "var(--bg-surface-subtle)", border: "1px solid var(--border-primary)", padding: "1.25rem", fontSize: "0.82rem", lineHeight: 1.75 }}>
           <div style={{ color: "var(--accent-primary)", fontWeight: 700, marginBottom: "0.4rem" }}>{isDe ? "RELEASE-SKRIPT:" : "RELEASE SCRIPT:"}</div>
-          <div>{isDe ? "1. führt alle 244 Tests aus" : "1. runs all 244 tests"}</div>
+          <div>{isDe ? "1. führt alle 254 Tests aus" : "1. runs all 254 tests"}</div>
           <div>{isDe ? "2. baut eine Kopie ohne persönliches Zertifikat" : "2. builds a copy signed without any personal certificate"}</div>
           <div>{isDe ? "3. bricht ab, wenn die App einen Home-Ordner-Pfad oder eine E-Mail-Adresse enthält" : "3. stops if the app contains a home folder path or an email address"}</div>
         </div>
